@@ -187,8 +187,8 @@ export default function Home() {
             title="I explore a lot."
             aside={<span className="text-[0.78rem] tracking-[0.02em] text-faint" style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>experiments · sketches · small tools</span>}
           />
-          {/* Newest first: Seat View, then the older pieces. */}
-          <CraftBand only={['Seat View', 'Koi Wishing Pond', 'Gradient exploration', 'ALBUM//ALIVE', 'Gone or Still Here?', 'Choose Assam', 'Banyan Tree']} />
+          {/* Newest first, starting with Calendar Timeline. */}
+          <CraftBand only={['Calendar Timeline', 'Seat View', 'Koi Wishing Pond', 'Gradient exploration', 'ALBUM//ALIVE', 'Gone or Still Here?', 'Choose Assam', 'Banyan Tree']} />
         </section>
       </div>
 

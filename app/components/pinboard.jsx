@@ -15,6 +15,7 @@ import styles from './pinboard.module.css'
  * (a plain link), 'out' another site in a new tab.
  */
 export const PIECES = [
+  { title: 'Calendar Timeline', note: 'motion experiment · DialKit', video: '/calendar-timeline/loop.mp4', poster: '/calendar-timeline/poster.jpg', href: '/calendar-timeline', kind: 'page', tilt: -1, lift: 0, tape: 'b' },
   // The hand on camera (MediaPipe skeleton) inset over the pond it moves: cut
   // from the reel (~/Desktop/Koi_Wishing_Pond_Reel.mp4, 19.5–26s).
   { title: 'Koi Wishing Pond', note: 'installation · TouchDesigner · MediaPipe', video: '/research/koi-hands.mp4', poster: '/research/koi-hands.jpg', href: '/koi-wishing-pond', kind: 'page', tilt: -3, lift: 0, tape: 'a' },
