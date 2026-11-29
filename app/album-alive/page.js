@@ -16,7 +16,7 @@ export default function AlbumAlive() {
   return (
     <main className="measure min-h-screen pb-28 pt-20 sm:pt-28">
       <motion.div {...rise(0)} className="space-y-5">
-        <h1 className="text-faint text-[0.95rem]">ALBUM//ALIVE · 2026</h1>
+        <h1 className="display">ALBUM//ALIVE · 2026</h1>
         <p>
           Printed record cards. Point a phone at one and the vinyl slides out of the sleeve,
           spins up, and plays.
@@ -54,7 +54,7 @@ export default function AlbumAlive() {
       </motion.section>
 
       <motion.section {...rise(0.16)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-3">The position</h2>
+        <h2 className="headline mb-3">The position</h2>
         <p>
           This is an AR project, not a website with a camera in it. That distinction drove
           every decision: there is no navigation, no album picker, no chrome. You point the
@@ -63,7 +63,7 @@ export default function AlbumAlive() {
       </motion.section>
 
       <motion.section {...rise(0.2)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-3">How it works</h2>
+        <h2 className="headline mb-3">How it works</h2>
         <p>
           Each sleeve is compiled into a MindAR image target — a feature map the tracker
           matches against the camera feed. Anchor space is normalised to the target&apos;s width,
@@ -79,7 +79,7 @@ export default function AlbumAlive() {
       </motion.section>
 
       <motion.section {...rise(0.24)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-3">What was hard</h2>
+        <h2 className="headline mb-3">What was hard</h2>
         <p>
           Tracking is unforgiving about contrast and detail — a sleeve that looks striking to a
           person can be nearly featureless to a tracker. The four in the deck were chosen as
@@ -93,7 +93,7 @@ export default function AlbumAlive() {
       </motion.section>
 
       <motion.section {...rise(0.28)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-3">Elsewhere</h2>
+        <h2 className="headline mb-3">Elsewhere</h2>
         <p>
           <a href="https://vinylplayer-blond.vercel.app/" target="_blank" rel="noopener noreferrer" className="prose-link">Live experience</a>
           <span className="text-faint"> · </span>

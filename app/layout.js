@@ -6,26 +6,17 @@ import AwayTitle from './components/away-title'
 import StatusBar from './components/status-bar'
 import SmoothScroll from './components/smooth-scroll'
 import PageReveal from './components/page-reveal'
-import { Inter, Instrument_Sans, Instrument_Serif, Reenie_Beanie } from 'next/font/google'
+import localFont from 'next/font/local'
+import { Inter, Reenie_Beanie } from 'next/font/google'
 
-// The site's two faces: Instrument Sans for everything read, Instrument Serif
-// for the few lines that speak up (page titles, section headings, big numbers).
-const sans = Instrument_Sans({
-  subsets: ['latin'],
+const sans = localFont({
+  src: '../public/fonts/figtree-latin.woff2',
+  weight: '400 700',
   variable: '--font-sans',
-  adjustFontFallback: false
+  display: 'swap',
 })
 
-const serif = Instrument_Serif({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-serif',
-  adjustFontFallback: false
-})
-
-// Inter stays only because Signal's prototype is set in it: the hero recreates
-// that product, so its screens keep the product's face. Not preloaded, since
-// the page text never uses it.
+// Inter is available to project demos and the typography comparison.
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
@@ -73,7 +64,7 @@ export const viewport = { themeColor: '#121110' }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" className={`${sans.variable} ${serif.variable} ${inter.variable} ${reenieBeanie.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" className={`${sans.variable} ${inter.variable} ${reenieBeanie.variable}`} suppressHydrationWarning>
       <head>
         {/* Apply any saved preference before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -24,7 +24,7 @@ export default function GoneOrStillHere() {
   return (
     <main className="measure min-h-screen pb-28 pt-20 sm:pt-28">
       <motion.div {...rise(0)} className="space-y-5">
-        <h1 className="text-faint text-[0.95rem]">Gone or Still Here? · 2026</h1>
+        <h1 className="display">Gone or Still Here? · 2026</h1>
         <p>
           A webcam game for an exhibition about extinct animals, made for kids and young adults. An
           animal comes up on screen, and you answer by holding a printed card up to the camera:
@@ -57,7 +57,7 @@ export default function GoneOrStillHere() {
       </motion.figure>
 
       <motion.section {...rise(0.12)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-3">How it works</h2>
+        <h2 className="headline mb-3">How it works</h2>
         <p>
           The camera reads the card with an image model trained in Google’s Teachable Machine: one
           class for each card, and one for nothing being held up.
@@ -92,7 +92,7 @@ export default function GoneOrStillHere() {
       </motion.figure>
 
       <motion.section {...rise(0.16)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-3">Try it</h2>
+        <h2 className="headline mb-3">Try it</h2>
         <p>
           It is built for a kiosk with a webcam and the printed cards. Without them, press D for the
           organiser panel, then hold 1 for gone or 2 for still here.

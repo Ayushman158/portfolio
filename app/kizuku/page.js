@@ -3,18 +3,9 @@
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
 import KizukuInteractions from '../components/kizuku-interactions'
-import { Back, Facts, Heading, Impact, Overview, Rule, Shots, SkipTo, Subhead, Tradeoffs } from '../components/case-study'
-import KizukuHero from './hero'
+import { Back, CaseStudyOpening, CaseStudyPreview, Facts, Heading, Impact, Rule, Shots, Subhead, Tradeoffs } from '../components/case-study'
 import LiveApp from './live-app'
 import { CompetitorMap, Onboarding, Palette, Plate } from './diagrams'
-
-// The whole project in four answers, readable before anything else.
-const OVERVIEW = [
-  ['Context', 'Future anxiety: rehearsing what could go wrong before anything has happened. It’s my own habit. I run every decision forward, and it doesn’t stop once I’ve decided.'],
-  ['Problem', 'The wellness apps I looked at deal with general stress or turn self-care into streaks. None deals with this loop, and a broken streak is one more thing to worry about.'],
-  ['Why it matters', 'More thinking doesn’t end the loop. My bet is that one small, real action today helps more than another round of reflection.'],
-  ['What I did', 'Research, brand, a design system and the iOS app in React Native. You give it one worry, it gives you one thing to do today, and your tree grows when you do it.'],
-]
 
 const IMPACT = [
   ['iPhone', 'the full loop runs on a real phone, worry to growth'],
@@ -117,19 +108,15 @@ export default function Kizuku() {
         <Back />
       </motion.div>
 
-      <motion.header {...rise(0.06)} className="mt-10 space-y-5">
-        <p className="text-faint" style={{ fontSize: '0.95rem' }}>Kizuku · 2026 · Research, brand and iOS build</p>
-        <h1 className="display">Kizuku</h1>
-        <p className="max-w-[38rem] text-ink">I built an iOS app that turns a worry about the future into one small action for today. The full loop runs on an iPhone. User testing is still ahead.</p>
-      </motion.header>
+      <CaseStudyOpening title="Kizuku" meta="2026 · Research, brand and iOS build">
+        I built an iOS app that turns a worry about the future into one small action for today. The full loop runs on an iPhone.
+      </CaseStudyOpening>
+      <CaseStudyPreview caption="iPhone screen sequence · Start with one worry and get one action to try today. User testing is still ahead.">
+        <video controls muted playsInline preload="none" width={1280} height={800}
+          src="/kizuku/app/worry-to-action.mp4" poster="/kizuku/app/worry-to-action.jpg"
+          aria-label="Short demonstration of the Kizuku worry and action screens" />
+      </CaseStudyPreview>
 
-      {/* Not faded in: the card on the index grows into this. */}
-      <div data-case-hero className="track-full mt-8 overflow-hidden rounded-xl">
-        <KizukuHero className="rounded-xl" />
-      </div>
-      <SkipTo target="trees">skip to the illustrations</SkipTo>
-
-      <motion.div {...rise(0.08)}><Overview items={OVERVIEW} /></motion.div>
       <motion.div {...rise(0.1)}>
         <Impact items={IMPACT} note="In development. Reviewed with professors, not yet tested with users." />
       </motion.div>
@@ -181,14 +168,14 @@ export default function Kizuku() {
 
       <Rule />
 
-      <motion.section {...rise(0.18)}>
-        <Heading n="02">The solution</Heading>
+      <section aria-labelledby="final-design">
+        <Heading id="final-design">The final design</Heading>
         <p className="mb-8">
           One worry in, one action out. “A message i still haven’t replied to” came back as{' '}
           <em>reach out</em>. Forest grows a tree when you sit still; Kizuku grows one when you face
           something hard. Same mechanic, a different meaning. Five screens from the app on an iPhone.
         </p>
-        <Shots items={SCREENS} cols="grid-cols-2 sm:grid-cols-3" side="left" />
+        <Shots items={SCREENS} cols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" />
 
         <Subhead>Try the real app</Subhead>
         <LiveApp />
@@ -223,7 +210,7 @@ export default function Kizuku() {
           <figcaption>How the logo was made: the letter K, mirrored, plus bamboo, makes the final mark.</figcaption>
         </figure>
         <Palette colours={COLOURS} />
-      </motion.section>
+      </section>
 
       <Rule />
 

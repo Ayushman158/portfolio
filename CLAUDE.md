@@ -46,9 +46,9 @@ already made, so they are not re-litigated or rebuilt from scratch.
    answers the mouse, hides Assamese motifs when the mouse rests, and gathers
    into the photo window on scroll (pixel-glow.jsx). The lamp cord at the top
    right. No loader.
-2. **Selected work.** Three rows, one project each: a framed image (dark frame,
-   cream mat), the title, one line, Role and Outcome, tags, "read the story".
-   A card grows into its case study on click (view transition) and shrinks back.
+2. **Selected work.** Signal leads at full width. Kizuku and Hoychoy sit side by
+   side on desktop and stack on mobile. Each has a large image, title, short
+   description, and outcome. A card grows into its case study and shrinks back.
 3. **Craft** (was "Exploration", renamed Nov 2026). The checkered strip, then
    the display line "I explore a lot." with a typed note on the right
    ("experiments · sketches · small tools"); the nav calls it "craft". Hazel peeks over the strip above the title's end.
@@ -56,12 +56,11 @@ already made, so they are not re-litigated or rebuilt from scratch.
    own, seen through a curved "VR screen" lens after hanif.rest: flat and sharp
    in the middle, flaring taller with a sideways smear and a faint pink/cyan
    fringe at the edges (WebGL, `app/components/band-lens.js`; the band is
-   `exploration-band.jsx`, tuned values in its BAND). Hover: the band stops and
-   a small dark pill with the piece's name sits beside the cursor. Drag it with a finger or
-   the mouse (grab cursor), or swipe it sideways on a trackpad; it glides after
-   a flick. Tap or click to open; on phones the middle piece is named under the
-   band. No Pause button (removed at his request; hover stops it). Live dials for
-   tuning at `/lab/band` (DialKit, noindex).
+   `exploration-band.jsx`, tuned values in its BAND). Hover shows the piece's
+   name beside the cursor while the band keeps drifting. Drag with a finger or
+   mouse, or swipe sideways on a trackpad. The band glides after a flick and
+   resumes drifting. Tap or click to open. On phones, the middle piece is named
+   under the band. Live dials are at `/lab/band` (DialKit, noindex).
 4. **Ending: the listening corner.** "Email me ↗", socials and nav on the left;
    on the right, his room: a record console with plants, a moka pot, a mushroom
    lamp, a guitar, two posters (Koi Wishing Pond, Aipan art) and a rug. Every
@@ -88,11 +87,9 @@ orange `--lamp #E8731A` is the one bright colour (underlines, glows). Dark mode
 is a warm near-black and stays supported. Choose Assam's standalone page keeps
 its own white identity.
 
-**Type.** Instrument Serif for display lines, titles and big numbers
-(`.display`, `.headline`). Instrument Sans for everything read. Reenie Beanie is
-the only handwriting face (notes, labels on prints, the plant tag, the
-sign-off). Geist Mono for data and small typed notes. Inter appears only inside
-Signal's prototype screens; Kizuku's own faces stay on the Kizuku page.
+**Type.** Figtree for portfolio headings, body copy, and labels, with shared
+size tokens in globals.css. Reenie Beanie is for handwritten details, and
+Geist Mono is for technical data. Embedded products use their own type.
 17px root, 18px body.
 
 **Layout.** One left edge for the whole page; text narrows to a reading

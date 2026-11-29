@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "dialkit": "1.4.3",
+    "kugiri": "^0.5.3",
     "lenis": "^1.1.13",
     "matter-js": "^0.20.0",
     "motion": "^13.1.1",

@@ -60,12 +60,12 @@ function run(from, navigate, findTarget, after) {
 }
 
 /** On a card's media link: grow into the case study. */
-export function openCase(e, router, href) {
+export function openCase(e, router, href, from = e.currentTarget) {
   if (!canTransition(e)) return
   e.preventDefault()
   try { sessionStorage.setItem(RETURN_KEY, JSON.stringify({ href, y: window.scrollY })) } catch {}
   run(
-    e.currentTarget,
+    from,
     () => router.push(href),
     () => (location.pathname === href ? document.querySelector('[data-case-hero]') : null),
   )

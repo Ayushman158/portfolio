@@ -20,6 +20,12 @@
         "value": "geist mono",
         "createdAt": "2026-11-10T17:35:53.923Z",
         "reason": "Existing site face: project notes record the owner's 2026-09-25 type decision, Geist Mono for data. The new footer rules reuse it for the deck readout and ON AIR sign; not re-confirmed in this session."
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-29T05:39:49.478Z",
+        "reason": "Agent: Instrument Serif is retained for the editorial comparison and existing project graphics and decorative details. Figtree is the shared portfolio typeface."
       }
     ]
   }

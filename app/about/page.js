@@ -1,8 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { motion, useReducedMotion } from 'motion/react'
+import { splitText } from 'kugiri'
 import { FigmaMark, FramerMark, ClaudeMark, IllustratorGlyph, PromptGlyph } from '../components/tool-marks'
 
 /*
@@ -72,7 +73,44 @@ const METHODS = ['UX Research', 'Usability Design', 'Design Thinking', 'Design S
 
 export default function About() {
   const reduceMotion = useReducedMotion()
+  const intro = useRef(null)
   const [hover, setHover] = useState(null)
+
+  useEffect(() => {
+    const paragraph = intro.current
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (preference.matches || !paragraph?.animate) return
+
+    let active = true
+    let split
+    let animations = []
+
+    const finish = () => {
+      active = false
+      window.removeEventListener('resize', finish)
+      preference.removeEventListener('change', finish)
+      animations.forEach((animation) => animation.cancel())
+      animations = []
+      split?.revert()
+      split = undefined
+    }
+
+    // Measure the loaded type, then return to live text so it can reflow normally.
+    Promise.resolve(document.fonts?.ready).then(() => {
+      if (!active || preference.matches || paragraph.getBoundingClientRect().top >= window.innerHeight) return
+      const easing = getComputedStyle(paragraph).getPropertyValue('--ease-out').trim()
+      split = splitText(paragraph, { type: ['lines'] })
+      animations = split.lines.map((line, index) => line.animate(
+        [{ transform: 'translateY(8px)', opacity: .55 }, { transform: 'none', opacity: 1 }],
+        { duration: 300, delay: index * 50, easing, fill: 'backwards' },
+      ))
+      window.addEventListener('resize', finish)
+      preference.addEventListener('change', finish)
+      Promise.allSettled(animations.map((animation) => animation.finished)).then(finish)
+    })
+
+    return finish
+  }, [])
 
   const rise = (delay) => ({
     initial: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
@@ -88,7 +126,7 @@ export default function About() {
           <p style={{ color: 'var(--ink)', fontSize: '1.1rem' }}>
             I’m Ayushman, a designer who likes figuring things out.
           </p>
-          <p>
+          <p ref={intro}>
             People tell me I’m calm, and I am. When something interests me I focus on it, a little
             obsessively. Outside design I’m fairly disciplined and I like working on myself. I care about
             my peace, my family, my dog, and staying curious about what’s going on around me.
@@ -124,45 +162,47 @@ export default function About() {
         </motion.div>
       </div>
 
-      {/* One entry per book. Hover either and the other three step back. */}
-      <motion.section {...rise(0.14)} className="track-wide mt-20 grid gap-x-12 gap-y-10 lg:grid-cols-2" aria-labelledby="experience-heading">
-        <h2 id="experience-heading" className="text-ink lg:col-span-2">Work and education</h2>
-        {BOOKS.map((b) => {
-          const r = b.ref
-          const title = b.kind === 'role' ? `${r.org} — ${r.title}` : r.school
-          const points = b.kind === 'role' ? r.points : [r.detail]
-          return (
-            <article
-              key={b.id}
-              id={`experience-${b.id}`}
-              tabIndex={-1}
-              onMouseEnter={() => setHover(b.id)}
-              onMouseLeave={() => setHover(null)}
-              className="scroll-mt-24 transition-opacity duration-300"
-              style={{ opacity: !hover || hover === b.id ? 1 : 0.35 }}
-            >
-              <h3 className="flex items-center gap-2.5 text-ink">
-                <span aria-hidden="true" className="block h-2 w-2 flex-none rounded-[2px]" style={{ background: bookColor(b.hue) }} />
-                {title}
-              </h3>
-              <p className="tnum text-faint mt-1 pl-[1.1rem] text-[0.9rem]">{r.dates}</p>
-              <ul className="mt-2 space-y-1.5 pl-[1.1rem]">
-                {points.map((pt, i) => (
-                  <li key={i} className="text-[0.95rem]">{pt}</li>
-                ))}
-              </ul>
-            </article>
-          )
-        })}
-      </motion.section>
-
-      <motion.p {...rise(0.16)} className="track-wide text-faint mt-10 text-[0.95rem]">
-        Before that: {EDUCATION.slice(2).map((e) => `${e.school}, ${e.detail} (${e.dates})`).join(' · ')}
-      </motion.p>
+      {/* Keep shelf anchors while giving work and education independent headings. */}
+      <motion.div {...rise(0.14)} className="track-wide mt-20 space-y-16">
+        {[
+          { id: 'experience-heading', title: 'Work experience', kind: 'role' },
+          { id: 'education-heading', title: 'Education', kind: 'edu' },
+        ].map(({ id, title, kind }) => (
+          <section key={id} aria-labelledby={id}>
+            <h2 id={id} className="headline">{title}</h2>
+            <div className="mt-5 grid gap-x-12 gap-y-8 lg:grid-cols-2">
+              {BOOKS.filter((book) => book.kind === kind).map((book) => {
+                const record = book.ref
+                const work = kind === 'role'
+                return (
+                  <article key={book.id} id={`experience-${book.id}`} tabIndex={-1}
+                    onMouseEnter={() => setHover(book.id)} onMouseLeave={() => setHover(null)}
+                    className="scroll-mt-24 border-t pt-4"
+                    style={{ borderColor: hover === book.id ? 'var(--accent)' : 'var(--rule)' }}>
+                    <h3 className="font-semibold text-ink">{work ? record.org : record.school}</h3>
+                    <p className="mt-1">{work ? record.title : record.detail}</p>
+                    <p className="tnum text-faint mt-1 text-[0.85rem]">{record.dates}</p>
+                    {work && (
+                      <ul className="mt-3 list-disc space-y-1.5 pl-5">
+                        {record.points.map((point) => <li key={point} className="text-[0.95rem]">{point}</li>)}
+                      </ul>
+                    )}
+                  </article>
+                )
+              })}
+            </div>
+            {kind === 'edu' && (
+              <p className="text-faint mt-6 text-[0.85rem]">
+                Earlier education: {EDUCATION.slice(2).map((entry) => `${entry.school}, ${entry.detail} (${entry.dates})`).join(' · ')}
+              </p>
+            )}
+          </section>
+        ))}
+      </motion.div>
 
       <motion.section {...rise(0.2)} className="track-wide mt-16">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-faint text-[0.95rem]">Skills</h2>
+          <h2 className="headline">Skills</h2>
           {!reduceMotion && <span aria-hidden="true" className="text-faint text-[0.95rem]">drag them around</span>}
         </div>
         <p className="sr-only">{METHODS.join(', ')}. Tools: {TOOLS.map(({ label }) => label).join(', ')}.</p>

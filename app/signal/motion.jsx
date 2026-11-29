@@ -154,24 +154,15 @@ export function LiveScreen({ cap }) {
   )
 }
 
-/*
- * The night half of the page. Tokens are overridden in CSS, so every shared component
- * follows. While it fills the middle of the window the fixed menu and page ticks switch
- * too, otherwise their dark ink would vanish against it.
- */
-export function NightZone({ children }) {
-  const ref = useRef(null)
+// This background is local, so the reader’s site-wide theme stays intact.
+export function SystemSection({ children }) {
   useEffect(() => {
+    // The wider Signal layout leaves room for ticks only in the fixed section guide.
     const root = document.documentElement
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) root.setAttribute('data-sig-night', '')
-      else root.removeAttribute('data-sig-night')
-    }, { rootMargin: '-75% 0px -25% 0px' })
     root.setAttribute('data-sig-flow', '')
-    io.observe(ref.current)
-    return () => { io.disconnect(); root.removeAttribute('data-sig-night'); root.removeAttribute('data-sig-flow') }
+    return () => root.removeAttribute('data-sig-flow')
   }, [])
-  return <div ref={ref} className="sig-night">{children}</div>
+  return <div className="sig-system">{children}</div>
 }
 
 /*

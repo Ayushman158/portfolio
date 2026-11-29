@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
-import { Back, Cards, Decisions, Facts, Heading, Impact, Numbers, Overview, Rule, Shots, SkipTo, Subhead, Tradeoffs } from '../components/case-study'
+import { Back, Cards, CaseStudyOpening, CaseStudyPreview, Decisions, Facts, Heading, Impact, Numbers, Rule, Shots, Subhead, Tradeoffs } from '../components/case-study'
 import { AssamMap, Backbone, Blueprint, Chat, Funnel, OrderRelay, Outcomes, StepChain } from './diagrams'
 
 /*
@@ -15,14 +15,6 @@ import { AssamMap, Backbone, Blueprint, Chat, Funnel, OrderRelay, Outcomes, Step
  */
 
 // The whole project in four answers, readable before anything else.
-const OVERVIEW = [
-  ['Context', 'Hoychoy is a small café in Sarupathar, a town in Assam’s Golaghat district. Zomato and Swiggy don’t deliver there, so every order came in on WhatsApp: a PDF menu, an address typed into the chat, a UPI screenshot.'],
-  ['Problem', 'The owner read each order, asked for what was missing, checked the payment and passed it to the kitchen, all by hand. One order took 6–8 minutes.'],
-  ['Why it matters', 'About half of the busiest hours went on sorting out incomplete orders, and 8–10 payments a week couldn’t be matched to an order.'],
-  ['What I did', 'Mapped how orders actually moved, then designed and built a web menu, a checkout that won’t accept an incomplete order, UPI payment and Telegram alerts for the kitchen.'],
-]
-
-// What I was up against, what I chose, and what that gave up.
 const TRADEOFFS = [
   ['People order a ₹200 meal on mobile data, and WhatsApp needed no setup', 'No accounts and no login', 'No order history or saved address yet, so regulars type it again'],
   ['App stores mean review delays and upkeep for a small café', 'A mobile website, reached by QR code or link', 'Nobody finds it in an app store; the café has to hand out the QR code and link'],
@@ -168,37 +160,21 @@ export default function Hoychoy() {
     <main className="measure min-h-screen pb-28 pt-20 sm:pt-28 lg:pt-36">
       <motion.div {...rise(0)}><Back /></motion.div>
 
-      <motion.header {...rise(0.06)} className="mt-10 space-y-5">
-        <p className="text-faint" style={{ fontSize: '0.95rem' }}>Hoychoy Cafe · 2025 · Service design and build</p>
-        <h1 className="display">Hoychoy Cafe</h1>
-        <p className="max-w-[38rem] text-ink">I moved a café’s orders from WhatsApp to a web checkout that sends each order to the kitchen.</p>
-        <p className="max-w-[38rem] text-ink">
-          Handling time fell from <strong>6–8 minutes to 2–3 per order</strong>, based on the owner’s two-week pilot and estimates from earlier logs.
-        </p>
-      </motion.header>
-      <motion.div {...rise(0.08)}>
-        <OrderRelay rows={RELAY} />
-      </motion.div>
-      <motion.div {...rise(0.09)}><Overview items={OVERVIEW} /></motion.div>
+      <CaseStudyOpening title="Hoychoy Cafe" meta="2025 · Service design and build">
+        I replaced WhatsApp ordering with a checkout that sends each order to the kitchen.
+        Handling time fell from <strong>6–8 minutes to 2–3 per order</strong> in the owner’s two-week pilot.
+      </CaseStudyOpening>
+      <CaseStudyPreview caption="Shipped checkout · A customer opens checkout and sees their total before entering delivery details.">
+        <video controls muted playsInline preload="none" width={1280} height={800}
+          src="/hoychoy/menu-to-checkout.mp4" poster="/hoychoy/menu-to-checkout.jpg"
+          aria-label="Short recording of the Hoychoy menu opening checkout" />
+      </CaseStudyPreview>
       <motion.div {...rise(0.1)}>
         <Impact
           items={OUTCOMES.map(([label, before, after]) => [after, label, before])}
           note="The owner’s figures from a two-week pilot. The before numbers were estimated from their logs, not measured."
         />
       </motion.div>
-
-      {/* Not faded in: the card on the index grows into this image. */}
-      <figure data-case-hero className="track-full mt-12 overflow-hidden rounded-xl">
-        <img
-          src="/shipped/hoychoy-card.jpg"
-          alt="Three Hoychoy Cafe screens on yellow: the owner’s open/closed switch, the menu, and the checkout"
-          width={1600}
-          height={900}
-          className="block h-auto w-full rounded-xl"
-          style={{ border: '1px solid var(--rule)' }}
-        />
-      </figure>
-      <SkipTo target="shipped">skip to the product</SkipTo>
 
       <motion.div {...rise(0.12)}><Facts rows={FACTS} /></motion.div>
       <motion.p {...rise(0.14)} className="mt-6">
@@ -257,13 +233,14 @@ export default function Hoychoy() {
 
       <Rule />
 
-      <section id="shipped" tabIndex={-1} data-skip-target>
-        <Heading n="03">The solution</Heading>
+      <section id="shipped" aria-labelledby="final-design">
+        <Heading id="final-design">The final design</Heading>
         <p className="mb-8">
           The fix was in the workflow, not just the screens, so I mapped the service first. Switch
           between before and after and watch the owner’s row empty out.
         </p>
         <Blueprint states={BLUEPRINT} />
+        <OrderRelay rows={RELAY} />
 
         <Subhead>What shipped</Subhead>
         <figure className="track-wide case-fig mb-10" data-side="right">
@@ -280,7 +257,7 @@ export default function Hoychoy() {
         </figure>
         <Decisions items={SHIPPED} />
         <div className="mt-12">
-          <Shots items={SHOTS} cols="grid-cols-2 sm:grid-cols-3" side="left" />
+          <Shots items={SHOTS} cols="grid-cols-2 sm:grid-cols-3" />
         </div>
 
         <Subhead>How an order reaches the kitchen</Subhead>

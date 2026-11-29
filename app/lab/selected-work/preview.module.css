@@ -1,0 +1,87 @@
+.page {
+  width: min(73rem, calc(100% - clamp(2rem, 7vw, 6rem)));
+  margin-inline: auto;
+  padding-block: clamp(6rem, 10vw, 9rem) clamp(4rem, 10vw, 8rem);
+}
+
+.header {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.header h1 {
+  margin: clamp(1.5rem, 4vw, 3rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.picker legend {
+  margin-bottom: .5rem;
+  color: var(--faint);
+  font-size: .92rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.options label {
+  display: inline-grid;
+  cursor: pointer;
+}
+
+.options input,
+.options span {
+  grid-area: 1 / 1;
+}
+
+.options input {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: .45rem;
+  cursor: pointer;
+}
+
+.options input:checked {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.options input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.options span {
+  position: relative;
+  padding: .58rem .8rem;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.options input:checked + span {
+  color: var(--ground);
+}
+
+.description {
+  margin-top: .7rem;
+  color: var(--faint);
+  font-size: 1rem;
+}
+
+@media (min-width: 56rem) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1.25rem 2rem;
+  }
+
+  .header > a { grid-column: 1 / -1; justify-self: start; }
+  .header h1 { margin: 0; }
+  .controls { max-width: 24rem; }
+
+}

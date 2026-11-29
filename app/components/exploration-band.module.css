@@ -98,7 +98,6 @@
   border-radius: var(--radius);
   background: var(--raised);
   box-shadow: 0 1px 2px rgba(40, 25, 15, .1), 0 14px 30px -8px rgba(40, 25, 15, .22);
-  transition: transform 260ms cubic-bezier(.23, 1, .32, 1), box-shadow 260ms cubic-bezier(.23, 1, .32, 1);
 }
 .photo :global(video), .photo :global(img) {
   display: block;
@@ -107,17 +106,10 @@
   object-fit: cover;
   pointer-events: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .card:hover .photo {
-    transform: translateY(-4px);
-    box-shadow: 0 2px 4px rgba(40, 25, 15, .12), 0 22px 36px -10px rgba(40, 25, 15, .3);
-  }
-}
-
 /* Caption text, shared by the cursor caption and the phone caption. */
 .title {
   display: block;
-  font-family: var(--font-serif), serif;
+  font-weight: var(--type-heading-weight);
   font-size: 1.2rem;
   line-height: 1.15;
   color: var(--ink);
@@ -126,9 +118,7 @@
 .note {
   display: block;
   margin-top: .15rem;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: .72rem;
-  letter-spacing: .02em;
+  font-size: var(--text-meta);
   color: var(--faint);
 }
 

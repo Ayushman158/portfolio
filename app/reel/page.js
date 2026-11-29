@@ -109,7 +109,7 @@ export default function Reel() {
       </motion.figure>
 
       <motion.section {...rise(0.14)} className="mt-16">
-        <h2 className="text-faint text-[0.95rem] mb-2">Chapters</h2>
+        <h2 className="headline mb-2">Chapters</h2>
         <ul className="border-t border-rule">
           {CHAPTERS.map((c) => (
             <li key={c.at}>

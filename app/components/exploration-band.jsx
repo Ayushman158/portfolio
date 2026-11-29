@@ -11,7 +11,7 @@ import styles from './exploration-band.module.css'
  * photos on the homepage (after hanif.rest, made ours). It replaced the
  * separate Exploration page and its pinboard.
  *
- * Rounded photos of each piece drift left in an endless loop, with no text on
+ * Rounded photos of each piece drift left in a draggable loop, with no text on
  * them. The band is seen as if through a curved VR screen: the middle is flat
  * and sharp, and toward the left and right edges the picture grows taller, so
  * the photos' edges flare outward in a curve, smear sideways and pick up a
@@ -19,12 +19,12 @@ import styles from './exploration-band.module.css'
  * (band-lens.js); without WebGL the band falls back to plain photos that blur
  * and fade toward the edges.
  *
- * Mouse: hover a photo and the band coasts to a stop; a small dark pill with
+ * Mouse: hover a photo to reveal a small dark pill with
  * the piece's name (or just "View", see BAND.caption.text) appears beside the
  * cursor and follows it, on the cursor's left near
  * the right edge. Click opens the piece.
  * Touch: drag the band sideways (it follows the finger and keeps gliding after
- * a flick, then eases back into its drift); tap a photo to open it. There is no
+ * a flick, then eases back into the drift); tap a photo to open it. There is no
  * hover, so the photo in the middle is named under the band. Phones get
  * smaller photos and a gentler curve.
  * Keyboard: Tab moves through the pieces; the focused one glides to the middle
@@ -53,7 +53,7 @@ export const BAND = {
   },
   dissolve: 0,        // % of the width at each side that fades into the wall
   glow: 0,            // strength of the lamp glow behind the middle
-  coast: 0.3,         // seconds to coast to a stop on hover
+  coast: 0.3,         // seconds to ease into the resting speed
   caption: {
     offset: 20,       // distance from the cursor, px
     follow: 0.27,     // how loosely the caption trails the cursor, seconds
@@ -64,6 +64,7 @@ export const BAND = {
 const COPIES = 3    // the row is drawn three times so the loop never shows a gap
 const RATIO = 0.706 // photo height / width
 const NARROW = 700  // below this window width, the phone sizes apply
+const MAX_FLICK_SPEED = 900 // px per second: a fast release still settles near the next tile
 
 // Sizes for the current band width: phones get smaller photos, a gentler
 // curve (still only at the outer edges, so the middle photo stays flat), and
@@ -90,7 +91,6 @@ export default function ExplorationBand({ only, tune = BAND }) {
   const cap = useRef(null)
   const params = useRef(tune)
   params.current = tune
-  const held = useRef(false)          // pointer over the band, or keyboard focus inside
   const hoverKey = useRef(-1)         // index of the photo under the mouse (WebGL mode)
   const seek = useRef(-1)             // keyboard: the photo gliding to the middle
   const drag = useRef(null)           // a finger or the mouse dragging the band
@@ -135,11 +135,10 @@ export default function ExplorationBand({ only, tune = BAND }) {
 
     let raf = 0
     let last = performance.now()
-    let x = 0            // how far the row has drifted, px
+    let x = null         // center the first tile before any input
     let v = params.current.speed
     let visible = true
     let centreTitle = ''
-    const lifts = new Map()
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; setOnScreen(e.isIntersecting) })
     io.observe(band.current)
     // Trackpad: a sideways two-finger swipe slides the band (vertical ones still scroll the page).
@@ -164,12 +163,13 @@ export default function ExplorationBand({ only, tune = BAND }) {
       const f = fit(p, W)
       const step = f.width + f.gap
       const copyW = pieces.length * step
+      if (x === null) x = (W - f.width) / 2
       band.current.style.setProperty('--card-h', `${f.h}px`)
       band.current.style.setProperty('--top', `${f.top}px`)
       band.current.style.height = `${f.top + f.h + f.bottom}px`
 
       // Speed: a dragging finger moves the band directly; otherwise coast
-      // toward the drift (0 while held or paused), so stops and flicks ease out.
+      // toward the drift, so flicks settle without a hover interaction.
       const d = drag.current
       if (wheel.current) { x += wheel.current; wheel.current = 0 }
       if (d && d.moved) {
@@ -177,9 +177,16 @@ export default function ExplorationBand({ only, tune = BAND }) {
         v = -d.vx // keep the finger's speed for the glide after release
         d.dx = 0
       } else {
-        const target = held.current || stop.current ? 0 : p.speed
-        // After a flick the band glides out slowly; a hover stop takes `coast`.
-        const tc = d ? 0.45 : p.coast / 3
+        const target = stop.current ? 0 : p.speed
+        if (d?.released && !d.startedGlide) {
+          // A quick release can arrive before the final drag frame was drawn.
+          x += d.dx
+          d.dx = 0
+          // A held release should not reuse the speed of an earlier movement.
+          v = -d.vx * Math.exp(-(now - d.lastT) / 80)
+          d.startedGlide = true
+        }
+        const tc = stop.current ? 0 : (d?.released ? 0.20 : p.coast / 3)
         const k = tc > 0 ? 1 - Math.exp(-dt / tc) : 1
         v += (target - v) * k
         x -= v * dt
@@ -193,7 +200,7 @@ export default function ExplorationBand({ only, tune = BAND }) {
       // Keyboard: glide the focused photo to the middle.
       if (seek.current >= 0) {
         const diff = (W / 2 - f.width / 2) - place(seek.current)
-        x += diff * (1 - Math.exp(-dt / 0.12))
+        x += stop.current ? diff : diff * (1 - Math.exp(-dt / 0.12))
         v = 0
       }
       x %= copyW
@@ -237,17 +244,13 @@ export default function ExplorationBand({ only, tune = BAND }) {
           if (l > W + 40 || l + f.width < -40) return
           const piece = pieces[i % pieces.length]
           const vid = videos.current[piece.title]
-          const prev = lifts.get(i) || 0
-          const lift = prev + ((i === under ? 1 : 0) - prev) * (1 - Math.exp(-dt / 0.09))
-          lifts.set(i, lift)
           cards.push({
             key: piece.title,
             source: vid && vid.readyState >= 2 ? vid : stills[piece.title],
             x: l * dpr,
-            y: (pad + f.top - 4 * lift) * dpr,
+            y: (pad + f.top) * dpr,
             w: f.width * dpr,
             h: f.h * dpr,
-            lift,
           })
         })
         lens.draw(cards, {
@@ -320,8 +323,9 @@ export default function ExplorationBand({ only, tune = BAND }) {
   // Drag the band with a finger or the mouse; it follows, then glides on after
   // a flick. A tap or click without movement opens the photo under it.
   const onDown = (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return
     dragged.current = false
+    seek.current = -1
     drag.current = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lastX: e.clientX, lastT: performance.now(), dx: 0, vx: 0, moved: false }
   }
   const onDrag = (e) => {
@@ -337,7 +341,8 @@ export default function ExplorationBand({ only, tune = BAND }) {
     const now = performance.now()
     const step = e.clientX - d.lastX
     d.dx += step
-    d.vx = step / Math.max(1, now - d.lastT) * 1000 * 0.8
+    const velocity = step / Math.max(1, now - d.lastT) * 1000
+    d.vx = Math.max(-MAX_FLICK_SPEED, Math.min(MAX_FLICK_SPEED, velocity))
     d.lastX = e.clientX
     d.lastT = now
   }
@@ -355,8 +360,9 @@ export default function ExplorationBand({ only, tune = BAND }) {
       return
     }
     delete band.current.dataset.dragging
-    drag.current = { ...d, moved: false } // released: glide, then ease back to the drift
-    setTimeout(() => { if (drag.current && !drag.current.moved) drag.current = null }, 1200)
+    const released = { ...d, moved: false, released: true }
+    drag.current = released
+    setTimeout(() => { if (drag.current === released) drag.current = null }, 1200)
   }
 
   const onMove = (e) => { pointer.current.x = e.clientX; pointer.current.y = e.clientY }
@@ -366,7 +372,8 @@ export default function ExplorationBand({ only, tune = BAND }) {
     pointer.current = { ...pointer.current, x: e.clientX, y: e.clientY, fresh: true }
     setShown(p)
   }
-  const focusIn = (p, n) => () => {
+  const focusIn = (p, n) => (event) => {
+    if (!event.currentTarget.matches(':focus-visible')) return
     seek.current = n
     pointer.current.fresh = true
     setShown(p)
@@ -374,9 +381,11 @@ export default function ExplorationBand({ only, tune = BAND }) {
   // WebGL version: a mouse click on the band opens the photo under the pointer.
   const onBandClick = (e) => {
     if (dragged.current) { dragged.current = false; return }
-    if (mode !== 'gl' || hoverKey.current < 0) return
-    if (e.target.closest('a')) return
-    open(hoverKey.current, e.metaKey || e.ctrlKey)
+    if (mode !== 'gl' || e.target.closest('a')) return
+    // The band keeps moving on hover, so use the click's position to pick the tile.
+    const bounds = band.current.getBoundingClientRect()
+    const i = hit(e.clientX - bounds.left, e.clientY - bounds.top)
+    if (i >= 0) open(i, e.metaKey || e.ctrlKey)
   }
 
   const t = tune
@@ -395,8 +404,8 @@ export default function ExplorationBand({ only, tune = BAND }) {
           '--card-h': `${h}px`,
           '--top': '88px',
         }}
-        onPointerEnter={(e) => { if (e.pointerType === 'mouse') { held.current = true; pointer.current.inside = true } }}
-        onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; held.current = false; pointer.current.inside = false; if (mode !== 'gl') setShown(null) }}
+        onPointerEnter={(e) => { if (e.pointerType === 'mouse') pointer.current.inside = true }}
+        onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; pointer.current.inside = false; if (mode !== 'gl') setShown(null) }}
         onPointerMove={(e) => { if (e.pointerType === 'mouse') onMove(e); onDrag(e) }}
         onPointerDown={onDown}
         onPointerUp={onUp}
@@ -404,8 +413,7 @@ export default function ExplorationBand({ only, tune = BAND }) {
         // After a drag, the release must not also open a link (plain version: the links are real).
         onClickCapture={(e) => { if (dragged.current && e.target.closest('a')) { e.preventDefault(); e.stopPropagation(); dragged.current = false } }}
         onClick={onBandClick}
-        onFocus={() => { held.current = true }}
-        onBlur={() => { held.current = false; seek.current = -1; setShown(null) }}
+        onBlur={() => { seek.current = -1; setShown(null) }}
       >
         <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
         {/* Video sources for the WebGL version (not shown themselves). */}

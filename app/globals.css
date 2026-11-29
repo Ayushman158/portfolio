@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Ship the same display face as WOFF2 and TrueType for older webviews. */
+@font-face {
+    font-family: 'Instrument Serif';
+    src: url('/fonts/instrument-serif-regular.woff2') format('woff2'),
+         url('/fonts/instrument-serif-regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
 @layer base {
 
     /* A 17px root instead of 16: every rem on the site, captions and labels
@@ -24,6 +34,15 @@
     /* ---- Light: a cream wall, inked from the sunset palette. Every page
        shares it, so moving between pages never changes the paper. ---- */
     :root {
+        --font-serif: 'Instrument Serif', Georgia, 'Noto Serif', serif;
+        --type-face: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+        --text-body: 1.0625rem;
+        --text-meta: .875rem;
+        --text-lede: clamp(1.125rem, 1rem + .65vw, 1.45rem);
+        --text-title: clamp(2.65rem, 1.8rem + 4vw, 5rem);
+        --text-section: clamp(1.75rem, 1.45rem + 1.45vw, 2.65rem);
+        --type-heading-weight: 600;
+        --type-heading-tracking: -.03em;
         --ground: #F6F0E4;
         --raised: #EFE7D8;
         --ink: #3B2024;
@@ -154,8 +173,8 @@
         background-image: var(--grain);
         background-size: 160px 160px;
         color: var(--muted);
-        font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-        font-size: 1.0625rem;
+        font-family: var(--type-face);
+        font-size: var(--text-body);
         /* 18px on the 17px root below; the reference runs 14px and is too small */
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
@@ -223,29 +242,32 @@
 
 @layer components {
 
-    /* The serif's two jobs. Instrument Serif has one weight and runs narrow, so
-       it is set larger than the sans it replaced and never faux-bolded. */
-    /* Paragraphs avoid leaving one short word alone on their last line. */
+    /* Page titles, section headings and supporting text share one scale. */
     p, li, dd, figcaption { text-wrap: pretty; }
 
-    .display {
-        font-family: var(--font-serif), ui-serif, Georgia, serif;
-        font-weight: 400;
-        font-size: clamp(2.35rem, 1.7rem + 2.2vw, 3rem);
-        line-height: 1.06;
-        letter-spacing: -0.012em;
+    .type-title,
+    h1.display,
+    .display,
+    .headline {
+        font-family: var(--type-face);
+        font-weight: var(--type-heading-weight);
+        font-size: var(--text-section);
+        line-height: 1.1;
+        letter-spacing: var(--type-heading-tracking);
         color: var(--ink);
         text-wrap: balance;
     }
 
-    .headline {
-        font-family: var(--font-serif), ui-serif, Georgia, serif;
-        font-weight: 400;
-        font-size: 1.85rem;
-        line-height: 1.12;
-        letter-spacing: -0.005em;
-        color: var(--ink);
-        text-wrap: balance;
+    .type-title,
+    h1.display {
+        font-size: var(--text-title);
+        line-height: 1.02;
+    }
+
+    .type-meta {
+        color: var(--faint);
+        font-size: var(--text-meta);
+        line-height: 1.5;
     }
 
     /* Everything on the home page sits in one measure. */
@@ -496,24 +518,6 @@
   15%  { opacity: 0.9; }
   75%  { opacity: 0.85; }
   100% { opacity: 0;    transform: translate(-14px, 58px) scaleY(1.1); }
-}
-
-/* The skip note: pinned slightly askew, and straightens when you reach for it. */
-.skip-note {
-    transform: rotate(-2.5deg);
-    transition: transform 200ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .skip-note:hover {
-        transform: rotate(0deg) translateY(-1px);
-    }
-}
-
-.skip-note:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-    border-radius: 12px;
 }
 
 /* Sections a skip link lands on clear the top of the viewport, and take focus
@@ -940,20 +944,17 @@ html.theme-switching::view-transition-new(root) {
 
 
 
-/* ---- Case-study headings: an index above a plain serif title, and a
-   quieter sans subhead for the parts within a section. */
+/* Quiet case-study labels and subheads. */
 .section-n {
     display: block;
     margin-bottom: 0.4rem;
-    font-family: 'Geist Mono', ui-monospace, monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    font-size: var(--text-meta);
     color: var(--faint);
 }
 .subhead {
     color: var(--ink);
-    font-size: 1.05rem;
-    font-weight: 500;
+    font-size: var(--text-lede);
+    font-weight: var(--type-heading-weight);
     line-height: 1.35;
 }
 
@@ -1131,13 +1132,10 @@ html[data-room] .lamp-glow-anchor { display: none; }
 
 
 /* Signal hero: an editorial window instead of a full-bleed campaign image. */
-.sig-hero-masthead { display: flex; align-items: center; justify-content: space-between; padding-bottom: .7rem; border-bottom: 1px solid var(--rule); color: var(--faint); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
-.sig-hero-masthead a { color: var(--ink); text-transform: none; letter-spacing: 0; }
 .sig-hero-grid { display: grid; gap: 1.75rem; padding-block: clamp(1rem, 2.6vh, 1.75rem); }
 .sig-hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-width: 0; }
-.sig-hero-title { margin: 0; color: var(--ink); font-family: var(--font-serif), ui-serif, Georgia, serif; font-size: clamp(5rem, 10.6vw, 9.2rem); font-weight: 400; line-height: .9; letter-spacing: -.055em; }
 .sig-hero-deck { max-width: 27rem; margin: 1.5rem 0 0; color: var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.38; text-wrap: balance; }
-.sig-hero-insight { max-width: 30rem; margin: 0; color: var(--ink); font-family: var(--font-serif), ui-serif, Georgia, serif; font-size: clamp(1.25rem, 1.75vw, 1.55rem); line-height: 1.26; text-wrap: pretty; }
+.sig-hero-insight { max-width: 30rem; margin: 0; color: var(--ink); font-size: var(--text-lede); line-height: 1.26; text-wrap: pretty; }
 .sig-hero-window { min-width: 0; margin: 0; }
 .sig-hero-window img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 30%; }
 .sig-hero-facts { display: grid; gap: .9rem; margin: 0; }
@@ -1160,7 +1158,7 @@ html[data-room] .lamp-glow-anchor { display: none; }
 /* hide-status-phone: at phone width the page ticks run into the text column. */
 @media (max-width: 639px) { .status { display: none; } }
 
-/* Signal: one left edge for the whole page, and the night half of the story. */
+/* Signal: one edge for the headings and artwork, on the site’s normal paper. */
 .sig-flow .track-wide { width: 100%; margin-inline: 0; }
 .sig-page { overflow-x: clip; }
 .sig-project-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; margin: clamp(4rem, 8vw, 6rem) auto 0; border-block: 1px solid var(--rule); text-align: center; }
@@ -1197,22 +1195,43 @@ html[data-room] .lamp-glow-anchor { display: none; }
 @media (min-width: 48rem) {
     .sig-pivot { grid-template-columns: minmax(0, 1.05fr) minmax(15rem, .95fr); align-items: end; }
 }
-/* The page changes colour as the system section arrives: tokens are registered so they animate. */
-@property --ground { syntax: '<color>'; inherits: true; initial-value: #F6F0E4; }
-@property --ink { syntax: '<color>'; inherits: true; initial-value: #3b2024; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #5c4a4d; }
-@property --faint { syntax: '<color>'; inherits: true; initial-value: #6e6063; }
-@property --rule { syntax: '<color>'; inherits: true; initial-value: #dcd2c0; }
-html[data-sig-flow] body {
-    transition: --ground .8s cubic-bezier(.4, 0, .2, 1), --ink .8s cubic-bezier(.4, 0, .2, 1), --muted .8s cubic-bezier(.4, 0, .2, 1), --faint .8s cubic-bezier(.4, 0, .2, 1), --rule .8s cubic-bezier(.4, 0, .2, 1);
+.sig-page {
+    background: var(--ground);
+    color: var(--ink);
 }
-html[data-sig-night] body { --ground: #0c0b0c; --raised: #1a181a; --ink: #f2efe9; --muted: #c9c4ba; --faint: #a8a296; --rule: #3a3733; }
-.sig-page { background: var(--ground); color: var(--ink); }
-/* Black panels keep their edge against the night ground. */
-html[data-sig-night] .sig-night .case-fig img, html[data-sig-night] .sig-night .sig-panel { box-shadow: 0 0 0 1px rgba(255, 255, 255, .13); }
-html[data-sig-flow] .status__label { background: transparent; }
-/* The wider column reaches the margin these labels used, so only the ticks stay on this page. */
+.sig-wide { width: min(78rem, calc(100% - clamp(2rem, 7vw, 6rem))); margin-inline: auto; }
+.sig-overview .case-opening__preview { width: 100%; margin-inline: 0; }
+.sig-section__header { display: grid; align-items: end; gap: .6rem 2.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+.sig-section__lede { max-width: 42ch; font-size: clamp(.98rem, 1.45vw, 1.125rem); line-height: 1.5; }
+.sig-handoff, .sig-test-images { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.sig-handoff__asset { min-width: 0; margin: 0; }
+.sig-handoff__asset img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.sig-handoff__asset:first-child a { display: block; width: min(100%, 19rem); }
+.sig-handoff__asset figcaption { display: grid; gap: .2rem; margin-top: .6rem; color: var(--faint); font-size: .875rem; }
+.sig-handoff__asset figcaption strong { color: var(--ink); font-weight: 600; }
+.sig-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; margin-top: 1.5rem; }
+.sig-result strong { font-size: clamp(2.1rem, 4.3vw, 3.65rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 500; }
+.sig-result span { color: var(--faint); font-size: .875rem; }
+.sig-system .sig-panel { box-shadow: 0 0 0 1px var(--rule); }
+@media (min-width: 48rem) {
+    .sig-section__header { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .sig-handoff { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; }
+    .sig-handoff__asset:first-child a { width: 100%; }
+    .sig-handoff__fork { grid-column: 1 / -1; }
+    .sig-test-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 html[data-sig-flow] .status__label { display: none !important; }
+
+/* A shared opening keeps the result, product and shortcut in the same place. */
+.case-opening { display: grid; gap: .75rem; margin-top: 2rem; }
+.case-opening__lede { max-width: 42ch; font-size: var(--text-lede); line-height: 1.45; }
+.case-opening__meta, .case-opening__preview figcaption { color: var(--faint); font-size: var(--text-meta); line-height: 1.5; }
+.case-opening__jump { justify-self: start; padding-block: .5rem; min-height: 44px; }
+.case-opening__preview { margin-top: 1rem; }
+.case-opening__media { overflow: hidden; border: 1px solid var(--rule); border-radius: .85rem; background: var(--raised); }
+.case-opening__media video { display: block; width: 100%; height: auto; }
+.case-opening__preview figcaption { margin-top: .5rem; }
+#final-design { scroll-margin-top: 5rem; }
 
 /* ---- The listening corner ---- */
 .lc {
@@ -1232,7 +1251,7 @@ html[data-sig-flow] .status__label { display: none !important; }
     gap: .9rem;
 }
 .lc__email {
-    font: 400 clamp(1.85rem, 3vw, 2.55rem)/1 var(--font-serif), Georgia, serif;
+    font: var(--type-heading-weight) var(--text-section)/1 var(--type-face);
     color: var(--ink);
 }
 .lc__email span { font: .55em var(--font-sans), sans-serif; }
@@ -1952,21 +1971,21 @@ html.lenis, html.lenis body { height: auto; }
 .hero__copy { width: fit-content; max-width: 100%; margin-inline: auto; padding-bottom: 4vh; }
 .hero-title {
     margin: 0 0 clamp(1.5rem, 4vh, 3rem);
-    font-family: var(--font-serif), ui-serif, Georgia, serif;
-    font-weight: 400;
-    font-size: clamp(2.75rem, 7.2cqw, 6rem);
+    font-family: var(--type-face);
+    font-weight: var(--type-heading-weight);
+    font-size: min(5.9cqw, 5rem);
     line-height: 0.98;
-    letter-spacing: -0.025em;
+    letter-spacing: var(--type-heading-tracking);
     color: var(--ink);
     white-space: nowrap;
 }
-.hero__intro { max-width: 29rem; color: var(--ink); font-size: 1.08rem; line-height: 1.55; }
+.hero__intro { max-width: 29rem; color: var(--ink); font-size: var(--text-lede); line-height: 1.5; }
 .hero__intro p { margin: 0 0 0.7rem; }
 .hero__intro a { font-size: 0.95rem; }
 
 @media (max-width: 47.99rem) {
     .hero__copy { width: 100%; }
-    .hero-title { font-size: clamp(2.1rem, 12.3cqw, 5rem); white-space: normal; }
+    .hero-title { font-size: clamp(2rem, 10cqw, 4.5rem); white-space: normal; }
     .hero-title__end { display: block; }
     .hero .photo-slot--hero { display: block; width: min(68%, 19rem); height: auto; aspect-ratio: 1.53; margin: 0.16em 0 0.19em; }
 }

@@ -46,7 +46,7 @@ export default function BandLab() {
       <div className="track-wide">
         <section aria-labelledby="lab-craft">
           <CheckerStrip id="lab-craft" />
-          <ExplorationBand only={['Calendar Timeline', 'Seat View', 'Koi Wishing Pond', 'Gradient exploration', 'ALBUM//ALIVE', 'Gone or Still Here?', 'Choose Assam', 'Banyan Tree']} tune={tune} />
+          <ExplorationBand only={['Seat View', 'Calendar Timeline', 'Koi Wishing Pond', 'Gradient exploration', 'ALBUM//ALIVE', 'Gone or Still Here?', 'Choose Assam', 'Banyan Tree']} tune={tune} />
         </section>
       </div>
       <DialRoot position="top-right" />

@@ -20,9 +20,9 @@ export function Rule() {
  * (`n` is still accepted so existing pages don't need editing; it is ignored.)
  */
 // eslint-disable-next-line no-unused-vars
-export function Heading({ children, n }) {
+export function Heading({ children, n, id }) {
   return (
-    <h2 className="mb-5" data-route="">
+    <h2 id={id} tabIndex={id ? -1 : undefined} className="mb-5" data-route="">
       <span className="headline block">{children}</span>
     </h2>
   )
@@ -47,7 +47,7 @@ export function Overview({ items }) {
     <dl className="overview mt-10 grid gap-x-8 gap-y-7 border-t border-rule pt-7 sm:grid-cols-2">
       {items.map(([k, v]) => (
         <div key={k}>
-          <dt className="text-faint mb-1.5 text-[0.85rem]">{k}</dt>
+          <dt className="type-meta mb-1.5">{k}</dt>
           <dd className="text-ink text-[1rem] leading-relaxed">{v}</dd>
         </div>
       ))}
@@ -181,7 +181,7 @@ export function Numbers({ items, cols = 'grid-cols-2 sm:grid-cols-4' }) {
     <div className={`grid ${cols} gap-px overflow-hidden rounded-xl`} style={{ background: 'var(--rule)', border: '1px solid var(--rule)' }}>
       {items.map(([value, text]) => (
         <div key={text} className="p-4 sm:p-5" style={{ background: 'var(--ground)' }}>
-          <p className="font-serif" style={{ color: 'var(--ink)', fontSize: '2.6rem', lineHeight: 1 }}>
+          <p className="tnum font-medium" style={{ color: 'var(--ink)', fontSize: '2.6rem', lineHeight: 1 }}>
             {value}
           </p>
           <p className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{text}</p>
@@ -204,7 +204,7 @@ export function Impact({ items, note, label = 'Outcome' }) {
         {items.map(([value, text, before]) => (
           <div key={text} className="p-4 sm:p-5" style={{ background: 'var(--ground)' }}>
             {before && <p className="text-faint tnum line-through" style={{ fontSize: '0.9rem', textDecorationColor: 'var(--faint)' }}>{before}</p>}
-            <p className="font-serif" style={{ color: 'var(--ink)', fontSize: '2.2rem', lineHeight: 1.05 }}>{value}</p>
+            <p className="tnum font-medium" style={{ color: 'var(--ink)', fontSize: '2.2rem', lineHeight: 1.05 }}>{value}</p>
             <p className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{text}</p>
           </div>
         ))}
@@ -255,71 +255,24 @@ export function Cards({ items, cols = 'sm:grid-cols-2' }) {
   )
 }
 
-/**
- * A way past the reading, for the people who came for the pictures — and a
- * case study is long enough now that it should admit they exist. Hand-drawn,
- * because it is an aside and should look like one: a note pinned under the
- * opening image, not another button.
- *
- * It scrolls rather than jumps, and moves focus to the section it lands on so
- * a keyboard user arrives where a mouse user does.
- */
-export function SkipTo({ target, children }) {
-  const go = (e) => {
-    const el = document.getElementById(target)
-    if (!el) return
-    e.preventDefault()
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    el.focus({ preventScroll: true })
-    history.replaceState(null, '', `#${target}`)
-
-    // Lazy images above the target load as the page glides past them and push
-    // it down, so the smooth scroll can finish short of where it aimed. Once
-    // it settles, snap the last few pixels.
-    let done = false
-    const settle = () => {
-      if (done) return
-      done = true
-      if (Math.abs(el.getBoundingClientRect().top - 40) > 12) el.scrollIntoView({ behavior: 'auto', block: 'start' })
-    }
-    window.addEventListener('scrollend', settle, { once: true })
-    setTimeout(settle, 1200)
-  }
-
+// Selected case studies open in the same order: outcome, finished work, then the evidence.
+export function CaseStudyOpening({ title, meta, children }) {
   return (
-    <div className="track-full relative z-10 -mt-7 flex justify-end pr-4 sm:-mt-9 sm:pr-10">
-      <a
-        href={`#${target}`}
-        onClick={go}
-        className="skip-note group relative inline-block px-6 pb-3 pt-5 font-reenie-beanie"
-        style={{ color: 'var(--ink)', fontSize: '1.9rem', lineHeight: 1 }}
-      >
-        {/* A wobbly bubble with its tail up toward the image it is talking
-            about. Drawn loose on purpose; a perfect rounded rectangle would
-            read as UI. */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 240 86"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full"
-          style={{ overflow: 'visible' }}
-        >
-          <path
-            d="M34 18 C 70 12, 150 10, 206 15 C 228 17, 236 30, 234 48 C 232 68, 220 78, 190 79 C 140 82, 80 81, 40 78 C 14 76, 5 64, 6 46 C 7 28, 16 20, 34 18 Z M 58 17 L 50 2 L 76 16"
-            fill="var(--ground)"
-            stroke="var(--ink)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-        <span className="relative whitespace-nowrap">
-          {children} <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
-        </span>
-      </a>
-    </div>
+    <header className="case-opening">
+      <h1 className="display">{title}</h1>
+      <p className="case-opening__lede">{children}</p>
+      <p className="case-opening__meta">{meta}</p>
+      <a href="#final-design" className="prose-link case-opening__jump">Jump to the final design <span aria-hidden="true">↓</span></a>
+    </header>
+  )
+}
+
+export function CaseStudyPreview({ children, caption }) {
+  return (
+    <figure data-case-hero className="track-full case-opening__preview">
+      <div className="case-opening__media">{children}</div>
+      <figcaption>{caption}</figcaption>
+    </figure>
   )
 }
 

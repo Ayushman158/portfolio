@@ -161,7 +161,7 @@ function PondHero({ reduceMotion, box }) {
       {/* The words sit above the water, centred like the sign at the head of the pond. */}
       <header className="px-6 pt-20 text-center sm:pt-24" style={{ color: '#EEF3F8' }}>
         <p style={{ fontSize: '0.9rem', opacity: 0.7 }}>Koi Wishing Pond · 2026 · Interactive installation</p>
-        <h1 className="mt-1 font-serif" style={{ fontSize: 'clamp(2.4rem, 1.8rem + 2.6vw, 4.2rem)', lineHeight: 1.04, letterSpacing: '-0.012em' }}>Koi Wishing Pond</h1>
+        <h1 className="display mt-1">Koi Wishing Pond</h1>
         <p className="mx-auto mt-2 max-w-[30rem]" style={{ fontSize: '1rem', lineHeight: 1.5, color: '#B9C6D2' }}>
           {reduceMotion ? 'An interactive koi pond, projected on the floor.' : 'Move over the water. Hold, then let go, to make a wish.'}
         </p>

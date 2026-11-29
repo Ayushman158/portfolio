@@ -1,22 +1,20 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-
-import { Back, Subhead, Tradeoffs } from '../components/case-study'
+import { Back, CaseStudyOpening, CaseStudyPreview, Subhead, Tradeoffs } from '../components/case-study'
 import AnnotatedScreen from '../components/annotated-screen'
 import { W } from './wayfinding'
 import { StepVideo } from './demos'
 import { Compare } from './compare'
 import { MUKTA } from './font'
 import { ColourVision, KeyDiagram, Mismatch, ReadingDistance, REFERENCES } from './system'
-import { ArrowTurn, ForkConstruction, LiveScreen, NightZone, OutOf100, Pan, Stop, SwipeHint, Trip } from './motion'
+import { ArrowTurn, ForkConstruction, LiveScreen, SystemSection, OutOf100, Pan, Stop, SwipeHint, Trip } from './motion'
 
 /*
  * Signal: finding the right platform on the Delhi Metro.
  * The order matters. The 45% to 80% result was measured on the first, white
  * sign, in a phone test with 84 riders (Sheet read 1 Nov 2026). The black
- * "Night panel" system came after and is untested, so it follows the result
- * and is always labelled as a concept. Don't move the numbers next to it.
+ * "Night panel" system came after and remains a proposal. Keep the test
+ * numbers beside the exact artwork that was tested.
  * Iteration 4 lives on at /signal/v4.
  */
 const N = '/signal/night'
@@ -46,15 +44,14 @@ const BOARD_PINS = [
 ]
 
 /* Chapters share an editorial frame; the wayfinding system gets one sign-like pivot below. */
-function Section({ id, title, lede, next, first = false, children }) {
+function Section({ id, title, lede, first = false, finalDesign = false, children }) {
   return (
-    <section id={id} className={`sig-section scroll-mt-24 ${first ? '' : 'pt-24 sm:pt-36'}`}>
-      <header className="grid gap-5 border-t border-rule pt-6 sm:grid-cols-[minmax(13rem,0.72fr)_minmax(0,1.28fr)] sm:gap-12 sm:pt-8">
-        <h2 data-route="" className="headline text-ink" style={{ fontSize: 'clamp(2rem, 3.7vw, 3.75rem)', lineHeight: 1.03, letterSpacing: '-0.025em', textWrap: 'balance' }}>{title}</h2>
-        {lede && <p className="text-ink max-w-[42rem]" style={{ fontSize: '1.12rem', lineHeight: 1.58 }}>{lede}</p>}
+    <section id={id} className={`sig-section scroll-mt-24 ${first ? '' : 'pt-16 sm:pt-24'}`}>
+      <header className="sig-section__header">
+        <h2 data-route="" id={finalDesign ? "final-design" : undefined} tabIndex={finalDesign ? -1 : undefined} className="headline scroll-mt-24">{title}</h2>
+        {lede && <p className="sig-section__lede text-muted">{lede}</p>}
       </header>
       {children}
-      {next && <p className="text-muted mt-20 sm:mt-24" style={{ fontSize: '1.2rem', lineHeight: 1.5, maxWidth: '36rem' }}>{next}</p>}
     </section>
   )
 }
@@ -87,44 +84,19 @@ export const SIGNAL_TEST_METHOD = '84 of 120 riders completed all eight tasks on
 export const SIGNAL_TEST_SAMPLE = 'Most participants rode weekly. Only seven had ridden the metro one to five times, so the study tells us less about the occasional riders I designed for.'
 export const SIGNAL_NEXT_TEST = 'I’d test the black-panel system with first-time and occasional riders at Kashmere Gate. I’d watch whether they carry platform 5 from ticket to gate to fork, and record where they hesitate, take a wrong turn, or ask for help.'
 
-/* Show both conditions up front so the result is attached to the tested artwork. */
 function Hero() {
   return (
-    <section id="overview" className="measure scroll-mt-24 pb-4 pt-[4.75rem] sm:pt-20">
-      <div className="track-full">
-        <div className="sig-hero-masthead">
-          <Back />
-          <span>Case study · 2026</span>
-        </div>
-
-        <header className="grid items-end gap-4 py-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8">
-          <h1 className="sig-hero-title" style={{ fontSize: 'clamp(3rem, 7vw, 6rem)' }}>Signal</h1>
-          <div>
-            <p className="text-ink" style={{ fontSize: 'clamp(1.04rem, 2vw, 1.3rem)', lineHeight: 1.35 }}>You’re at Kashmere Gate. Which way gets you to Lajpat Nagar?</p>
-            <p className="text-faint mt-1 text-sm">Delhi Metro wayfinding · Solo research, design and prototyping · Student project</p>
-          </div>
-        </header>
-
-        <div className="grid grid-cols-2 gap-2 sm:gap-5" aria-label="Kashmere Gate sign comparison">
-          {[
-            ['Existing sign', 'kg-today', 'The existing Kashmere Gate fork sign gives directions using line termini.'],
-            ['First redesign · as tested', 'kg-new', 'The first redesign gives each platform a row. Platform 5 is violet, with Mandi House and Lajpat Nagar listed.'],
-          ].map(([label, file, alt]) => (
-            <figure key={file} className="m-0 min-w-0">
-              <a href={`${W}/${file}.jpg`} target="_blank" rel="noreferrer" className="block rounded-md" aria-label={`Open ${label.toLowerCase()} at full size`}>
-                <img src={`${W}/${file}.jpg`} width={1250} height={780} alt={alt} className="block h-auto w-full rounded-md" />
-              </a>
-              <Cap>{label}</Cap>
-            </figure>
-          ))}
-        </div>
-        <p className="text-ink mt-5 max-w-[42rem]" style={{ lineHeight: 1.5 }}>
-          I gave each platform its own row, with an arrow, the platform number in the line’s colour, and two stops along the way.
-          First-attempt platform accuracy rose from <strong>45% to 80%</strong> in a phone study with 84 riders.
-        </p>
-        <Note>{SIGNAL_TEST_SAMPLE}</Note>
-      </div>
-    </section>
+    <div id="overview" className="sig-wide sig-overview scroll-mt-24 pt-20 sm:pt-28 lg:pt-32">
+      <Back />
+      <CaseStudyOpening title="Signal" meta="2026 · Delhi Metro wayfinding · Student project">
+        One platform number, from the ticket to the train.
+      </CaseStudyOpening>
+      <CaseStudyPreview caption="Final proposal · Fork sign and AI-generated concourse concept.">
+        <video controls muted playsInline preload="none" width={1280} height={720}
+          src="/signal/clips/sign-in-place.mp4" poster={`${N}/hero.jpg`}
+          aria-label="The proposed fork sign on its grid and in an illustrated metro concourse" />
+      </CaseStudyPreview>
+    </div>
   )
 }
 
@@ -144,24 +116,36 @@ function SystemPivot() {
   )
 }
 
-/* The ticket carries the whole trip. The gate and fork only need the next decision. */
+const HANDOFF = [
+  {
+    label: 'Ticket', file: 'ticket-new', width: 928, height: 1446,
+    alt: 'Sample ticket for Vinobapuri showing Violet Line platform 5 and the change at Lajpat Nagar.',
+    caption: 'Platform 5 is printed on the ticket.',
+  },
+  {
+    label: 'Fare gate', file: 'fare-gate-qr', width: 1262, height: 756,
+    alt: 'Proposed fare-gate screen showing a check mark and Violet Line platform 5.',
+    caption: 'The QR scan confirms platform 5. AI-generated concept image.',
+  },
+]
+
 function PlatformHandoff() {
   return (
-    <ol className="mt-10 grid list-none gap-8 p-0 sm:grid-cols-3 sm:gap-5">
-      {[
-        ['Ticket', 'ticket-new', 928, 1446, 'The sample ticket prints platform 5 on the Violet Line and the change at Lajpat Nagar.', 'Prints platform 5 and the Violet Line, then where to change. Sample ticket.'],
-        ['Fare gate', 'fare-gate-qr', 1262, 756, 'The proposed fare-gate screen shows a tick and violet platform 5.', 'Confirms platform 5 after a QR scan. AI-generated concept image.'],
-        ['Fork sign', 'night-fork', 2400, 300, 'The original black-panel fork artwork directs platform 5 straight ahead with Mandi House and Lajpat Nagar as cues.', 'Shows where to walk using 5, violet, and station names. Later black-panel concept.'],
-      ].map(([title, file, width, height, alt, description]) => (
-        <li key={file} className="min-w-0 border-t border-rule pt-3">
-          <h3 className="text-ink font-semibold">{title}</h3>
-          <a href={`${N}/${file}.jpg`} target="_blank" rel="noreferrer" aria-label={`Open the ${title.toLowerCase()} at full size`} className="mt-3 block h-44 overflow-hidden rounded-md sm:h-48" style={{ background: '#151515' }}>
-            <img src={`${N}/${file}.jpg`} width={width} height={height} loading="lazy" alt={alt} className="block h-full w-full object-contain" />
+    <div className="sig-handoff">
+      {HANDOFF.map(({ label, file, width, height, alt, caption }) => (
+        <figure key={file} className="sig-handoff__asset">
+          <a href={`${N}/${file}.jpg`} target="_blank" rel="noreferrer" aria-label={`Open ${label.toLowerCase()} at full size`}>
+            <img src={`${N}/${file}.jpg`} width={width} height={height} loading="lazy" alt={alt} />
           </a>
-          <p className="text-muted mt-3 text-sm">{description}</p>
-        </li>
+          <figcaption><strong>{label}</strong><span>{caption}</span></figcaption>
+        </figure>
       ))}
-    </ol>
+      <div className="sig-handoff__fork">
+        <Fig src={`${N}/night-fork.jpg`} w={2400} h={300} wide className="mt-0"
+          alt="Proposed Kashmere Gate fork sign: platform 5 is violet and points straight ahead, beside Mandi House and Lajpat Nagar."
+          cap="Fork sign · The same platform number tells riders where to walk." />
+      </div>
+    </div>
   )
 }
 
@@ -170,40 +154,6 @@ function PlatformHandoff() {
  * few minutes; `/signal/detail` (detail) is the full system, for interviews.
  * Parts wrapped in `detail &&` appear only in the full version.
  */
-
-/*
- * The sign, then the sign in place: a 7-second loop built from the page's own
- * artwork (the construction grid draws across the fork sign, then a slow push
- * into the concourse). Plays while on screen; Reduced Motion gets the still.
- */
-function SignClip() {
-  const ref = useRef(null)
-  useEffect(() => {
-    const v = ref.current
-    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }, { threshold: 0.4 })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-  return (
-    <figure className="track-wide case-fig mt-16">
-      <video
-        ref={ref}
-        src="/signal/clips/sign-in-place.mp4"
-        poster={`${N}/hero.jpg`}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label="The new fork sign on its construction grid, then hanging in a metro concourse while commuters blur past"
-        className="block h-auto w-full rounded-lg"
-        width={1280}
-        height={720}
-      />
-      <Cap>The sign on its grid, then in place. AI-generated concept image.</Cap>
-    </figure>
-  )
-}
 
 const TRIP = [
   { label: 'Kashmere Gate · Street', question: 'Where is my station?', src: `${N}/mock-street.jpg`, w: 2000, h: 1333, alt: 'Kashmere Gate street totem with the metro symbol, three line names and Gate 3', cap: 'The totem names the station, its lines and the entrance. Concept image.' },
@@ -282,6 +232,55 @@ export const SYSTEM = [
   },
 ]
 
+function TestEvidence({ detail = false }) {
+  return (
+    <Section id="result" title="What I tested" lede={detail ? SIGNAL_TEST_METHOD : "The phone study compared the existing sign with my first redesign."}>
+      <p className="sig-result">
+        <strong className="tnum">45% → 80%</strong><span>First-attempt platform accuracy · 84 riders</span>
+      </p>
+      <div className="sig-test-images">
+        <Fig src={`${W}/kg-today.jpg`} w={1250} h={780} className="mt-0"
+          alt="The existing Kashmere Gate fork sign uses line termini for directions."
+          cap="Existing sign" />
+        <Fig src={`${W}/kg-new.jpg`} w={1250} h={780} className="mt-0"
+          alt="The first redesign gives each platform a row. Platform 5 is violet, with Mandi House and Lajpat Nagar listed."
+          cap="First redesign, as tested" />
+      </div>
+      <Note>{detail ? SIGNAL_TEST_SAMPLE : 'Most participants rode weekly. Only seven had ridden one to five times.'}</Note>
+      {detail && <div className="mt-8 grid items-start gap-6 sm:grid-cols-2 sm:gap-12">
+        <div>
+          <p className="text-ink" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+            The biggest gain was for destinations printed on the sign. First-attempt accuracy rose from 48% to 91% for those destinations and from 39% to 60% for the others.
+          </p>
+          <OutOf100 before={45} after={80} />
+        </div>
+        <div style={{ fontSize: '0.98rem', lineHeight: 1.5 }}>
+          <p className="text-faint mb-3" style={{ fontSize: '0.85rem' }}>Share of attempts, existing signs → first redesign</p>
+          <dl className="space-y-3">
+            {[
+              ['Right first try, when the sign named their stop', '48% → 91%'],
+              ['Right first try, when it didn’t', '39% → 60%'],
+              ['Answered “not sure”', '26% → 10%'],
+            ].map(([k, v]) => (
+              <div key={k} className="flex items-baseline justify-between gap-4 border-t border-rule pt-2">
+                <dt className="text-ink">{k}</dt>
+                <dd className="tnum m-0 shrink-0">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <Note>The test measured platform choices on a phone using station photos.</Note>
+          <p className="text-ink mt-4">Across the task set, 56 riders scored higher with the first redesign, 18 tied, and 10 scored lower.</p>
+        </div>
+      </div>}
+      {detail && <>
+        <Part label="What riders needed to remember"><KeyDiagram /></Part>
+        <Part label="How far the first sign reads"><ReadingDistance /></Part>
+        <Part label="In the first sign, colour is never the only cue"><ColourVision /></Part>
+      </>}
+    </Section>
+  )
+}
+
 export default function SignalContent({ detail = false }) {
   return (
     <main className="sig-page">
@@ -291,10 +290,8 @@ export default function SignalContent({ detail = false }) {
         </p>
       )}
       <Hero />
-      {/* One column and one left edge for the whole page: tracks are neutralised inside .sig-flow. */}
-      <div className="measure pt-12 sm:pt-20"><div className="track-full sig-flow">
-
-        {detail && <>
+      {detail && (
+      <div className="sig-wide sig-flow pt-12 sm:pt-20">
         <dl className="sig-project-meta" aria-label="Project scope and context">
           <div className="sig-project-meta__scope">
             <dt>Scope</dt>
@@ -315,7 +312,7 @@ export default function SignalContent({ detail = false }) {
         </dl>
 
         {/* ---------- The problem ---------- */}
-        <Section id="problem" title="The problem" next="I focused on the riders with the least to fall back on." lede="Signs name each platform by the last station on its line, which doesn’t help someone who knows only where they’re going. Once lost underground, there’s often no signal for a map.">
+        <Section id="problem" title="The problem" lede="Signs name each platform by the last station on its line, which doesn’t help someone who knows only where they’re going. Once lost underground, there’s often no signal for a map.">
           <Mismatch />
           <p className="text-ink mt-16" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
             It happened to me first. On every ride I was unsure which way to go and which gate to leave by.
@@ -336,7 +333,7 @@ export default function SignalContent({ detail = false }) {
         </Section>
 
         {/* ---------- Who it's for ---------- */}
-        <Section id="who" title="Who it’s for" next="So I started with the sign itself." lede="First-time and occasional riders, who know where they’re going but not how the network is laid out. I designed around two personas.">
+        <Section id="who" title="Who it’s for" lede="First-time and occasional riders, who know where they’re going but not how the network is laid out. I designed around two personas.">
           <div className="sig-personas">
             {[
               ['Neha', '/signal/personas/neha.png', 'Minimal illustrated portrait of Neha, a fictional first-time Delhi Metro rider', 'First time on this route. She has a phone. She knows the place, not the station.'],
@@ -357,57 +354,21 @@ export default function SignalContent({ detail = false }) {
           <Note className="mt-6 max-w-[38rem]">Neha and Mohan-ji are personas. Most of the 84 people in the test ride weekly, and only 7 had ridden 1 to 5 times, so riders like these two are under-represented in the result.</Note>
         </Section>
 
-        </>}
+        <TestEvidence detail />
+      </div>
+      )}
 
-        {/* ---------- The test ---------- */}
-        <Section id="result" title="What I tested" first={!detail} lede={SIGNAL_TEST_METHOD}>
-          <div className={detail ? 'mt-8 grid items-start gap-6 sm:grid-cols-2 sm:gap-12' : 'mt-6 max-w-[42rem]'}>
-            <div>
-              <p className="text-ink" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
-                The biggest gain was for destinations printed on the sign. First-attempt accuracy rose from 48% to 91% for those destinations and from 39% to 60% for the others.
-              </p>
-              {detail && <OutOf100 before={45} after={80} />}
-            </div>
-            {detail && <div style={{ fontSize: '0.98rem', lineHeight: 1.5 }}>
-              <p className="text-faint mb-3" style={{ fontSize: '0.85rem' }}>Share of attempts, existing signs → first redesign</p>
-              <dl className="space-y-3">
-                {[
-                  ['Right first try, when the sign named their stop', '48% → 91%'],
-                  ['Right first try, when it didn’t', '39% → 60%'],
-                  ['Answered “not sure”', '26% → 10%'],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex items-baseline justify-between gap-4 border-t border-rule pt-2">
-                    <dt className="text-ink">{k}</dt>
-                    <dd className="tnum m-0 shrink-0">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Note>The test measured platform choices on a phone using station photos.</Note>
-              <p className="text-ink mt-4">Across the task set, 56 riders scored higher with the first redesign, 18 tied, and 10 scored lower.</p>
-            </div>}
-          </div>
-          {detail && <>
-            <Part label="What riders needed to remember"><KeyDiagram /></Part>
-            <Part label="How far the first sign reads"><ReadingDistance /></Part>
-            <Part label="In the first sign, colour is never the only cue"><ColourVision /></Part>
-          </>}
-        </Section>
-
-      </div></div>
-
-      {/* The story turns here, so the whole page does too: it changes colour as this section arrives. */}
-      <NightZone><div className="measure pb-28 pt-24 sm:pt-32"><div className="track-full sig-flow">
+      <SystemSection><div className="sig-wide sig-flow pb-24 pt-16 sm:pt-24">
 
         {detail ? <>
         <SystemPivot />
 
         {/* ---------- The system ---------- */}
-        <Section id="system" first title="One visual system" next="Here it is across one trip." lede="The tested signs worked, but they looked like app screens, and each piece had been designed alone. So I set one system for everything: near-black panels, colour only for platforms and lines, one arrow and one typeface.">
-          <SignClip />
-          <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-end gap-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:gap-8 [&_figure]:mt-0">
-            <figure className="case-fig max-w-[13rem] sm:max-w-none"><img src={`${W}/kg-new.jpg`} width={1250} height={780} loading="lazy" alt="The first redesign of the Kashmere Gate sign, as tested: a panel with platform numbers, arrows and station names" className="block h-auto w-full rounded-lg" /><Cap>Before: the sign I tested.</Cap></figure>
-            <div className="min-w-0"><ForkConstruction alt="The same Kashmere Gate fork on the black panel: platform 3 to the left, platforms 1, 2 and 5 straight ahead, platform 4 to the right, each with two stations in Hindi and English" cap="The same sign in the new system. The information hasn’t changed, only the look, so the test result doesn’t apply to it yet. The grid unit is 40 mm." /></div>
-          </div>
+        <Section id="system" first finalDesign title="One visual system" lede="One arrow, one typeface, and colour reserved for platforms and lines.">
+          <ForkConstruction
+            alt="Proposed black-panel fork sign: platform 3 left, platforms 1, 2 and 5 straight ahead, and platform 4 right."
+            cap="Proposed fork sign on a 40 mm grid. The layout still needs a station test."
+          />
           {detail && (
             <>
               <Part label="One arrow, turned in 45° steps"><ArrowTurn /></Part>
@@ -419,26 +380,29 @@ export default function SignalContent({ detail = false }) {
         </Section>
 
         {/* ---------- Street to exit ---------- */}
-        <Section id="signs" title="Kashmere Gate to Vinobapuri" next="Screens build on the same signs." lede="Neha starts on Violet Line platform 5, changes at Lajpat Nagar, then takes Pink Line platform 3 to Vinobapuri. This trip uses the proposed signs and paper ticket.">
+        <Section id="signs" title="Kashmere Gate to Vinobapuri" lede="Neha starts on Violet Line platform 5, changes at Lajpat Nagar, then takes Pink Line platform 3 to Vinobapuri. This trip uses the proposed signs and paper ticket.">
           <Trip>
             {TRIP.map((stop) => <Stop key={stop.label} {...stop} />)}
           </Trip>
           <p className="mt-10 text-sm text-muted">See <a className="prose-link" href="#saathi">Saathi for a separate trip ending at Lajpat Nagar</a>.</p>
         </Section>
         </> : (
-          <Section id="system" first title="Platform 5, from ticket to fork" lede="I kept the platform number consistent so riders could recognise it at each decision. The later black-panel system is a proposal and still needs a station test.">
-            <PlatformHandoff />
-            <ul className="mt-8 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm" aria-label="Explore the rest of Signal">
-              <li><a className="prose-link" href="/signal/detail#signs">Follow the full journey</a></li>
-              <li><a className="prose-link" href="/signal/detail#saathi">Explore Saathi</a></li>
-              <li><a className="prose-link" href="/signal/detail#manual">Explore the standards manual</a></li>
-            </ul>
-          </Section>
+          <>
+            <Section id="system" first finalDesign title="Platform 5, from ticket to fork" lede="A proposal for Kashmere Gate. The same number leads riders past the gate and through the concourse.">
+              <PlatformHandoff />
+              <ul className="mt-7 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm" aria-label="Explore the rest of Signal">
+                <li><a className="prose-link" href="/signal/detail#signs">Full station journey</a></li>
+                <li><a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a></li>
+                <li><a className="prose-link" href="/signal/detail#manual">Standards manual</a></li>
+              </ul>
+            </Section>
+            <TestEvidence />
+          </>
         )}
 
         {detail && (<>
         {/* ---------- Screens ---------- */}
-        <Section id="screens" title="Station and in-train screens" next="The paper ticket and the gate use the same information." lede="Stations don’t have these screens at forks yet, so this part is a proposal. Screens add live times, and the printed signs stay.">
+        <Section id="screens" title="Station and in-train screens" lede="The proposed screens add live times alongside the printed signs.">
           <Fig wide src={`${N}/digital-fork.jpg`} w={2400} h={300} alt="The fork as a live screen: the same layout as the static sign, with minutes to the next train beside each platform" cap="The fork sign with minutes added." />
           <LiveScreen cap="The next train, then arriving, then a service change." />
           <Fig src="/signal/mockups/train-display.png" w={1536} h={1024} className="mt-16" alt="Concept image of an in-train display above the doors showing Mandi House as the next station, doors opening on the left, and the following Violet Line stops" cap="Next station, door side and what comes after. AI-generated concept image." />
@@ -456,7 +420,7 @@ export default function SignalContent({ detail = false }) {
         </Section>
 
         {/* ---------- Ticket and gate ---------- */}
-        <Section id="ticket" title="The ticket and the gate" next="These rules are written down so someone else could build this." lede="The ticket carries the same information, in black on today’s 58 mm roll. If there’s a problem at the gate, the screen points to Customer Care, and staff give the reason in private.">
+        <Section id="ticket" title="The ticket and the gate" lede="The ticket fits the existing 58 mm roll. The gate confirms the platform or directs riders to Customer Care.">
           <Fig src={`${N}/fare-gate-qr.jpg`} w={1262} h={756} className="mt-16" alt="Concept image of a metro fare gate screen showing a tick and platform 5, Violet Line, Mandi House and Lajpat Nagar" cap="A QR scan confirms the first platform. A smart card tap shows only a tick, so nobody sees a balance. AI-generated concept image." />
           <div className="track-wide mt-8 grid items-start gap-4 sm:grid-cols-[minmax(0,19rem)_minmax(0,32rem)]">
             <figure className="case-fig">
@@ -474,7 +438,7 @@ export default function SignalContent({ detail = false }) {
         </Section>
 
         {/* ---------- Manual ---------- */}
-        <Section id="manual" title="The standards manual" lede="The manual follows the rider through the station, from the paper ticket to the signs and live screens.">
+        <Section id="manual" title="The standards manual" lede="The rules for tickets, signs, and live screens.">
           <p className="mt-5 text-sm text-muted">{MANUAL_SCOPE}</p>
           <div className="track-wide mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2">
             {MANUAL_PREVIEW.map(({ label, src, alt, w, h, cap }) => (
@@ -495,7 +459,7 @@ export default function SignalContent({ detail = false }) {
         </Section>
 
         {/* ---------- Saathi ---------- */}
-        <Section id="saathi" title="Saathi, the route finder" next="These are the limits I know about." lede="In this separate trip to Lajpat Nagar Central Market, riders scan a QR board and see the route and exit on one screen.">
+        <Section id="saathi" title="Saathi, the route finder" lede="A QR board opens the route and exit for Lajpat Nagar Central Market.">
           <AnnotatedScreen
             src="/signal/gallery/board-inside.jpg"
             width={780}
@@ -523,7 +487,7 @@ export default function SignalContent({ detail = false }) {
         </>)}
 
         {/* ---------- Limits ---------- */}
-        <Section id="limits" title="What I’d test next" lede={SIGNAL_NEXT_TEST}>
+        <Section id="limits" title="What I’d test next" lede={detail ? SIGNAL_NEXT_TEST : "Can first-time riders follow Platform 5 from ticket to fork in the station?"}>
           {detail && <>
           <div className="mt-16">
             <Tradeoffs items={[
@@ -547,10 +511,11 @@ export default function SignalContent({ detail = false }) {
         </Section>
 
         <footer className="mt-20 space-y-3 border-t border-rule pt-6 text-faint" style={{ fontSize: '0.85rem', lineHeight: 1.55 }}>
-          <p>This is the fifth idea in the project. The fourth is written up too: <a className="prose-link" href="/signal/v4">when to stop waiting during a delay</a>.</p>
-          <p>Network data from OpenStreetMap; only Kashmere Gate and Lajpat Nagar are checked on site. A student proposal, not made with or for DMRC.</p>
+          {detail && <p>Network data from OpenStreetMap; only Kashmere Gate and Lajpat Nagar were checked on site.</p>}
+          <p>Student proposal. Independent of DMRC.</p>
+          <a className="prose-link" href="/signal/v4">Earlier study: waiting during a delay</a>
         </footer>
-      </div></div></NightZone>
+      </div></SystemSection>
     </main>
   )
 }
