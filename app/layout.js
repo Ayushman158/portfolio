@@ -1,3 +1,4 @@
+import { Agentation } from 'agentation'
 import './globals.css'
 import './phosphor.css'
 import { ThemeProvider, themeInitScript, Lamp } from './components/theme'
@@ -6,28 +7,6 @@ import AwayTitle from './components/away-title'
 import StatusBar from './components/status-bar'
 import SmoothScroll from './components/smooth-scroll'
 import PageReveal from './components/page-reveal'
-import localFont from 'next/font/local'
-import { Inter, Reenie_Beanie } from 'next/font/google'
-
-const sans = localFont({
-  src: '../public/fonts/figtree-latin.woff2',
-  weight: '400 700',
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-// Inter is available to project demos and the typography comparison.
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  preload: false
-})
-
-const reenieBeanie = Reenie_Beanie({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-reenie-beanie'
-})
 
 // One positioning line, everywhere. It matches the home h1 and the Connect
 // section rather than offering a third phrasing to anyone reading the preview.
@@ -64,8 +43,9 @@ export const viewport = { themeColor: '#121110' }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" className={`${sans.variable} ${inter.variable} ${reenieBeanie.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <link rel="stylesheet" href="/fonts/site-type.css" />
         {/* Apply any saved preference before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Without scripts nothing runs the entrance, so show what it reveals. */}
@@ -81,6 +61,7 @@ export default function RootLayout({ children }) {
           <SmoothScroll />
           <PageReveal />
           {children}
+          {process.env.NODE_ENV === 'development' && <Agentation />}
         </ThemeProvider>
       </body>
     </html>

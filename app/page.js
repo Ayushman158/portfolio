@@ -3,14 +3,13 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion, useReducedMotion } from 'motion/react'
-import LetterSwap from './components/letter-swap'
 import SelectedWork from './components/shipped'
 import ListeningCorner from './components/listening-corner'
 import CraftBand from './components/exploration-band'
 import CheckerStrip from './components/checker-strip'
 import PhotoSlot from './components/photo-slot'
-import EditedIntro from './components/edited-intro'
 import PixelGlow from './components/pixel-glow'
+import SeatViewLink from './components/seat-view-link'
 
 export default function Home() {
   const reduceMotion = useReducedMotion()
@@ -28,25 +27,24 @@ export default function Home() {
   return (
     <>
     {/* The lamp's light in pixels, gathering into the photo window on scroll. */}
-    <PixelGlow target=".photo-slot--hero" clear="#hero-copy" clearText="#hero-copy .hero-title, #hero-copy .hero__intro" />
+    <PixelGlow target=".photo-slot--hero" clear="#hero-copy" clearText="#hero-copy .hero-title__text, #hero-copy .hero__intro" />
     {/* data-wall: the home page is a cream wall the work hangs on (globals.css). */}
     <main data-wall className="measure min-h-screen pb-8 pt-20 sm:pb-12 sm:pt-28 lg:pt-36">
       <div className="hero track-wide">
         <div id="hero-copy" className="hero__copy">
-          <h1 className="hero-title" aria-label="I make the next step clear.">
-            <LetterSwap>I make the</LetterSwap>{' '}
-            <PhotoSlot className="photo-slot--hero" />{' '}
-            <span className="hero-title__end">next step clear.</span>
+          <h1 className="hero-title">
+            <span className="hero-title__line"><span className="hero-title__text">Designing experiences</span></span>{' '}
+            <span className="hero-title__line hero-title__line--photo">
+              <span className="hero-title__pair">
+                <span className="hero-title__text">with care</span>{' '}
+                <PhotoSlot className="photo-slot--hero" />
+              </span>{' '}
+              <span className="hero-title__text">and a little delight.</span>
+            </span>
           </h1>
-          <div className="hero__intro">
-            <p>I’m Ayushman, a designer.</p>
-            <EditedIntro skip={returning} mode="mark" className="" />
-            {/* No "Selected work ↓" link here any more: he chose no scroll cue
-                (Nov 2026); the work starts right under the first screen. */}
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <Link href="/about" className="prose-link">More about me</Link>
-              <a href="https://gnr-stadium-seat-view.netlify.app" target="_blank" rel="noopener noreferrer" className="prose-link">Try Seat View <span aria-hidden="true">↗</span></a>
-            </div>
+          <div className="hero__intro flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <Link href="/about" className="prose-link">More about me</Link>
+            <SeatViewLink />
           </div>
         </div>
       </div>

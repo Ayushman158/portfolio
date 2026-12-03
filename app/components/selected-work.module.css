@@ -3,7 +3,6 @@
 
 .projects {
   display: grid;
-  --title-font: var(--font-serif);
   --title-size: clamp(3rem, 6vw, 6rem);
 }
 
@@ -30,7 +29,7 @@
   background: var(--raised);
 }
 
-.media img {
+.media :is(img, video) {
   display: block;
   width: 100%;
   height: 100%;
@@ -49,7 +48,6 @@
 .copy :is(h2, h3) {
   margin: .3rem 0 .55rem;
   color: var(--ink);
-  font-family: var(--title-font);
   font-size: var(--title-size);
   font-weight: var(--title-weight, 400);
   line-height: .96;
@@ -79,14 +77,31 @@
 
 .link:is(:hover, :focus-visible) .read { text-decoration: underline; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .read > span {
+    display: inline-block;
+    transition: transform var(--duration-medium) var(--ease-smooth-out);
+  }
+
+  .link:focus-visible .read > span {
+    transform: translateX(var(--distance-micro));
+    transition-duration: var(--duration-quick);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .link:hover .read > span {
+    transform: translateX(var(--distance-micro));
+    transition-duration: var(--duration-quick);
+  }
+}
+
 .projects[data-layout='gallery'] {
-  --title-font: var(--font-inter), var(--font-sans), Arial, sans-serif;
   --title-size: clamp(2.65rem, 5.5vw, 5.1rem);
   --title-weight: 500;
 }
 
 .projects[data-layout='feature'] {
-  --title-font: var(--type-face);
   --title-weight: var(--type-heading-weight);
   --title-size: var(--text-title);
 }

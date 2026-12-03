@@ -13,14 +13,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 
-const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)'
-
 export function Compare({ before, after, beforeLabel = 'Today', afterLabel = 'Redesign', aspect = '1250 / 780' }) {
   const box = useRef(null)
+  const cancelHint = useRef(null)
   const reduce = useReducedMotion()
   const [pos, setPos] = useState(50)
   const [dragging, setDragging] = useState(false)
-  const [glide, setGlide] = useState(false)
+  const [motion, setMotion] = useState(null)
 
   const fromPointer = (e) => {
     const r = box.current.getBoundingClientRect()
@@ -28,14 +27,15 @@ export function Compare({ before, after, beforeLabel = 'Today', afterLabel = 'Re
   }
   const onDown = (e) => {
     if (e.button !== 0) return
+    cancelHint.current?.()
     e.currentTarget.setPointerCapture(e.pointerId)
     setDragging(true)
-    setGlide(!reduce)
+    setMotion(reduce ? null : 'glide')
     setPos(fromPointer(e))
   }
   const onMove = (e) => {
     if (!dragging) return
-    setGlide(false)
+    setMotion(null)
     setPos(fromPointer(e))
   }
   const onUp = () => setDragging(false)
@@ -43,24 +43,34 @@ export function Compare({ before, after, beforeLabel = 'Today', afterLabel = 'Re
   // A single hint when the photo first comes into view.
   useEffect(() => {
     if (reduce || typeof IntersectionObserver === 'undefined' || !box.current) return
-    let t1 = 0
-    let t2 = 0
+    let preview
+    let reset
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
       io.disconnect()
-      setGlide(true)
-      t1 = window.setTimeout(() => setPos(28), 450)
-      t2 = window.setTimeout(() => setPos(50), 1350)
+      preview = window.setTimeout(() => {
+        setMotion('hint')
+        setPos(28)
+      }, 450)
+      reset = window.setTimeout(() => setPos(50), 1350)
     }, { threshold: 0.6 })
+    cancelHint.current = () => {
+      io.disconnect()
+      window.clearTimeout(preview)
+      window.clearTimeout(reset)
+    }
     io.observe(box.current)
-    return () => { io.disconnect(); window.clearTimeout(t1); window.clearTimeout(t2) }
+    return () => {
+      cancelHint.current()
+      cancelHint.current = null
+    }
   }, [reduce])
 
-  const motion = glide ? `${dragging ? 180 : 650}ms ${EASE}` : '0ms'
   return (
     <div
       ref={box}
       className="cmp relative select-none overflow-hidden rounded-xl"
+      data-motion={motion}
       style={{ aspectRatio: aspect, border: '1px solid var(--rule)', cursor: dragging ? 'grabbing' : 'ew-resize', touchAction: 'pan-y' }}
       onPointerDown={onDown}
       onPointerMove={onMove}
@@ -72,8 +82,8 @@ export function Compare({ before, after, beforeLabel = 'Today', afterLabel = 'Re
         src={after.src}
         alt={after.alt}
         draggable={false}
-        className="absolute inset-0 block h-full w-full object-cover"
-        style={{ clipPath: `inset(0 0 0 ${pos}%)`, transition: `clip-path ${motion}` }}
+        className="cmp__after absolute inset-0 block h-full w-full object-cover"
+        style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
       />
 
       {/* labels sit in the corners and fade as the divider covers them */}
@@ -81,7 +91,7 @@ export function Compare({ before, after, beforeLabel = 'Today', afterLabel = 'Re
       <span className="cmp__tag" style={{ right: '0.75rem', opacity: pos > 86 ? 0 : 1, background: '#fbfbf8', color: '#242424' }}>{afterLabel}</span>
 
       {/* the divider: a paper hairline with a round grip */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0" style={{ left: `${pos}%`, transition: `left ${motion}` }}>
+      <div aria-hidden="true" className="cmp__divider pointer-events-none absolute inset-y-0" style={{ left: `${pos}%` }}>
         <span className="absolute inset-y-0 -ml-px w-[2px]" style={{ background: '#fbfbf8', boxShadow: '0 0 0 1px rgba(18,18,18,.12)' }} />
         <span className="cmp__grip">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -96,7 +106,8 @@ export function Compare({ before, after, beforeLabel = 'Today', afterLabel = 'Re
         max="100"
         step="1"
         value={Math.round(pos)}
-        onChange={(e) => { setGlide(!reduce); setPos(Number(e.target.value)) }}
+        onFocus={() => { cancelHint.current?.(); setMotion(null) }}
+        onChange={(e) => { setMotion(reduce ? null : 'glide'); setPos(Number(e.target.value)) }}
         aria-label={`Compare ${beforeLabel.toLowerCase()} and ${afterLabel.toLowerCase()}: the share of the photo showing ${beforeLabel.toLowerCase()}`}
         aria-valuetext={`${Math.round(pos)}% ${beforeLabel.toLowerCase()}, ${100 - Math.round(pos)}% ${afterLabel.toLowerCase()}`}
         className="cmp__range"

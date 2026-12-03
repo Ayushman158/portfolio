@@ -6,15 +6,16 @@
 <title>Koi Wishing Pond, in your browser — Ayushman Bharadwaj</title>
 <meta name="description" content="The Koi Wishing Pond installation, running in the browser. Move over the water to make ripples; hold, then let go, to make a wish.">
 <link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/fonts/site-type.css">
 <style>
   :root { --ink: #e8eef5; --faint: #9aa7b4; --line: rgba(255,255,255,.14); }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden;
-    font: 16px/1.5 "Avenir Next", ui-sans-serif, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    font: 16px/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
   canvas#pond { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
   canvas#pond.idle { cursor: default; }
   svg#bank { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  #bank text { fill: rgba(209, 230, 255, .78); font: 400 30px "Avenir Next", ui-sans-serif, system-ui, sans-serif; letter-spacing: .02em; }
+  #bank text { fill: rgba(209, 230, 255, .78); font: 400 30px var(--font-sans); letter-spacing: .02em; }
 
   .bar { position: fixed; left: 0; right: 0; display: flex; align-items: center; gap: 10px; padding: 16px 20px; pointer-events: none; }
   .bar > * { pointer-events: auto; }
@@ -35,7 +36,7 @@
   #intro.gone { opacity: 0; pointer-events: none; }
   .card { max-width: 30rem; margin: 20px; padding: 28px 30px 26px; border: 1px solid var(--line); border-radius: 18px;
     background: rgba(8, 13, 20, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .card h1 { margin: 0 0 6px; font: 400 2rem/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
+  .card h1 { margin: 0 0 6px; font: 400 2rem/1.1 var(--font-sans); letter-spacing: -.01em; }
   .card p { margin: 0 0 14px; color: var(--faint); }
   .card ol { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 8px; }
   .card li { display: grid; grid-template-columns: 1.6rem 1fr; }

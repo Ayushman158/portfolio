@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import manifest from '../../public/signal/clips/clips.json'
 import { Phone } from './device'
+import { PlayButton } from '../components/loop-preview'
 
 const C = '/signal/clips'
 
@@ -44,16 +45,6 @@ function Frame({ shape, children }) {
     <div className={`relative overflow-hidden ${r}`} style={{ border: '6px solid #121212', background: '#121212', boxShadow: '0 0 0 1px var(--rule)' }}>
       {children}
     </div>
-  )
-}
-
-function PlayButton({ playing, toggle, label }) {
-  return (
-    <button type="button" onClick={toggle} aria-label={playing ? `Pause ${label}` : `Play ${label}`} className="sig-play absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full" style={{ background: 'var(--ground)', color: 'var(--ink)', border: '1px solid var(--rule)' }}>
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-        {playing ? <path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" /> : <path d="M3 1.5v11l9-5.5z" fill="currentColor" />}
-      </svg>
-    </button>
   )
 }
 

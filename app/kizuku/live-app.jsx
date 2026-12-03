@@ -53,9 +53,7 @@ export default function LiveApp() {
   return (
     <>
       <p>
-        Not a mockup and not a rebuild: the same React Native code that runs on the phone, exported
-        for the web. It starts at the welcome letter. The moments below go straight to places you would
-        otherwise need weeks of use to reach.
+        Start at the welcome letter or jump to a later stage of the app.
       </p>
 
       <div className="track-wide mt-8 md:grid md:grid-cols-[1fr_330px] md:gap-12 lg:gap-16 md:items-start">
@@ -96,11 +94,9 @@ export default function LiveApp() {
           </ul>
 
           <p className="text-faint mt-4" style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
-            Haptics and the keyboard belong to the phone; everything else is the same build.{' '}
             <a href={APP + query} target="_blank" rel="noopener noreferrer" className="prose-link">
               Open it full screen
             </a>
-            .
           </p>
         </div>
 

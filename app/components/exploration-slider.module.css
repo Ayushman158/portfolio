@@ -13,7 +13,7 @@
   margin-bottom: .7rem;
 }
 .header h2 {
-  font: 400 clamp(1.65rem, 3vw, 2.3rem)/1 var(--font-serif), Georgia, serif;
+  font: 400 clamp(1.65rem, 3vw, 2.3rem)/1 var(--font-sans);
   color: var(--ink);
 }
 .controls { display: flex; gap: .3rem; margin-left: auto; align-items: center; }

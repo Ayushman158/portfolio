@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /*
  * Contact sheets: the Signal detail packed into small frames, so the short
@@ -27,9 +27,11 @@ import { useEffect, useRef, useState } from 'react'
  * The viewer is a native <dialog>: it traps focus, closes on Esc and hands
  * focus back to the frame that opened it. Arrow keys page through the set.
  */
-export default function Sheet({ frames, cols = 4, aspect = '4 / 3', justify = false, className = 'mt-12' }) {
+export default function Sheet({ frames, cols = 4, aspect = '4 / 3', justify = false, rail = false, className = 'mt-12' }) {
   const dialog = useRef(null)
+  const track = useRef(null)
   const [open, setOpen] = useState(null) // { slides, i }
+  const [edges, setEdges] = useState({ start: true, end: false })
 
   const slidesFor = (n) => frames[n].slides || frames.map((f) => ({ src: f.src, w: f.w, h: f.h, alt: f.alt, label: f.label, cap: f.cap || f.note }))
   const show = (n) => {
@@ -38,6 +40,26 @@ export default function Sheet({ frames, cols = 4, aspect = '4 / 3', justify = fa
   }
   const close = () => dialog.current.close()
   const go = (d) => setOpen((o) => (o ? { ...o, i: (o.i + d + o.slides.length) % o.slides.length } : o))
+
+  const syncEdges = useCallback(() => {
+    const el = track.current
+    if (!el) return
+    const start = el.scrollLeft <= 1
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1
+    setEdges((current) => current.start === start && current.end === end ? current : { start, end })
+  }, [])
+
+  useEffect(() => {
+    if (!rail) return
+    const observer = new ResizeObserver(syncEdges)
+    observer.observe(track.current)
+    return () => observer.disconnect()
+  }, [rail, syncEdges])
+
+  const pageGallery = (direction) => {
+    const el = track.current
+    el.scrollBy({ left: direction * el.clientWidth })
+  }
 
   useEffect(() => {
     const el = dialog.current
@@ -69,7 +91,23 @@ export default function Sheet({ frames, cols = 4, aspect = '4 / 3', justify = fa
 
   return (
     <>
-      {justify ? (
+      {rail ? (
+        <div className={className}>
+          <div className="sheet-rail__controls">
+            <button type="button" className="sheet-rail__button" aria-label="Previous mockups"
+              aria-disabled={edges.start} onClick={() => { if (!edges.start) pageGallery(-1) }}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+            <button type="button" className="sheet-rail__button" aria-label="Next mockups"
+              aria-disabled={edges.end} onClick={() => { if (!edges.end) pageGallery(1) }}>
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </button>
+          </div>
+          <ul ref={track} onScroll={syncEdges} className="sheet-rail" aria-label="Wayfinding mockups">
+            {frames.map((f, n) => <li key={f.src}>{frame(f, n, aspect)}</li>)}
+          </ul>
+        </div>
+      ) : justify ? (
         <div className={`track-wide sheet-rows ${className}`}>
           {Array.from({ length: Math.ceil(frames.length / cols) }, (_, r) => (
             <ul key={r} className="sheet-row">

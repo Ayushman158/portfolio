@@ -146,7 +146,7 @@ export default function Deck() {
 
         <div>
           <motion.p
-            className="font-reenie-beanie text-3xl text-accent"
+            className="text-3xl text-accent"
             initial={{ opacity: 0, y: NOTE.liftY, rotate: 0 }}
             animate={{
               opacity: stage >= 1 ? 1 : 0,
@@ -167,7 +167,7 @@ export default function Deck() {
             ))}
           </ol>
 
-          <p className="mt-3 font-reenie-beanie text-2xl leading-none text-faint">
+          <p className="mt-3 text-2xl leading-none text-faint">
             no app, no printing — your screen is the marker
           </p>
         </div>
@@ -227,7 +227,7 @@ export default function Deck() {
             was legible only where no card happened to be. z-10 keeps it above
             them whatever the layout does next. */}
         <motion.p
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-center font-reenie-beanie text-2xl text-accent sm:text-3xl"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 text-center text-2xl text-accent sm:text-3xl"
           initial={{ opacity: 0, y: NOTE.liftY, rotate: 0 }}
           animate={{
             opacity: stage >= 3 ? 1 : 0,
@@ -269,14 +269,14 @@ export default function Deck() {
                   priority
                   className="w-[min(42vw,25rem)] rounded-[4px] border border-rule shadow-[0_18px_44px_-18px_rgba(0,0,0,0.55)]"
                 />
-                <p className="mt-2 text-center font-reenie-beanie text-2xl leading-none text-faint">{card.title}</p>
+                <p className="mt-2 text-center text-2xl leading-none text-faint">{card.title}</p>
               </motion.div>
             )
           })}
         </div>
 
         <motion.p
-          className="mt-4 text-center font-reenie-beanie text-2xl text-accent sm:text-3xl"
+          className="mt-4 text-center text-2xl text-accent sm:text-3xl"
           initial={{ opacity: 0, y: NOTE.liftY }}
           animate={{ opacity: stage >= 6 ? 1 : 0, y: stage >= 6 ? 0 : NOTE.liftY }}
           transition={NOTE.spring}

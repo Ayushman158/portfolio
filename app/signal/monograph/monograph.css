@@ -11,7 +11,7 @@
 
 /* Small typed labels: plate numbers, specimen headings, the colophon. */
 .mg-label, .mg-plateno, .mg-colophon dt, .mg-contents__n {
-  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);
 }
 
@@ -40,7 +40,7 @@
 .mg-chapter { padding-top: clamp(6rem, 12vw, 10rem); }
 .mg-chapter__head { display: grid; gap: 1rem 3rem; border-top: 1px solid var(--ink); padding-top: 1.25rem; }
 @media (min-width: 900px) { .mg-chapter__head { grid-template-columns: 5rem minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } }
-.mg-num { font-family: var(--font-serif), Georgia, serif; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; color: var(--accent); margin: 0; }
+.mg-num { font-family: var(--font-sans); font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; color: var(--accent); margin: 0; }
 .mg-title { font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 0.98; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
 .mg-lede { font-size: 1.12rem; line-height: 1.58; max-width: 40rem; margin: 0; }
 .mg-para { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.38; max-width: 36rem; margin-top: 4rem; text-wrap: balance; }
@@ -61,7 +61,7 @@
 /* Same colour, radius and padding everywhere. The sign artwork's own ground
    is #121212, so the panel is a step lighter and each sign reads as an object. */
 .mg-panel { background: #1c1c1c; border-radius: 14px; color: #f2efe9; padding: clamp(0.9rem, 2vw, 1.4rem) clamp(1rem, 2.2vw, 1.6rem); }
-.mg-panel__head { display: flex; justify-content: space-between; gap: 1rem; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8d8a85; }
+.mg-panel__head { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-sans); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: #8d8a85; }
 .mg-panel__head .mg-plateno { min-width: 0; color: #5f5d59; }
 .mg-panel__body { display: grid; place-items: center; padding: clamp(1.75rem, 5vw, 4.5rem) clamp(0.25rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 3.5rem); }
 .mg-panel__body > img { display: block; width: 100%; height: auto; border-radius: 3px; }
@@ -87,12 +87,12 @@
 .mg-sheet line { stroke: var(--accent, #B4664F); stroke-width: 1; }
 /* A ring on the detail, a numbered tag at the end of its line. */
 .mg-sheet__dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--accent, #B4664F); background: transparent; transform: translate(-50%, -50%); }
-.mg-sheet__tag { position: absolute; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent, #B4664F); color: #fff; font-family: ui-monospace, Menlo, monospace; font-size: 0.68rem; transform: translate(-50%, -50%); }
+.mg-sheet__tag { position: absolute; display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent, #B4664F); color: #fff; font-family: var(--font-sans); font-size: 0.68rem; transform: translate(-50%, -50%); }
 .mg-legend { width: 100%; list-style: none; margin: clamp(1.25rem, 3vw, 2rem) 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); display: grid; gap: 0.6rem 2rem; font-size: 0.92rem; line-height: 1.45; }
 [data-theme='dark'] .mg-legend { border-top-color: rgba(255, 255, 255, 0.12); }
 @media (min-width: 720px) { .mg-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mg-legend li { display: flex; gap: 0.7rem; align-items: baseline; }
-.mg-legend__n { flex: none; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent, #B4664F); color: #fff; font-family: ui-monospace, Menlo, monospace; font-size: 0.64rem; transform: translateY(-1px); }
+.mg-legend__n { flex: none; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent, #B4664F); color: #fff; font-family: var(--font-sans); font-size: 0.64rem; transform: translateY(-1px); }
 
 /* The sign family: three strips stacked as one specimen sheet. */
 .mg-family { display: grid; gap: 1.75rem; }
@@ -106,7 +106,7 @@
 .mg-key__places { display: block; font-weight: 700; font-size: clamp(1.4rem, 4vw, 3rem); line-height: 1.15; }
 .mg-key__parts { list-style: none; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid #3a3a3a; display: grid; gap: 0.75rem; font-size: 0.95rem; color: #d9d9d9; }
 @media (min-width: 720px) { .mg-key__parts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
-.mg-key__parts span { font-family: ui-monospace, Menlo, monospace; color: #9b7bea; margin-right: 0.4rem; }
+.mg-key__parts span { font-family: var(--font-sans); color: #9b7bea; margin-right: 0.4rem; }
 
 /* ---------- Plate 6: type ---------- */
 .mg-type { color: #fff; display: grid; gap: 2.5rem; }
@@ -173,7 +173,7 @@
 .mg-mismatch__rider { background: var(--raised); color: var(--ink); }
 .mg-mismatch__sign { background: #1f2a6b; color: #e9ecfb; }
 .mg-mismatch__big { font-weight: 700; font-size: clamp(1.8rem, 4vw, 3.2rem); line-height: 1.05; margin: 0; }
-.mg-mismatch__ne { display: grid; place-items: center; margin: 0; padding: 0.5rem 1.25rem; background: var(--ground); color: var(--accent); font-family: var(--font-serif), Georgia, serif; font-size: clamp(2rem, 4vw, 3.5rem); }
+.mg-mismatch__ne { display: grid; place-items: center; margin: 0; padding: 0.5rem 1.25rem; background: var(--ground); color: var(--accent); font-family: var(--font-sans); font-size: clamp(2rem, 4vw, 3.5rem); }
 
 
 /* ---------- Chapter I: today's ticket beside one line ---------- */
@@ -217,7 +217,7 @@
 /* Subtitles: a dark wash at the bottom so the text reads over any scene. */
 .mg-film__sub { position: absolute; left: 0; right: 0; bottom: 0; padding: 18vh max(1.25rem, calc(50vw - 40rem)) 5.5rem; background: linear-gradient(to top, rgba(10,10,10,0.92) 35%, rgba(10,10,10,0)); }
 @media (min-width: 900px) { .mg-film:has(.mg-film__shot--paper[data-on='true']) .mg-film__sub { left: 50vw; background: none; top: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 max(1.25rem, calc(50vw - 40rem)) 4rem 3rem; } }
-.mg-film__meta { font-family: ui-monospace, Menlo, monospace; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #b9b3a8; margin: 0; }
+.mg-film__meta { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #b9b3a8; margin: 0; }
 .mg-film__q { font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; color: #f7f3ec; margin: 0.6rem 0 0; max-width: 18ch; }
 .mg-film__cap { font-size: clamp(0.95rem, 1.3vw, 1.08rem); line-height: 1.5; color: #d9d4ca; margin: 0.9rem 0 0; max-width: 36rem; }
 
@@ -282,11 +282,11 @@
 .mg-tile--swatches { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px; background: #1c1c1c; }
 .mg-tile--swatches > div { flex: 1; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between; padding: 0.45rem 0.65rem; font-size: 0.68rem; line-height: 1.2; }
 .mg-tile--swatches > div span:last-child { align-self: flex-end; }
-.mg-tile--swatches > div span:last-child { font-family: ui-monospace, Menlo, monospace; opacity: 0.85; }
+.mg-tile--swatches > div span:last-child { font-family: var(--font-sans); opacity: 0.85; }
 
 /* Photo: the sign in place, with a typed pill like a search field. */
 .mg-tile--photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.mg-tile__pill { position: absolute; left: 0.9rem; bottom: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; background: rgba(20, 20, 20, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e9e6e0; }
+.mg-tile__pill { position: absolute; left: 0.9rem; bottom: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; background: rgba(20, 20, 20, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e9e6e0; }
 
 /* Badge: one platform number in its line colour. */
 .mg-tile__badge { display: grid; place-items: center; width: 52%; aspect-ratio: 1; border-radius: 50%; background: #c2185b; color: #fff; font-weight: 800; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; margin-bottom: 0.9rem; }
@@ -305,7 +305,7 @@
 .mg-tile__aa { font-weight: 700; font-size: clamp(3.2rem, 7vw, 6rem); line-height: 1; margin: 0; letter-spacing: -0.01em; }
 .mg-tile--type dl { margin: 0; display: grid; gap: 0.3rem; font-size: 0.78rem; }
 .mg-tile--type dl > div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(0, 0, 0, 0.12); padding-top: 0.3rem; }
-.mg-tile--type dt { font-family: ui-monospace, Menlo, monospace; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: #6c6c6c; }
+.mg-tile--type dt { font-family: var(--font-sans); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: #6c6c6c; }
 .mg-tile--type dd { margin: 0; }
 
 /* Saathi: the phone screen, cropped to its top. */

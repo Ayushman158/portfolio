@@ -7,6 +7,7 @@ export const SELECTED = [
     kind: 'System design · Wayfinding',
     href: '/signal',
     shot: '/signal/night/hero.jpg',
+    video: '/signal/clips/sign-in-place.mp4',
     width: 2400,
     height: 1351,
     alt: 'Concept render of an overhead Delhi Metro fork sign with color-coded platform numbers and arrows for the three directions.',

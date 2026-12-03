@@ -256,13 +256,13 @@ export function Cards({ items, cols = 'sm:grid-cols-2' }) {
 }
 
 // Selected case studies open in the same order: outcome, finished work, then the evidence.
-export function CaseStudyOpening({ title, meta, children }) {
+export function CaseStudyOpening({ title, meta, children, jumpHref = '#final-design', jumpLabel = 'Jump to the final design' }) {
   return (
     <header className="case-opening">
       <h1 className="display">{title}</h1>
       <p className="case-opening__lede">{children}</p>
       <p className="case-opening__meta">{meta}</p>
-      <a href="#final-design" className="prose-link case-opening__jump">Jump to the final design <span aria-hidden="true">↓</span></a>
+      <a href={jumpHref} className="prose-link case-opening__jump">{jumpLabel} <span aria-hidden="true">↓</span></a>
     </header>
   )
 }
@@ -271,7 +271,7 @@ export function CaseStudyPreview({ children, caption }) {
   return (
     <figure data-case-hero className="track-full case-opening__preview">
       <div className="case-opening__media">{children}</div>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   )
 }

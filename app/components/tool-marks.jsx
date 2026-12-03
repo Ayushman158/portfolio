@@ -58,5 +58,5 @@ export const IllustratorGlyph = () => (
 // Codex is a terminal tool; a prompt is an honest glyph for it until the
 // official mark is available (see above).
 export const PromptGlyph = () => (
-  <span aria-hidden="true" style={{ color: '#fff', fontFamily: 'var(--font-mono, ui-monospace), ui-monospace, monospace', fontWeight: 600, fontSize: 17, letterSpacing: '-0.04em', lineHeight: 1 }}>{'>_'}</span>
+  <span aria-hidden="true" style={{ color: '#fff', fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: 17, letterSpacing: '-0.04em', lineHeight: 1 }}>{'>_'}</span>
 )

@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 
 /*
- * A small window set into the hero line, right after the name, that flips
- * through photos from my life: "I'm Ayushman [photo], a designer…".
+ * A small window in the hero that flips through photos from my life.
  * Idea borrowed from dnbls.com, where photos flip between the first and last
  * name.
  *
@@ -68,7 +67,7 @@ export default function PhotoSlot({ className = '' }) {
   }, [])
 
   return (
-    <span ref={box} className={`photo-slot ${className}`} role="img" aria-label="A few photos from my life"
+    <span ref={box} className={`photo-slot ${className}`} aria-hidden="true"
       data-look={look || undefined}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') hovered.current = true }}
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') hovered.current = false }}

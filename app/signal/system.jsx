@@ -8,7 +8,7 @@
  */
 import { W } from './wayfinding'
 import { LINES, Mark as BaseMark } from './marks'
-import { SIGN_FONT, deva } from './font'
+import { DEVA, SIGN_FONT } from './font'
 import { Phone } from './device'
 import { Compare } from './compare'
 
@@ -453,7 +453,7 @@ export function TypeSpecimen() {
     <div className="track-wide mt-10 grid gap-8 sm:grid-cols-[1.4fr_1fr]">
       <div className="rounded-xl p-6" style={{ background: '#fbfbf8', color: ON_DARK, fontFamily: SIGN_FONT }}>
         <Label className="!text-[#5c5c5c]">Hindi above English, matched by eye</Label>
-        <p className="mt-4" style={{ fontFamily: deva.style.fontFamily, fontSize: 'clamp(2.6rem, 7vw, 4.6rem)', fontWeight: 700, lineHeight: 1.15 }}>मंडी हाउस</p>
+        <p className="mt-4" style={{ fontFamily: DEVA, fontSize: 'clamp(2.6rem, 7vw, 4.6rem)', fontWeight: 700, lineHeight: 1.15 }}>मंडी हाउस</p>
         <p style={{ fontSize: 'clamp(2.4rem, 6.6vw, 4.3rem)', fontWeight: 700, lineHeight: 1.1 }}>Mandi House</p>
       </div>
       <ul className="space-y-4">

@@ -4,6 +4,8 @@ import { Back, CaseStudyOpening, CaseStudyPreview, Subhead, Tradeoffs } from '..
 import AnnotatedScreen from '../components/annotated-screen'
 import { W } from './wayfinding'
 import { StepVideo } from './demos'
+import { LoopPreview } from '../components/loop-preview'
+import Sheet from './sheet'
 import { Compare } from './compare'
 import { MUKTA } from './font'
 import { ColourVision, KeyDiagram, Mismatch, ReadingDistance, REFERENCES } from './system'
@@ -84,19 +86,64 @@ export const SIGNAL_TEST_METHOD = '84 of 120 riders completed all eight tasks on
 export const SIGNAL_TEST_SAMPLE = 'Most participants rode weekly. Only seven had ridden the metro one to five times, so the study tells us less about the occasional riders I designed for.'
 export const SIGNAL_NEXT_TEST = 'I’d test the black-panel system with first-time and occasional riders at Kashmere Gate. I’d watch whether they carry platform 5 from ticket to gate to fork, and record where they hesitate, take a wrong turn, or ask for help.'
 
-function Hero() {
+function Hero({ detail }) {
   return (
     <div id="overview" className="sig-wide sig-overview scroll-mt-24 pt-20 sm:pt-28 lg:pt-32">
       <Back />
-      <CaseStudyOpening title="Signal" meta="2026 · Delhi Metro wayfinding · Student project">
-        One platform number, from the ticket to the train.
+      <CaseStudyOpening title="Helping riders find the right platform on the Delhi Metro" meta="2026 · Student project"
+        jumpHref={detail ? undefined : '#mockups'} jumpLabel={detail ? undefined : 'View mockups'}>
+        I redesigned signs at Kashmere Gate to show platform numbers and key stops. The proposal repeats the platform number on the ticket, at the fare gate and on station signs.
       </CaseStudyOpening>
-      <CaseStudyPreview caption="Final proposal · Fork sign and AI-generated concourse concept.">
-        <video controls muted playsInline preload="none" width={1280} height={720}
-          src="/signal/clips/sign-in-place.mp4" poster={`${N}/hero.jpg`}
-          aria-label="The proposed fork sign on its grid and in an illustrated metro concourse" />
+      <CaseStudyPreview>
+        <LoopPreview src="/signal/clips/sign-in-place.mp4" poster={`${N}/hero.jpg`} controlLabel="concourse animation"
+          label="The proposed fork sign on its grid and in an illustrated metro concourse" />
       </CaseStudyPreview>
     </div>
+  )
+}
+
+function FullCaseStudyCallout() {
+  return (
+    <div className="sig-detail-callout">
+      <a className="prose-link sig-detail-callout__link" href="/signal/detail">Read the full case study</a>
+      <p className="text-muted">See the research, design decisions, and the full trip through the station.</p>
+    </div>
+  )
+}
+
+function DesignIntent() {
+  return (
+    <p className="sig-design-intent text-muted">
+      As <a className="prose-link" href="https://delhimetrorail.com/pages/en/phase-iv">Delhi Metro expands</a>, I wanted to modernise the look of its signs and make them easier to scan. The redesign uses larger platform numbers, consistent arrows, and a colour for each line.
+    </p>
+  )
+}
+
+function StationBoardComparison() {
+  return (
+    <>
+      <div className="sig-board-pair">
+        <figure>
+          <div className="sig-board-crop sig-board-crop--existing">
+            <img src={`${W}/kg-today.jpg`} width={1250} height={780} loading="lazy"
+              alt="Platform 3 points up-left and reads Towards Rithala in Hindi and English." />
+          </div>
+          <Cap><strong>Existing sign</strong> Names the last stop, Rithala.</Cap>
+        </figure>
+        <figure>
+          <div className="sig-board-crop sig-board-crop--proposal">
+            <img src={`${N}/night-fork.jpg`} width={2400} height={300} loading="lazy"
+              alt="Proposed Platform 3 sign points up-left and names the Red Line, Tis Hazari and Inderlok in Hindi and English." />
+          </div>
+          <Cap><strong>Proposed sign</strong> Names two stops in that direction, Tis Hazari and Inderlok.</Cap>
+        </figure>
+      </div>
+      <figure className="sig-board-mockup">
+        <img src="/signal/mockups/concourse-fork-v2.png" width={1536} height={1024} loading="lazy"
+          alt="Mockup of the full proposed wayfinding board suspended above the concourse, with platforms grouped by walking direction." />
+        <Cap>Mockup of the proposed board in the Kashmere Gate concourse.</Cap>
+      </figure>
+    </>
   )
 }
 
@@ -178,63 +225,44 @@ export const MANUAL_PREVIEW = [
   { label: 'Page 31 · Missing times and recovery', src: `${N}/standards-page-31.jpg`, alt: 'Two platform screens showing a missing arrival time and a service recovery message', cap: 'When live times are missing, the platform and stops stay visible.' },
 ].map((page) => ({ ...page, w: 1680, h: 1188 }))
 
-// The short version's "What the system covers": one frame per part, each
-// opening the full set of images the detail version shows for it.
-export const SYSTEM = [
+// In-context mockups that complement the ticket, gate and fork sign shown above.
+const MOCKUPS = [
   {
-    label: 'Station and train screens', note: 'Live times added to the same signs. A proposal.', src: '/signal/mockups/train-display.png', w: 1536, h: 1024,
-    alt: 'Concept image of an in-train display showing the next station and the door side',
-    slides: [
-      { label: 'The fork, live', src: `${N}/digital-fork.jpg`, w: 2400, h: 300, alt: 'The fork as a live screen, with minutes to the next train beside each platform', cap: 'The fork sign with minutes added. Stations don’t have screens at forks yet, so this part is a proposal; the printed signs stay.' },
-      { label: 'Above the train doors', src: '/signal/mockups/train-display.png', w: 1536, h: 1024, alt: 'Concept image of an in-train display showing Mandi House as the next station, doors opening on the left, and the following Violet Line stops', cap: 'Next station, door side and what comes after. AI-generated concept image.' },
-      { label: 'At an interchange', src: `${N}/train-interchange.jpg`, w: 1920, h: 360, alt: 'Display above the train doors showing an interchange coming up', cap: 'The same display at an interchange.' },
-      { label: 'Arriving', src: `${N}/train-arriving.jpg`, w: 1920, h: 360, alt: 'Display above the train doors on arrival at the station', cap: 'The same display on arrival.' },
-      { label: 'Station finder kiosk', src: `${N}/kiosk-home.jpg`, w: 1080, h: 1920, alt: 'Station finder kiosk start screen asking Where are you going, with common trips listed', cap: 'A kiosk asks where you’re going and offers common trips first…' },
-      { label: 'The kiosk’s answer', src: `${N}/kiosk-answer.jpg`, w: 1080, h: 1920, alt: 'Station finder kiosk answer: Lajpat Nagar, a large arrow and platform 5', cap: '…then gives one big answer.' },
-    ],
+    label: 'On the platform',
+    src: `${N}/mock-platform.jpg`, w: 2000, h: 1333,
+    alt: 'Platform 5 wayfinding totem beside the tracks as a Delhi Metro train approaches',
   },
   {
-    label: 'The ticket', note: 'Same paper roll, with platform, line and change.', src: `${N}/ticket-new.jpg`, w: 928, h: 1446, pos: 'top',
-    alt: 'The redesigned paper ticket: platform 5 on the Violet Line, Change at Lajpat Nagar, then platform 3 on the Pink Line',
-    slides: [
-      { label: 'Today’s ticket', src: `${N}/ticket-today.jpg`, w: 928, h: 1446, alt: 'Today’s ticket for Kashmere Gate to Vinobapuri: a QR code, the fare as the largest text, station names in Hindi only, then an app advert', cap: 'The fare is the largest text, station names are in Hindi only, and nothing says which platform. Sample ticket, not valid.' },
-      { label: 'The redesign', src: `${N}/ticket-new.jpg`, w: 928, h: 1446, alt: 'The redesigned ticket for the same trip: QR beside the destination, platform 5 on the Violet Line, Change at Lajpat Nagar, then platform 3 on the Pink Line', cap: 'The same two-ride trip on the same 58 mm roll: one row per ride, both stations in both scripts. About 6 mm longer. Sample ticket, not valid.' },
-    ],
+    label: 'Inside the train',
+    src: '/signal/mockups/train-display.png', w: 1672, h: 941,
+    alt: 'In-train display above the doors showing Mandi House next and which doors will open',
   },
   {
-    label: 'The gate', note: 'Confirms the platform. A card tap shows only a tick, so nobody sees the balance.', src: `${N}/fare-gate-qr.jpg`, w: 1262, h: 756,
-    alt: 'Concept image of a fare gate screen showing a tick and platform 5, Violet Line, Mandi House and Lajpat Nagar',
-    slides: [
-      { label: 'A QR ticket at the gate', src: `${N}/fare-gate-qr.jpg`, w: 1262, h: 756, alt: 'Concept image of a fare gate screen showing a tick and platform 5, Violet Line, Mandi House and Lajpat Nagar', cap: 'A QR scan confirms the first platform. A smart card tap shows only a tick, so nobody sees a balance. AI-generated concept image.' },
-      { label: 'A problem at the gate', src: `${N}/gate-problem.jpg`, w: 1600, h: 1200, alt: 'Gate screen with a yellow block reading Please ask for help, and an arrow to Customer Care', cap: 'The screen points to Customer Care, and staff give the reason in private.' },
-    ],
+    label: 'Platform number marker',
+    src: `${W}/render-blade.jpg`, w: 1448, h: 1086,
+    alt: 'A violet Platform 5 marker mounted perpendicular to the station wall',
   },
   {
-    label: 'One arrow, 24 pictograms', note: 'Drawn on one grid. Not tested yet.', src: `${N}/picto-set.jpg`, w: 1600, h: 1200,
-    alt: 'A black sheet of 24 white pictograms with Hindi and English labels',
-    slides: [
-      { label: '24 pictograms', src: `${N}/picto-set.jpg`, w: 1600, h: 1200, alt: 'A black sheet of 24 white pictograms including train, change trains, walkway, stairs, escalator, lift, exit, tickets, toilets, accessible route, bus, auto-rickshaw, taxi, railway station and airport, each with Hindi and English labels', cap: 'Drawn on the arrow’s grid, each labelled in Hindi and English. Comprehension is not tested yet.' },
-      { label: 'The arrow', src: `${N}/manual-05.jpg`, w: 1400, h: 990, alt: 'Manual page on the arrow, with eight directions and three rules', cap: 'One arrow, turned in 45° steps, with three rules for using it.' },
-    ],
+    label: 'Saathi at the entrance',
+    src: `${W}/render-entrance.jpg`, w: 1600, h: 1200,
+    alt: 'A rider scans a QR poster at the station entrance to open the Saathi route finder',
   },
-  {
-    ...MANUAL_PREVIEW[0],
-    label: 'The standards manual', note: 'The ticket, gate, fork and missing-times examples from the proposed manual.',
-    slides: MANUAL_PREVIEW,
-  },
-  {
-    label: 'Saathi, a route finder', note: 'A QR board opens the whole trip on one screen.', src: `${W}/saathi-route.jpg`, w: 780, h: 1720, pos: 'top',
-    alt: 'Saathi route screen: platform 5, Violet Line, at Kashmere Gate, and the exit at Lajpat Nagar',
-    slides: [
-      { label: 'The QR board', src: '/signal/gallery/board-inside.jpg', w: 780, h: 1100, alt: 'A printed Saathi board listing major places from Kashmere Gate, the platform and line to take, and the station and exit gate nearest each place', cap: 'Boards hang where riders already ask for help. Routes and gates come from OpenStreetMap; only Kashmere Gate and Lajpat Nagar were checked on site.' },
-      { label: 'The route', src: `${W}/saathi-route.jpg`, w: 780, h: 1720, alt: 'Saathi’s route to Lajpat Nagar: platform 5, Violet Line, at Kashmere Gate and the exit at Lajpat Nagar, with 11 stops folded into one line', cap: 'The whole trip on one screen, so riders can read it once and put the phone away. An unofficial student prototype, live at saathi-delhi-metro.vercel.app.' },
-    ],
-  },
-]
+].map((frame) => ({ ...frame, fit: 'contain' }))
+
+function MockupGallery() {
+  return (
+    <section id="mockups" className="sig-mockups scroll-mt-24" aria-labelledby="mockups-title" tabIndex={-1}>
+      <header className="sig-section__header">
+        <h2 id="mockups-title" className="headline">At the station and on the train</h2>
+      </header>
+      <Sheet frames={MOCKUPS} rail aspect="3 / 2" className="mt-4" />
+    </section>
+  )
+}
 
 function TestEvidence({ detail = false }) {
   return (
-    <Section id="result" title="What I tested" lede={detail ? SIGNAL_TEST_METHOD : "The phone study compared the existing sign with my first redesign."}>
+    <Section id="result" title="Platform choice test results" lede={detail ? SIGNAL_TEST_METHOD : "In a phone study, riders chose a platform using photos of the existing sign and the first redesign."}>
       <p className="sig-result">
         <strong className="tnum">45% → 80%</strong><span>First-attempt platform accuracy · 84 riders</span>
       </p>
@@ -247,6 +275,7 @@ function TestEvidence({ detail = false }) {
           cap="First redesign, as tested" />
       </div>
       <Note>{detail ? SIGNAL_TEST_SAMPLE : 'Most participants rode weekly. Only seven had ridden one to five times.'}</Note>
+      {!detail && <p className="mt-4 text-sm"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>}
       {detail && <div className="mt-8 grid items-start gap-6 sm:grid-cols-2 sm:gap-12">
         <div>
           <p className="text-ink" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
@@ -289,7 +318,7 @@ export default function SignalContent({ detail = false }) {
           The full system, for interviews. The short version is at <a className="prose-link" href="/signal">/signal</a>.
         </p>
       )}
-      <Hero />
+      <Hero detail={detail} />
       {detail && (
       <div className="sig-wide sig-flow pt-12 sm:pt-20">
         <dl className="sig-project-meta" aria-label="Project scope and context">
@@ -365,6 +394,7 @@ export default function SignalContent({ detail = false }) {
 
         {/* ---------- The system ---------- */}
         <Section id="system" first finalDesign title="One visual system" lede="One arrow, one typeface, and colour reserved for platforms and lines.">
+          <DesignIntent />
           <ForkConstruction
             alt="Proposed black-panel fork sign: platform 3 left, platforms 1, 2 and 5 straight ahead, and platform 4 right."
             cap="Proposed fork sign on a 40 mm grid. The layout still needs a station test."
@@ -388,15 +418,20 @@ export default function SignalContent({ detail = false }) {
         </Section>
         </> : (
           <>
-            <Section id="system" first finalDesign title="Platform 5, from ticket to fork" lede="A proposal for Kashmere Gate. The same number leads riders past the gate and through the concourse.">
+            <Section id="direction-signs" first title="Key stops replace the last station" lede="At Kashmere Gate, I redesigned the overhead sign so riders can match key stops in their direction to a platform number.">
+              <DesignIntent />
+              <StationBoardComparison />
+            </Section>
+            <Section id="system" finalDesign title="How riders would find Platform 5 at Kashmere Gate" lede="For a trip toward Lajpat Nagar, the ticket tells riders to use Platform 5. The fare gate confirms it, and the sign where the corridor splits points straight ahead.">
               <PlatformHandoff />
-              <ul className="mt-7 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 text-sm" aria-label="Explore the rest of Signal">
-                <li><a className="prose-link" href="/signal/detail#signs">Full station journey</a></li>
-                <li><a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a></li>
-                <li><a className="prose-link" href="/signal/detail#manual">Standards manual</a></li>
-              </ul>
+              <FullCaseStudyCallout />
+              <nav className="sig-system-links" aria-label="More about the wayfinding system">
+                <a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a>
+                <a className="prose-link" href="/signal/detail#manual">Standards manual</a>
+              </nav>
             </Section>
             <TestEvidence />
+            <MockupGallery />
           </>
         )}
 

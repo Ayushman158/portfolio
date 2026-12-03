@@ -298,7 +298,7 @@ export default function Signal() {
               </li>
             ))}
           </ol>
-          <p className="mt-10 font-serif text-ink" style={{ fontSize: 'clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)', lineHeight: 1.2 }}>They know every part of their commute, except when to give up waiting.</p>
+          <p className="mt-10 text-ink" style={{ fontSize: 'clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)', lineHeight: 1.2 }}>They know every part of their commute, except when to give up waiting.</p>
           <p className="text-faint mt-4" style={{ fontSize: '0.95rem' }}>Not designed for yet: occasional riders and visitors, who have no saved trip. They’re in future scope.</p>
         </div>
 

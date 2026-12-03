@@ -62,7 +62,7 @@ export function AlertWindow() {
       </div>
       <div className="text-faint flex justify-between" style={{ fontSize: '0.8rem' }}><span>9:00</span><span>10:00</span></div>
 
-      <p className="mt-6 font-serif leading-tight" style={{ fontSize: '1.7rem', color: ok ? 'var(--ink)' : LATE }} aria-live="polite">
+      <p className="mt-6 leading-tight" style={{ fontSize: '1.7rem', color: ok ? 'var(--ink)' : LATE }} aria-live="polite">
         {ok ? `${left} min to decide*` : 'The backups stopped working before the alert arrived*'}
       </p>
       <figcaption className="text-faint mt-2" style={{ fontSize: '0.88rem' }}>

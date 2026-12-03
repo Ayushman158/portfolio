@@ -20,7 +20,7 @@
 }
 .hint {
   margin: 0;
-  font: 400 1.45rem/1 var(--font-reenie-beanie), cursive;
+  font: 400 1.45rem/1 var(--font-sans);
   color: var(--muted);
   transform: rotate(-2deg);
 }
@@ -129,10 +129,10 @@
 .caption { display: grid; gap: .25rem; padding: .2rem .15rem 0; }
 .label {
   overflow-wrap: anywhere;
-  font: 400 clamp(1.35rem, 2vw, 1.6rem)/1 var(--font-reenie-beanie), cursive;
+  font: 400 clamp(1.35rem, 2vw, 1.6rem)/1 var(--font-sans);
 }
 .note {
-  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: .73rem;
   line-height: 1.4;
   letter-spacing: .025em;

@@ -10,11 +10,7 @@ module.exports = {
   theme: {
     extend: {
       minHeight: { screen: '100svh' },
-      fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'ui-serif', 'Georgia', 'serif'],
-        'reenie-beanie': ['var(--font-reenie-beanie)', 'cursive'],
-      },
+      fontFamily: { sans: ['var(--font-sans)'] },
       colors: {
         ground: 'var(--ground)',
         raised: 'var(--raised)',

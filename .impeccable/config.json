@@ -26,6 +26,15 @@
         "value": "instrument serif",
         "createdAt": "2026-11-29T05:39:49.478Z",
         "reason": "Agent: Instrument Serif is retained for the editorial comparison and existing project graphics and decorative details. Figtree is the shared portfolio typeface."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/choose-assam/index.html"
+        ],
+        "createdAt": "2026-12-03T13:25:27.849Z",
+        "reason": "Agent: panels have at least 24px inset, disclosure labels have 22px vertical padding, board photos intentionally meet tile edges, and the loop label intentionally sits on the diagram connector with its own inset."
       }
     ]
   }

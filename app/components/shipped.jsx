@@ -4,25 +4,28 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useId, useEffect, useState } from 'react'
+import { useReducedMotion } from 'motion/react'
 import { openCase } from './case-transition'
+import { Media } from './pinboard'
 import { SELECTED } from './selected-projects'
 import styles from './selected-work.module.css'
 
 export default function SelectedWork({ layout = 'feature', home = false }) {
   const sectionId = useId()
+  const reduceMotion = useReducedMotion()
   return (
     <section className={home ? 'track-full mt-16' : undefined} aria-labelledby={home ? sectionId : undefined} aria-label={home ? undefined : 'Selected projects'}>
       {home && <h2 id={sectionId} className={`display ${styles.heading}`}>Selected work</h2>}
       <div className={styles.projects} data-layout={layout}>
         {SELECTED.map((project, index) => (
-          <Project key={project.href} project={project} index={index} layout={layout} home={home} />
+          <Project key={project.href} project={project} index={index} layout={layout} home={home} playVideo={reduceMotion === false} />
         ))}
       </div>
     </section>
   )
 }
 
-function Project({ project, index, layout, home }) {
+function Project({ project, index, layout, home, playVideo }) {
   const router = useRouter()
   const titleId = useId()
   const Title = home ? 'h3' : 'h2'
@@ -41,14 +44,18 @@ function Project({ project, index, layout, home }) {
         onClick={home ? (event) => openCase(event, router, project.href, event.currentTarget.firstElementChild) : undefined}
       >
         <div className={`relative ${styles.media}`} data-case-card={home ? project.href : undefined}>
-          <Image
-            src={project.shot}
-            alt={project.alt}
-            width={project.width}
-            height={project.height}
-            sizes={sizes}
-            priority={!home && index === 0}
-          />
+          {home && project.video ? (
+            <Media piece={{ video: project.video, poster: project.shot }} play={playVideo} />
+          ) : (
+            <Image
+              src={project.shot}
+              alt={project.alt}
+              width={project.width}
+              height={project.height}
+              sizes={sizes}
+              priority={!home && index === 0}
+            />
+          )}
           {home && project.live && <LiveBadge />}
         </div>
         <div className={styles.copy}>

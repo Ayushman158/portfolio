@@ -10,7 +10,6 @@ import { useState } from 'react'
  *
  * pins: [{ x, y, title, body }] with x and y in % of the image.
  */
-const MONO = "'Geist Mono', ui-monospace, monospace"
 
 function Pin({ n, on, ...rest }) {
   return (
@@ -21,7 +20,6 @@ function Pin({ n, on, ...rest }) {
         height: 26,
         background: 'var(--accent)',
         color: 'var(--ground)',
-        fontFamily: MONO,
         fontSize: 12,
         fontWeight: 600,
         boxShadow: '0 0 0 3px var(--ground)',

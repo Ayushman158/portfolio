@@ -20,8 +20,8 @@ export function DailyLoop() {
   return (
     <svg viewBox="-40 0 580 500" className="mx-auto block w-full max-w-[480px]" role="img" aria-label="A loop: leave early with a buffer, ride the metro, a delay with no time given, wait or leave, arrive late or far too early, add more buffer tomorrow">
       <circle cx="250" cy="250" r="188" fill="none" stroke={SKY} strokeWidth="5" strokeDasharray="10 10" />
-      <text x="250" y="246" textAnchor="middle" style={{ font: '400 48px var(--font-serif), serif', fill: 'var(--ink)' }}>34 min</text>
-      <text x="250" y="276" textAnchor="middle" style={{ font: '400 14px var(--font-sans), sans-serif', fill: 'var(--faint)' }}>of buffer a day, self-reported</text>
+      <text x="250" y="246" textAnchor="middle" style={{ font: '400 48px var(--font-sans)', fill: 'var(--ink)' }}>34 min</text>
+      <text x="250" y="276" textAnchor="middle" style={{ font: '400 14px var(--font-sans)', fill: 'var(--faint)' }}>of buffer a day, self-reported</text>
       {nodes.map(([x, y, t], i) => {
         const key = i === 3
         const late = i === 2
@@ -29,7 +29,7 @@ export function DailyLoop() {
         return (
           <g key={t}>
             <rect x={x - w / 2} y={y - 18} width={w} height="36" rx="18" fill={key ? SIG : 'var(--ground)'} stroke={key ? 'none' : late ? LATE : 'var(--rule)'} strokeWidth={late ? 2 : 1} />
-            <text x={x} y={y + 5} textAnchor="middle" style={{ font: `${key ? 600 : 400} 14px var(--font-sans), sans-serif`, fill: key ? 'var(--ground)' : 'var(--ink)' }}>{t}</text>
+            <text x={x} y={y + 5} textAnchor="middle" style={{ font: `${key ? 600 : 400} 14px var(--font-sans)`, fill: key ? 'var(--ground)' : 'var(--ink)' }}>{t}</text>
           </g>
         )
       })}

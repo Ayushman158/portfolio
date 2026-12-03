@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Newsreader } from 'next/font/google'
 import { motion } from 'motion/react'
 import { Phones, ease, spring, useFitStage, useSequence } from '../components/hero-stage'
 
@@ -12,13 +11,7 @@ import { Phones, ease, spring, useFitStage, useSequence } from '../components/he
  * three screens, a rest, and it begins again.
  *
  * Every line of copy is the app's own, from the screens further down the page.
- * The faces are the app's too: Newsreader for what it says to you, Satoshi for
- * what the interface says about itself.
  */
-
-const newsreader = Newsreader({ subsets: ['latin'], weight: ['300', '400'], style: ['normal', 'italic'], variable: '--font-newsreader' })
-const SERIF = 'var(--font-newsreader), Newsreader, Georgia, serif'
-const SANS = 'Satoshi, var(--font-inter), system-ui, sans-serif'
 
 const FIELD = 'linear-gradient(180deg, #D3E3C6 0%, #C2D9B2 46%, #B8D4AC 100%)'
 const FOREST = '#2C5228'
@@ -63,8 +56,8 @@ export default function KizukuHero({ className = '' }) {
   return (
     <div
       ref={box}
-      className={`relative overflow-hidden ${newsreader.variable} ${className}`}
-      style={{ background: FIELD, aspectRatio: `${s.w} / ${s.h}`, fontFamily: SANS }}
+      className={`relative overflow-hidden ${className}`}
+      style={{ background: FIELD, aspectRatio: `${s.w} / ${s.h}` }}
       role="img"
       aria-label="Kizuku's loop: the worry 'I keep putting off the file I need to open' becomes one action — open the file, write a single sentence — and when it is done, the seed grows into its plant. Then three screens: a type reveal, the garden, the grown plant."
     >
@@ -126,7 +119,7 @@ function Worry({ stage, still, compact }) {
       transition={spring}
     >
       <p style={{ fontSize: compact ? 11.5 : 13, letterSpacing: '0.08em', color: MUTED }}>today</p>
-      <p className="mt-1" style={{ fontFamily: SERIF, fontWeight: 300, fontSize: compact ? 23 : 31, lineHeight: 1.18, color: INK }}>
+      <p className="mt-1" style={{ fontWeight: 300, fontSize: compact ? 23 : 31, lineHeight: 1.18, color: INK }}>
         what future worry is on your mind right now?
       </p>
       {/* A slip torn off a pad: the ragged top edge is drawn against the
@@ -218,12 +211,12 @@ function Action({ stage, compact }) {
       transition={spring}
     >
       <p style={{ fontSize: compact ? 11.5 : 13, letterSpacing: '0.08em', color: MUTED }}>your action for today</p>
-      <p className="mt-1" style={{ fontFamily: SERIF, fontWeight: 300, fontSize: compact ? 23 : 31, lineHeight: 1.18, color: INK }}>
+      <p className="mt-1" style={{ fontWeight: 300, fontSize: compact ? 23 : 31, lineHeight: 1.18, color: INK }}>
         one thing. right now.
       </p>
       <div className="mt-4 px-6 py-5" style={{ background: PAPER, borderRadius: 18, boxShadow: '0 16px 36px -18px rgba(30,60,25,0.45)' }}>
         <p style={{ fontSize: compact ? 11.5 : 13, letterSpacing: '0.06em', color: MUTED }}>✧ start</p>
-        <p className="mt-2" style={{ fontFamily: SERIF, fontSize: compact ? 16 : 20, lineHeight: 1.5, color: INK }}>
+        <p className="mt-2" style={{ fontSize: compact ? 16 : 20, lineHeight: 1.5, color: INK }}>
           open the file you’ve been avoiding. write a single sentence. close it again. that counts.
         </p>
       </div>
