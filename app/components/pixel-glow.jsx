@@ -142,6 +142,10 @@ export default function PixelGlow({ target, clear, clearText }) {
       return [((hsh % 7) - 3) * 0.9, (((hsh >> 3) % 7) - 3) * 0.9]
     }
     const easeOut = (t) => 1 - Math.pow(1 - t, 3)
+    const smoothstep = (t) => {
+      const p = Math.max(0, Math.min(1, t))
+      return p * p * (3 - 2 * p)
+    }
     let lightB = null // a second set of tones, for palettes that alternate squares
     let motifTones = ['#d8b678', '#d59a80'] // the motif's two tones, a little stronger
 
@@ -240,10 +244,7 @@ export default function PixelGlow({ target, clear, clearText }) {
           // Fade out softly towards the bottom of the hero, instead of stopping.
           v *= Math.min(1, (1 - fy) / 0.45) * (1 - gathered) + gathered
           if (low) v = Math.max(v, low * (boxes.length ? Math.min(1, boxDist / 60) : 1))
-          v += gathered * 0.25 // and the light thickens as it gathers
-          // Drawn as the checkered band is: only every other square, and how
-          // many of those show depends on how strong the light is there (an
-          // ordered threshold, so the edge breaks up evenly, not in noise).
+          v += 0.12 * gathered * (1 - gathered)
           // Mosaic tiles: every square is a small tile with a hairline of
           // grout around it. How many tiles show depends on how strong the
           // light is (an ordered threshold, so the edge breaks up evenly).
@@ -253,7 +254,7 @@ export default function PixelGlow({ target, clear, clearText }) {
           // light moves, tiles fade in and out instead of popping.
           const over = (v - 0.1) * 1.3 - bayer
           if (over <= 0) continue
-          ctx.globalAlpha = Math.min(1, over / 0.14)
+          ctx.globalAlpha = smoothstep(over / 0.18)
           // A few tiles in the second colour, scattered, like a laid mosaic.
           const pick = ((x * 73856093) ^ (y * 19349663)) >>> 0
           const tones = lightB && pick % 5 === 0 ? lightB : palette
@@ -305,20 +306,25 @@ export default function PixelGlow({ target, clear, clearText }) {
       }
     }
 
-    // Gather into the window as the page scrolls.
+    // Feather the field as it gathers around the photo, then fade it out.
     const gather = () => {
       const tg = target && document.querySelector(target)
-      if (!tg || still) { cv.style.clipPath = 'none'; cv.style.opacity = '1'; return }
+      if (!tg || still) return
       const range = window.innerHeight * 0.55
       const p = Math.max(0, Math.min(1, window.scrollY / range))
-      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
+      const e = smoothstep(p)
       gathered = e
+      cv.style.opacity = String(1 - smoothstep((p - 0.3) / 0.7))
+      if (p === 0 || p === 1) {
+        cv.style.maskImage = 'none'
+        return
+      }
       const c = cv.getBoundingClientRect(), s = tg.getBoundingClientRect()
-      const top = (s.top - c.top) * e, left = (s.left - c.left) * e
-      const right = (c.right - s.right) * e, bottom = (c.bottom - s.bottom) * e
-      const radius = 8 * e
-      cv.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`
-      cv.style.opacity = String(p < 0.85 ? 1 : Math.max(0, 1 - (p - 0.85) / 0.15))
+      const x = w / 2 * (1 - e) + (s.left - c.left + s.width / 2) * e
+      const y = h / 2 * (1 - e) + (s.top - c.top + s.height / 2) * e
+      const rx = w * 1.25 * (1 - e) + s.width * e
+      const ry = h * 1.25 * (1 - e) + s.height * e
+      cv.style.maskImage = `radial-gradient(ellipse ${rx}px ${ry}px at ${x}px ${y}px, black 60%, rgb(0 0 0 / .45) 80%, transparent 100%)`
     }
 
     let last = 0
@@ -379,7 +385,7 @@ export default function PixelGlow({ target, clear, clearText }) {
       // same and saves the battery. Nothing at all while it's off screen or
       // the tab is hidden.
       const busy = mouse.on > 0.01 || mouse.target > 0 || motif.phase !== 'off' || (tide && gathered < 0.05)
-      if (visible && !document.hidden && time - last > (busy ? 33 : 160)) { draw(time); last = time }
+      if (visible && gathered < 1 && !document.hidden && time - last > (busy ? 33 : 160)) { draw(time); last = time }
       raf = requestAnimationFrame(loop)
     }
     // Mouse: the spot follows the pointer; rest to reveal a motif.
