@@ -27,7 +27,7 @@ export default function Home() {
   return (
     <>
     {/* The lamp's light in pixels, gathering into the photo window on scroll. */}
-    <PixelGlow target=".photo-slot--hero" clear=".hero-title" clearText="#hero-copy .hero-title__text, #hero-copy .hero__intro" />
+    <PixelGlow target=".photo-slot--hero" clear=".hero-title" clearText="#hero-copy .hero-title__text, #hero-copy .photo-slot--hero, #hero-copy .hero__intro a" />
     {/* data-wall: the home page is a cream wall the work hangs on (globals.css). */}
     <main data-wall className="measure min-h-screen pb-8 sm:pb-12">
       <div className="hero track-wide">

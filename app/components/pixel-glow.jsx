@@ -2,18 +2,22 @@
 
 import { useEffect, useRef } from 'react'
 
+const MOSAIC_DEFAULTS = { firstPauseMs: 300, laterPauseMs: 625, buildMs: 350, shapeScale: 0.875 }
+const PAUSE_RADIUS = 14
+const MOTIF_SCROLL_LIMIT = 0.18
+const POINTER_LIGHT_RADIUS = 150
+const POINTER_LIGHT_IDLE_MS = 1400
+
 /*
  * The lamp's light, laid as a pale mosaic: small square tiles (the size of
  * the squares in the checkered band above Exploration) with a hairline of
  * grout, in shades only just off the wall colour, a few scattered in a second
  * colour like a laid mosaic (kilim mustard and terracotta in light mode). It
  * pools from the top right, where the lamp cord hangs; towards its edge, fewer
- * tiles show (an ordered dither), so it fades out evenly. It drifts very
- * slowly. Move the mouse over it and more tiles light up in a soft spot that
- * follows the pointer, then fade when the mouse rests.
+ * tiles show (an ordered dither), so it fades out evenly and drifts slowly.
  *
  * As you scroll, the field gathers into the photo window in the headline.
- * The visible area shrinks (a clip-path) from the
+ * The visible area shrinks with a feathered mask from the
  * whole hero down to that window, then fades, and the photos carry on there.
  * Scrolling back up lets the light out again.
  *
@@ -30,13 +34,13 @@ const GROUT = 1 // px of gap between tiles
 const DRIFT = 0.000008 // how fast the light drifts: barely
 // 4×4 ordered-dither thresholds (0…1): which squares turn on first.
 const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]].map((r) => r.map((n) => (n + 0.5) / 16))
-const MOUSE_R = 150 // px: radius of the warm spot that follows the pointer
-const REST_MS = 700 // rest the mouse this long and a hidden motif appears
+const DARK_ACCENT_EVERY = 257
+const DARK_ACCENT_TONES = ['transparent', '#1e211d', '#262a24', '#33382f']
 
 /*
- * The easter egg: rest the mouse over the light (or hold a finger still) and
- * a small, familiar shape gathers out of the tiles under it, a different one
- * each time. Some then do their thing: the bird and the butterfly flap and
+ * The first bird forms when the pointer slows down. Rest over the light
+ * (or hold a finger still) to discover the other shapes. Some then move:
+ * the bird and the butterfly flap and
  * fly off, the paper plane glides, the fish swims, the note floats up, and
  * the chai steams. Move and a resting one
  * melts back into the pattern.
@@ -97,10 +101,12 @@ const SHAPES = {
   },
 }
 const MOTIF_NAMES = Object.keys(SHAPES)
-const FORM_MS = 1100 // tiles gather in over this long, from the centre out
-const TILE_MS = 450 // each tile's own glide into place
 const LEAVE_MS = 500 // dissolving back into the light
 const FLY_MS = 2600 // a travelling shape's exit before it's gone
+const WAKE_MS = 65
+const RIPPLE_MS = 750
+const RIPPLE_REACH = 112
+const RIPPLE_WIDTH = 24
 
 // Small value-noise: smooth random hills in 2D, enough for soft clouds.
 function makeNoise(seed = 7) {
@@ -129,35 +135,36 @@ export default function PixelGlow({ target, clear, clearText }) {
     let textBoxes = [] // the actual lines of text to keep clear (name, intro, link)
     let tide = null // the open space under the name, where light laps in from the left
     let gathered = 0 // 0 at the top of the page, 1 once the light is in the window
-    // The pointer: where it is (eased), and how present it is (fades out when
-    // the mouse rests or leaves).
-    const mouse = { x: -999, y: -999, tx: -999, ty: -999, on: 0, target: 0, idle: 0, down: false, lifted: false }
-    // The hidden motif: which one, where it sits (in squares), and how visible.
+    const mouse = { x: -999, y: -999, down: false, lifted: false }
+    const light = { x: -999, y: -999, strength: 0, target: 0, movedAt: 0 }
+    const pause = { x: -999, y: -999, since: 0 }
+    const ripple = { x: 0, y: 0, since: -RIPPLE_MS }
+    // The hidden motif: which one, where it sits in pixels, and how visible.
     // phase: off → forming → held (or flying, for the bird) → leaving → off
-    const motif = { name: null, cx: 0, cy: 0, phase: 'off', t0: 0, fx: 0, fy: 0, frame: 'mid', count: 0, armed: true }
-    // Each tile starts a little scattered and glides into place; the scatter
-    // is fixed per tile so it doesn't flicker.
-    const scatter = (i, j) => {
-      const hsh = ((i * 92821) ^ (j * 68917)) >>> 0
-      return [((hsh % 7) - 3) * 0.9, (((hsh >> 3) % 7) - 3) * 0.9]
-    }
+    const motif = { name: null, cx: 0, cy: 0, phase: 'off', t0: 0, fx: 0, fy: 0, frame: 'mid', count: 0, armed: true, committed: false, formedMs: 0 }
     const easeOut = (t) => 1 - Math.pow(1 - t, 3)
     const smoothstep = (t) => {
       const p = Math.max(0, Math.min(1, t))
       return p * p * (3 - 2 * p)
     }
+    const motifCell = (cols, rows) => {
+      const preferred = Math.round(CELL * MOSAIC_DEFAULTS.shapeScale)
+      const availableHeight = clearBox?.y ?? h
+      return Math.max(2, Math.min(preferred, Math.floor(w / (cols + 2)), Math.floor(availableHeight / (rows + 2))))
+    }
     let lightB = null // a second set of tones, for palettes that alternate squares
+    let darkAccent = null
     let motifTones = ['#d8b678', '#d59a80'] // the motif's two tones, a little stronger
 
-    // Four warm tones from the theme, light to strong; dark mode uses deeper
-    // ambers so it glows on the dark wall instead of glaring.
+    // Dark mode uses deep amber with occasional muted teal tiles.
     const readPalette = () => {
       const dark = document.documentElement.dataset.theme === 'dark'
       // Kept very close to the wall colour, so it's almost not there.
       lightB = null
+      darkAccent = dark ? DARK_ACCENT_TONES : null
       if (dark) {
         palette = ['rgba(0,0,0,0)', '#201a14', '#2a2119', '#3a2c1e']
-        motifTones = ['#4d3a26', '#5e3b26']
+        motifTones = ['#68503a', '#754a36']
       } else {
         motifTones = ['#d8b678', '#d59a80']
         // Light mode: a kilim weave, mustard and terracotta squares
@@ -199,18 +206,32 @@ export default function PixelGlow({ target, clear, clearText }) {
       ctx.clearRect(0, 0, w, h)
       const t = still ? 0 : time * DRIFT
       const cols = Math.ceil(w / CELL), rows = Math.ceil(h / CELL)
+      const rippleProgress = Math.max(0, (time - ripple.since) / RIPPLE_MS)
+      const rippleRadius = RIPPLE_REACH * easeOut(Math.min(1, rippleProgress))
+      const rippleStrength = 1 - smoothstep(rippleProgress)
+      const rippleBounds = rippleRadius + RIPPLE_WIDTH
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const px = x * CELL, py = y * CELL
+          let sampleX = x, sampleY = y, wave = 0
+          if (rippleStrength > 0 && Math.abs(px - ripple.x) < rippleBounds && Math.abs(py - ripple.y) < rippleBounds) {
+            const dx = px - ripple.x, dy = py - ripple.y
+            const distance = Math.hypot(dx, dy)
+            const band = (distance - rippleRadius) / RIPPLE_WIDTH
+            wave = (1 - smoothstep(Math.abs(band))) * rippleStrength
+            const displacement = wave * (1 - Math.abs(band)) * 1.8 / Math.max(1, distance)
+            sampleX -= dx * displacement
+            sampleY -= dy * displacement
+          }
           // Light pools from the top right (the lamp) and thins out down and left.
           const fx = px / w, fy = py / h
           const pool = Math.max(0, 1 - Math.hypot((1 - fx) * 0.9, fy * 1.25))
-          let v = noise(x * 0.045 + t * 40, y * 0.055 - t * 25) * 0.7 + noise(x * 0.12 - t * 60, y * 0.12) * 0.3
+          let v = noise(sampleX * 0.045 + t * 40, sampleY * 0.055 - t * 25) * 0.7 + noise(sampleX * 0.12 - t * 60, sampleY * 0.12) * 0.3
           v = v * 0.4 + pool * 0.5 - 0.22 + (1 - fy) * 0.05
-          // A soft warm spot under the pointer, as if the lamp light caught it.
-          if (mouse.on > 0.01) {
-            const d2 = (px + CELL / 2 - mouse.x) ** 2 + (py + CELL / 2 - mouse.y) ** 2
-            v += 0.55 * mouse.on * Math.exp(-d2 / (2 * MOUSE_R * MOUSE_R))
+          if (light.strength > 0.01) {
+            const dx = px + CELL / 2 - light.x
+            const dy = py + CELL / 2 - light.y
+            v += 0.55 * light.strength * Math.exp(-(dx * dx + dy * dy) / (2 * POINTER_LIGHT_RADIUS ** 2))
           }
           // The faint pool in the open space under the name (wide screens).
           let low = 0, boxDist = Infinity
@@ -254,52 +275,77 @@ export default function PixelGlow({ target, clear, clearText }) {
           // light moves, tiles fade in and out instead of popping.
           const over = (v - 0.1) * 1.3 - bayer
           if (over <= 0) continue
-          ctx.globalAlpha = smoothstep(over / 0.18)
-          // A few tiles in the second colour, scattered, like a laid mosaic.
+          ctx.globalAlpha = smoothstep(over / 0.18) * (1 - wave * 0.35)
+          // Keep accent tiles at fixed positions as the light moves.
           const pick = ((x * 73856093) ^ (y * 19349663)) >>> 0
-          const tones = lightB && pick % 5 === 0 ? lightB : palette
+          let tones = palette
+          if (darkAccent && pick % DARK_ACCENT_EVERY === 0) tones = darkAccent
+          else if (lightB && pick % 5 === 0) tones = lightB
           ctx.fillStyle = tones[v > 0.85 ? 3 : v > 0.55 ? 2 : 1]
           ctx.fillRect(px + GROUT, py + GROUT, CELL - GROUT, CELL - GROUT)
         }
       }
       ctx.globalAlpha = 1
-      // The hidden motif, on top. Tiles gather in from the centre outwards,
-      // each gliding a short way into place and fading up, so the shape
-      // forms softly; leaving runs the same in reverse, quicker. A small
-      // clearing behind it fades with it, so the silhouette reads.
+      // Pull tiles into the silhouette along one current. On exit, run the
+      // same motion back from the point each tile actually reached.
       if (motif.phase !== 'off') {
         const shape = SHAPES[motif.name]
         const rows2 = shape.frames[motif.frame] || shape.frames[shape.rest]
         const mw = rows2[0].length, mh = rows2.length
-        const ox = Math.round(motif.fx) - (mw >> 1), oy = Math.round(motif.fy) - (mh >> 1)
+        const cell = motifCell(mw, mh)
+        const ox = motif.fx - mw * cell / 2
+        const oy = motif.fy - mh * cell / 2
         const el = time - motif.t0
+        const buildMs = MOSAIC_DEFAULTS.buildMs
+        const tileMs = buildMs * 0.65
         const maxD = Math.hypot(mw / 2, mh / 2)
-        // How far along each tile is (0…1), by its distance from the centre.
-        const tileP = (i, j) => {
-          const d = Math.hypot(i - mw / 2, j - mh / 2) / maxD
-          if (motif.phase === 'forming') return Math.max(0, Math.min(1, (el - d * (FORM_MS - TILE_MS)) / TILE_MS))
-          if (motif.phase === 'leaving') return Math.max(0, Math.min(1, 1 - (el - (1 - d) * LEAVE_MS * 0.5) / (LEAVE_MS * 0.5)))
-          return 1
+        const formation = motif.phase === 'forming' ? el : motif.phase === 'leaving'
+          ? motif.formedMs * (1 - smoothstep(el / LEAVE_MS))
+          : buildMs
+        let flyFade = 1
+        let wakeX = 0, wakeY = 0
+        if (motif.phase === 'flying') {
+          flyFade = 1 - smoothstep((el / FLY_MS - 0.62) / 0.38)
+          const past = Math.max(0, el - WAKE_MS)
+          const [dx, dy] = shape.path(past / FLY_MS, past)
+          wakeX = motif.cx + dx * CELL - motif.fx
+          wakeY = motif.cy + dy * CELL - motif.fy
         }
-        // A travelling shape fades over the last part of its exit instead of
-        // vanishing; a resting heart or star breathes gently.
-        let flyFade = motif.phase === 'flying' ? Math.max(0, Math.min(1, 1 - (el / FLY_MS - 0.75) / 0.25)) : 1
-        if (motif.phase === 'held' && shape.pulse) flyFade = 0.78 + 0.22 * Math.cos(el / shape.pulse * Math.PI)
-        const whole = (motif.phase === 'forming' ? Math.min(1, el / FORM_MS) : motif.phase === 'leaving' ? Math.max(0, 1 - el / LEAVE_MS) : 1) * flyFade
-        ctx.globalAlpha = 0.9 * easeOut(whole)
-        ctx.globalCompositeOperation = 'destination-out'
-        ctx.fillRect((ox - 1) * CELL, (oy - 1) * CELL, (mw + 2) * CELL, (mh + 2) * CELL)
-        ctx.globalCompositeOperation = 'source-over'
+        const hasWake = Math.hypot(wakeX, wakeY) > 1
         rows2.forEach((row, j) => {
           for (let i = 0; i < row.length; i++) {
             if (row[i] === '.') continue
-            const p = easeOut(tileP(i, j))
+            const x = i - (mw - 1) / 2
+            const y = j - (mh - 1) / 2
+            const delay = Math.hypot(x, y) / maxD * (buildMs - tileMs)
+            const p = easeOut(Math.max(0, Math.min(1, (formation - delay) / tileMs)))
             if (p <= 0.01) continue
-            const [sx, sy] = scatter(i, j)
-            const tx = (ox + i + sx * (1 - p)) * CELL, ty = (oy + j + sy * (1 - p)) * CELL
-            ctx.globalAlpha = 0.9 * p * flyFade
+            const drift = 1 - p
+            const tx = ox + (i + (x * 0.22 - y * 0.55 - 1.4) * drift) * cell + GROUT
+            const ty = oy + (j + (y * 0.22 + x * 0.55 + 0.8) * drift) * cell + GROUT
+            const size = (cell - GROUT) * (1 + 0.26 * Math.sin(p * Math.PI))
             ctx.fillStyle = row[i] === 'o' ? motifTones[1] : motifTones[0]
-            ctx.fillRect(tx + GROUT, ty + GROUT, CELL - GROUT, CELL - GROUT)
+            // A short wake on the trailing outline softens flight without
+            // leaving a second silhouette behind the bird.
+            const neighbor = row[i + (wakeX <= 0 ? -1 : 1)]
+            if (hasWake && (neighbor === '.' || neighbor === undefined)) {
+              ctx.globalAlpha = 0.24 * flyFade
+              ctx.beginPath()
+              ctx.moveTo(tx + size / 2, ty + size / 2)
+              ctx.lineTo(tx + size / 2 + wakeX, ty + size / 2 + wakeY)
+              ctx.lineCap = 'round'
+              ctx.lineWidth = size * 0.68
+              ctx.strokeStyle = ctx.fillStyle
+              ctx.stroke()
+            }
+            ctx.globalAlpha = 0.9 * p * flyFade
+            if (typeof ctx.roundRect === 'function') {
+              ctx.beginPath()
+              ctx.roundRect(tx, ty, size, size, Math.min(size * 0.35, 0.5 + 2 * drift))
+              ctx.fill()
+            } else {
+              ctx.fillRect(tx, ty, size, size)
+            }
           }
         })
         ctx.globalAlpha = 1
@@ -327,43 +373,58 @@ export default function PixelGlow({ target, clear, clearText }) {
       cv.style.maskImage = `radial-gradient(ellipse ${rx}px ${ry}px at ${x}px ${y}px, black 60%, rgb(0 0 0 / .45) 80%, transparent 100%)`
     }
 
+    const startMotif = (name, time, x, y, committed) => {
+      const shape = SHAPES[name]
+      const rows = shape.frames[shape.rest]
+      const cell = motifCell(rows[0].length, rows.length)
+      const insetX = (rows[0].length / 2 + 1) * cell
+      const insetY = (rows.length / 2 + 1) * cell
+      motif.fx = motif.cx = Math.max(insetX, Math.min(w - insetX, x))
+      motif.fy = motif.cy = Math.max(insetY, Math.min((clearBox?.y ?? h) - insetY, y))
+      ripple.x = motif.cx
+      ripple.y = motif.cy
+      ripple.since = time
+      motif.name = name
+      motif.frame = shape.rest
+      motif.phase = 'forming'
+      motif.t0 = time
+      motif.committed = committed
+      motif.armed = false
+      motif.count++
+    }
+
     let last = 0
     const loop = (time) => {
-      // Ease the spot after the pointer, and let it fade when the mouse rests.
-      mouse.x += (mouse.tx - mouse.x) * 0.12
-      mouse.y += (mouse.ty - mouse.y) * 0.12
-      if (!mouse.down && time - mouse.idle > 1400) mouse.target = 0
-      mouse.on += (mouse.target - mouse.on) * 0.06
-      // Resting inside the light: a motif appears where the pointer stopped,
-      // a new one each time. Any movement melts it back.
-      // (Not over the name and intro: the motif never sits on the text.)
-      // On a phone the margin is tighter: there's only a strip above the name.
-      const m = w < 640 ? 8 : 60
-      const overText = clearBox && mouse.tx > clearBox.x - m && mouse.tx < clearBox.x + clearBox.w + m &&
-        mouse.ty > clearBox.y - m && mouse.ty < clearBox.y + clearBox.h + m
-      const rest = time - mouse.idle > REST_MS && !overText && gathered < 0.05 && !mouse.lifted &&
-        mouse.ty >= 0 && mouse.ty <= h * 0.7 && mouse.tx >= 0 && mouse.tx <= w
+      const wasActive = motif.phase !== 'off'
+      light.x += (mouse.x - light.x) * 0.12
+      light.y += (mouse.y - light.y) * 0.12
+      if (!mouse.down && time - light.movedAt > POINTER_LIGHT_IDLE_MS) light.target = 0
+      light.strength += (light.target - light.strength) * 0.06
+      // Allow a little trackpad or touch drift while waiting for a reveal.
+      const overText = textBoxes.some((box) =>
+        mouse.x > box.x - 12 && mouse.x < box.x + box.w + 12 &&
+        mouse.y > box.y - 12 && mouse.y < box.y + box.h + 12
+      )
+      const firstBird = motif.count === 0 && !mouse.down
+      const pauseMs = firstBird ? MOSAIC_DEFAULTS.firstPauseMs : MOSAIC_DEFAULTS.laterPauseMs
+      const rest = time - pause.since >= pauseMs && !overText && gathered < MOTIF_SCROLL_LIMIT && !mouse.lifted &&
+        mouse.y >= 0 && mouse.y <= h * 0.7 && mouse.x >= 0 && mouse.x <= w
       // After one motif, the mouse has to move before the next can appear.
       if (rest && motif.phase === 'off' && motif.armed) {
-        motif.armed = false
-        // The bird comes first (the one that flies), then the others at random.
         let next = motif.count === 0 ? 'bird' : motif.name
-        while (next === motif.name) next = MOTIF_NAMES[Math.floor(Math.random() * MOTIF_NAMES.length)]
-        motif.name = next
-        // Keep the whole motif on screen and above the text, nudging it in from
-        // the edges if the pointer rested close to them.
-        const rows3 = SHAPES[next].frames[SHAPES[next].rest], halfW = rows3[0].length >> 1, halfH = rows3.length >> 1
-        const maxY = clearBox ? Math.floor(clearBox.y / CELL) - halfH - 1 : Math.floor(h / CELL) - halfH
-        motif.fx = motif.cx = Math.max(halfW + 1, Math.min(Math.floor(w / CELL) - halfW - 1, Math.round(mouse.tx / CELL)))
-        motif.fy = motif.cy = Math.max(halfH + 1, Math.min(maxY, Math.round(mouse.ty / CELL)))
-        motif.phase = 'forming'; motif.t0 = time; motif.frame = SHAPES[next].rest; motif.count++
+        while (motif.count > 0 && next === motif.name) next = MOTIF_NAMES[Math.floor(Math.random() * MOTIF_NAMES.length)]
+        startMotif(next, time, mouse.x, mouse.y, firstBird)
       }
-      const since = time - motif.t0
-      if (motif.phase === 'forming' && since > FORM_MS) {
+      if (motif.phase === 'forming' && time - motif.t0 >= MOSAIC_DEFAULTS.buildMs) {
         motif.phase = SHAPES[motif.name].path ? 'flying' : 'held'; motif.t0 = time
       }
-      // Moving the mouse melts a resting motif back; a flying bird keeps going.
-      if ((motif.phase === 'forming' || motif.phase === 'held') && !rest) { motif.phase = 'leaving'; motif.t0 = time }
+      const canLeave = motif.phase === 'held' || (motif.phase === 'forming' && !motif.committed)
+      if (canLeave && !rest) {
+        motif.formedMs = motif.phase === 'forming' ? time - motif.t0 : MOSAIC_DEFAULTS.buildMs
+        motif.phase = 'leaving'
+        motif.t0 = time
+      }
+      const since = time - motif.t0
       if (motif.phase === 'leaving' && since > LEAVE_MS) motif.phase = 'off'
       // Loop through the shape's poses (wings, steam) once it has formed.
       const sh = motif.name && SHAPES[motif.name]
@@ -371,48 +432,53 @@ export default function PixelGlow({ target, clear, clearText }) {
         motif.frame = sh.cycle[Math.floor(since / sh.every) % sh.cycle.length]
       }
       if (motif.phase === 'flying') {
-        // Travel along the shape's path, in whole tiles so it stays crisp.
+        // Keep the flight continuous between the tile poses.
         const k = since / FLY_MS
         const [dx, dy] = sh.path(k, since)
-        motif.fx = motif.cx + dx
-        motif.fy = motif.cy + dy
-        if (since > FLY_MS || motif.fx * CELL > w + 120 || motif.fx * CELL < -120 || motif.fy * CELL < -80) {
+        motif.fx = motif.cx + dx * CELL
+        motif.fy = motif.cy + dy * CELL
+        if (since > FLY_MS || motif.fx > w + 140 || motif.fx < -140 || motif.fy < -100) {
           motif.phase = 'off'; motif.t0 = time
         }
       }
-      // About 30 frames a second while something is happening (pointer,
-      // motif, bird); when it's just the slow drift, about 6, which looks the
-      // same and saves the battery. Nothing at all while it's off screen or
-      // the tab is hidden.
-      const busy = mouse.on > 0.01 || mouse.target > 0 || motif.phase !== 'off' || (tide && gathered < 0.05)
-      if (visible && gathered < 1 && !document.hidden && time - last > (busy ? 33 : 160)) { draw(time); last = time }
+      // Draw active motifs and the tide at about 30 fps, and the slow drift
+      // at about 6 fps. Skip drawing while off screen or in a hidden tab.
+      const busy = light.strength > 0.01 || light.target > 0 || motif.phase !== 'off' || time - ripple.since < RIPPLE_MS || (tide && gathered < 0.05)
+      const finished = wasActive && motif.phase === 'off'
+      if (visible && gathered < 1 && !document.hidden && (finished || time - last > (busy ? 33 : 160))) { draw(time); last = time }
       raf = requestAnimationFrame(loop)
     }
-    // Mouse: the spot follows the pointer; rest to reveal a motif.
-    // Touch: the spot follows your finger while it's down; press and hold
-    // still to reveal a motif (lift and it melts back, though the bird still
-    // flies off). Scrolling takes over from the finger as usual, since all of
-    // this only listens and never blocks the page.
+    // Rest the pointer or press and hold to reveal a motif. Touch scrolling
+    // takes over as usual because these listeners are passive.
     const onPointer = (e) => {
       if (e.pointerType !== 'mouse' && !mouse.down) return
       const r = cv.getBoundingClientRect()
       const x = e.clientX - r.left, y = e.clientY - r.top
-      if (mouse.on < 0.02) { mouse.x = x; mouse.y = y } // appear where the pointer is
-      mouse.tx = x; mouse.ty = y
-      mouse.target = y >= 0 && y <= r.height ? 1 : 0
-      mouse.idle = performance.now()
-      mouse.lifted = false
+      mouse.x = x; mouse.y = y
+      if (light.strength < 0.02) {
+        light.x = x
+        light.y = y
+      }
+      light.movedAt = performance.now()
+      light.target = x >= 0 && x <= r.width && y >= 0 && y <= r.height ? 1 : 0
+      const onControl = e.target instanceof Element && e.target.closest('a, button, input')
+      if (mouse.lifted || Math.hypot(x - pause.x, y - pause.y) > PAUSE_RADIUS) {
+        pause.x = x; pause.y = y; pause.since = light.movedAt
+      }
+      mouse.lifted = Boolean(onControl)
       motif.armed = true
     }
     const onDown = (e) => {
       if (e.pointerType === 'mouse') return
       mouse.down = true
-      mouse.on = 0 // start the spot fresh under the finger
+      mouse.lifted = true
+      light.strength = 0
       onPointer(e)
     }
     const onUp = (e) => {
       if (e.pointerType === 'mouse') return
-      mouse.down = false; mouse.lifted = true; mouse.target = 0
+      mouse.down = false; mouse.lifted = true
+      light.target = 0
     }
     if (!still) {
       window.addEventListener('pointermove', onPointer, { passive: true })
