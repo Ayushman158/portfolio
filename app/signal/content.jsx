@@ -5,11 +5,19 @@ import AnnotatedScreen from '../components/annotated-screen'
 import { W } from './wayfinding'
 import { StepVideo } from './demos'
 import { LoopPreview } from '../components/loop-preview'
-import Sheet from './sheet'
 import { Compare } from './compare'
 import { MUKTA } from './font'
 import { ColourVision, KeyDiagram, Mismatch, ReadingDistance, REFERENCES } from './system'
 import { ArrowTurn, ForkConstruction, LiveScreen, SystemSection, OutOf100, Pan, Stop, SwipeHint, Trip } from './motion'
+import Image from 'next/image'
+import './editorial.css'
+import { HIERARCHY } from './config'
+import EditorialPhoto from '../components/signal/editorial-photo'
+import ResultLine from '../components/signal/result-line'
+import BeforeAfter from '../components/signal/before-after'
+import ResultsChart from '../components/signal/results-chart'
+import JourneyStrip from '../components/signal/journey-strip'
+import SignSystem, { SYSTEM_LEDE } from '../components/signal/system-section'
 
 /*
  * Signal: finding the right platform on the Delhi Metro.
@@ -20,6 +28,7 @@ import { ArrowTurn, ForkConstruction, LiveScreen, SystemSection, OutOf100, Pan, 
  * Iteration 4 lives on at /signal/v4.
  */
 const N = '/signal/night'
+const MOCKUP = '/signal/mockups'
 
 export const CREDITS = [
   REFERENCES[0], // the colour-vision model cited by the first-sign diagram as [1]
@@ -53,6 +62,26 @@ function Section({ id, title, lede, eyebrow, first = false, finalDesign = false,
         {eyebrow && <p className="sig-eyebrow">{eyebrow}</p>}
         <h2 data-route="" id={finalDesign ? "final-design" : undefined} tabIndex={finalDesign ? -1 : undefined} className="headline scroll-mt-24">{title}</h2>
         {lede && <p className="sig-section__lede text-muted">{lede}</p>}
+      </header>
+      {children}
+    </section>
+  )
+}
+
+/*
+ * The short page's section frame: a hairline, the title on the left half and
+ * its lede on the right. The heading alone names the section; there is no
+ * small label above it.
+ */
+function EdSection({ id, title, lede, note, children }) {
+  return (
+    <section id={id} className="sig-section ed-section scroll-mt-24">
+      <header className={`ed-grid ed-section__header ${note ? 'ed-section__header--note' : ''}`}>
+        {/* `note` is one large line set under the title, in the left half. */}
+        {note
+          ? <div className="ed-section__title"><h2 data-route="" className="headline">{title}</h2><p className="ed-statement ed-section__note">{note}</p></div>
+          : <h2 data-route="" className="headline ed-section__title">{title}</h2>}
+        {lede && <p className="ed-section__lede">{lede}</p>}
       </header>
       {children}
     </section>
@@ -103,12 +132,43 @@ function Hero({ detail }) {
   )
 }
 
-function FullCaseStudyCallout() {
+/*
+ * The short page's opening: a two-line title, then the summary on the left and
+ * the result as one plain sentence on the right, with a quiet line of facts.
+ * No large numerals and no fact grid (he found those crowded, Dec 2026).
+ * The film follows straight after. /signal/detail keeps the older Hero above.
+ */
+const HERO_TITLE = 'Helping riders find the right platform on the Delhi Metro'
+const HERO_SUMMARY = 'I redesigned signs at Kashmere Gate to show platform numbers and key stops. The proposal repeats the platform number on the ticket, at the fare gate and on station signs.'
+// His own sentence, from the page's description.
+const HERO_RESULT = 'In a phone study with 84 riders, first-attempt platform accuracy was 45% with existing signs and 80% with the first redesign.'
+const HERO_FACTS = 'Solo student project. M.Des Interaction Design, UPES, 2026.'
+
+function EditorialHero() {
   return (
-    <div className="sig-detail-callout">
-      <a className="prose-link sig-detail-callout__link" href="/signal/detail">Read the full case study</a>
-      <p className="text-muted">See the research, design decisions, and the full trip through the station.</p>
-    </div>
+    <header id="overview" className="ed-hero scroll-mt-24">
+      <div className="ed-wrap">
+        <Back />
+        <h1 className="display ed-hero__title">{HERO_TITLE}</h1>
+        <div className="ed-grid ed-hero__row">
+          <p className="ed-hero__summary">{HERO_SUMMARY}</p>
+          <div className="ed-hero__side">
+            <p className="ed-hero__result">{HERO_RESULT}</p>
+            <p className="ed-hero__facts">{HERO_FACTS}</p>
+          </div>
+        </div>
+      </div>
+      {/* The looping film of the sign on its grid and in the concourse, in the page column.
+          data-case-hero is where the homepage card grows into this page. */}
+      <div className="ed-wrap ed-hero__photo">
+        <figure data-case-hero data-reveal="" className="ed-fig">
+          <div className="ed-hero__film">
+            <LoopPreview src="/signal/clips/sign-in-place.mp4" poster={`${N}/hero.jpg`} controlLabel="concourse animation"
+              label="The proposed fork sign on its grid and in an illustrated metro concourse" />
+          </div>
+        </figure>
+      </div>
+    </header>
   )
 }
 
@@ -117,34 +177,6 @@ function DesignIntent() {
     <p className="sig-design-intent text-muted">
       As <a className="prose-link" href="https://delhimetrorail.com/pages/en/phase-iv">Delhi Metro expands</a>, I wanted to modernise the look of its signs and make them easier to scan. The redesign uses larger platform numbers, consistent arrows, and a colour for each line.
     </p>
-  )
-}
-
-function StationBoardComparison() {
-  return (
-    <>
-      <div className="sig-board-pair">
-        <figure>
-          <div className="sig-board-crop sig-board-crop--existing">
-            <img src={`${W}/kg-today.jpg`} width={1250} height={780} loading="lazy"
-              alt="Platform 3 points up-left and reads Towards Rithala in Hindi and English." />
-          </div>
-          <Cap><strong>Existing sign</strong> Names the last stop, Rithala.</Cap>
-        </figure>
-        <figure>
-          <div className="sig-board-crop sig-board-crop--proposal">
-            <img src={`${N}/night-fork.jpg`} width={2400} height={300} loading="lazy"
-              alt="Proposed Platform 3 sign points up-left and names the Red Line, Tis Hazari and Inderlok in Hindi and English." />
-          </div>
-          <Cap><strong>Proposed sign</strong> Names two stops in that direction, Tis Hazari and Inderlok.</Cap>
-        </figure>
-      </div>
-      <figure className="sig-board-mockup">
-        <img src="/signal/mockups/concourse-fork-v2.png" width={1536} height={1024} loading="lazy"
-          alt="Mockup of the full proposed wayfinding board suspended above the concourse, with platforms grouped by walking direction." />
-        <Cap>Mockup of the proposed board in the Kashmere Gate concourse.</Cap>
-      </figure>
-    </>
   )
 }
 
@@ -164,39 +196,6 @@ function SystemPivot() {
   )
 }
 
-const HANDOFF = [
-  {
-    label: 'Ticket', file: 'ticket-new', width: 928, height: 1446,
-    alt: 'Sample ticket for Vinobapuri showing Violet Line platform 5 and the change at Lajpat Nagar.',
-    caption: 'Platform 5 is printed on the ticket.',
-  },
-  {
-    label: 'Fare gate', file: 'fare-gate-qr', width: 1262, height: 756,
-    alt: 'Proposed fare-gate screen showing a check mark and Violet Line platform 5.',
-    caption: 'The QR scan confirms platform 5. AI-generated concept image.',
-  },
-]
-
-function PlatformHandoff() {
-  return (
-    <div className="sig-handoff">
-      {HANDOFF.map(({ label, file, width, height, alt, caption }) => (
-        <figure key={file} className="sig-handoff__asset">
-          <a href={`${N}/${file}.jpg`} target="_blank" rel="noreferrer" aria-label={`Open ${label.toLowerCase()} at full size`}>
-            <img src={`${N}/${file}.jpg`} width={width} height={height} loading="lazy" alt={alt} />
-          </a>
-          <figcaption><strong>{label}</strong><span>{caption}</span></figcaption>
-        </figure>
-      ))}
-      <div className="sig-handoff__fork">
-        <Fig src={`${N}/night-fork.jpg`} w={2400} h={300} wide className="mt-0"
-          alt="Proposed Kashmere Gate fork sign: platform 5 is violet and points straight ahead, beside Mandi House and Lajpat Nagar."
-          cap="Fork sign · The same platform number tells riders where to walk." />
-      </div>
-    </div>
-  )
-}
-
 /*
  * Two lengths from one source. `/signal` is the story a recruiter reads in a
  * few minutes; `/signal/detail` (detail) is the full system, for interviews.
@@ -207,11 +206,11 @@ const TRIP = [
   { label: 'Kashmere Gate · Street', question: 'Where is my station?', src: `${N}/mock-street.jpg`, w: 2000, h: 1333, alt: 'Kashmere Gate street totem with the metro symbol, three line names and Gate 3', cap: 'The totem names the station, its lines and the entrance. Concept image.' },
   { label: 'Ticket hall', question: 'How do I look up my platform?', wide: true, src: `${N}/hall-board.jpg`, w: 2400, h: 1200, alt: 'The ticket hall board, with station names in Hindi and English and a numbered platform circle beside each row', cap: 'This sample shows how riders look up a station in Hindi order or A to Z.' },
   { label: 'Ticket counter', question: 'What do I need to remember?', compact: true, src: `${N}/ticket-new.jpg`, w: 928, h: 1446, alt: 'Sample ticket to Vinobapuri showing Violet Line platform 5, a change at Lajpat Nagar, then Pink Line platform 3', cap: 'The ticket prints both legs: platform 5 on the Violet Line, then platform 3 on the Pink Line after changing at Lajpat Nagar.' },
-  { label: 'Fare gate', question: 'Am I going the right way?', src: `${N}/fare-gate-qr.jpg`, w: 1262, h: 756, alt: 'A fare gate screen with a check mark, Violet Line platform 5, and Mandi House and Lajpat Nagar', cap: 'Her QR scan brings up platform 5 again. AI-generated concept image.' },
+  { label: 'Fare gate', question: 'Am I going the right way?', src: `${MOCKUP}/kashmere-gate-fare-gate-v2.webp`, w: 1536, h: 1024, alt: 'A fare gate screen with a check mark, Violet Line platform 5, and Mandi House and Lajpat Nagar', cap: 'Her QR scan brings up platform 5 again. AI-generated concept image.' },
   { label: 'Concourse fork', question: 'Which way to platform 5?', wide: true, src: `${N}/night-fork.jpg`, w: 2400, h: 300, alt: 'Kashmere Gate fork sign: platform 3 left, platforms 1, 2 and 5 straight ahead, and platform 4 right', cap: 'One arrow per direction, one row per platform. Neha sees 5 in violet beside Mandi House and Lajpat Nagar, straight ahead. The first redesign was tested in a phone study.' },
-  { label: 'Violet Line platform 5', question: 'Is this the right train?', src: '/signal/mockups/platform-totem-v2.png', w: 1536, h: 1024, alt: 'A platform 5 totem beside the track, listing Violet Line stops through Lajpat Nagar', cap: 'The totem confirms platform 5 and lists the stops through Lajpat Nagar. Concept image.' },
+  { label: 'Violet Line platform 5', question: 'Is this the right train?', src: `${MOCKUP}/violet-line-platform.webp`, w: 1536, h: 1024, alt: 'A platform 5 totem beside the track, listing Violet Line stops through Lajpat Nagar', cap: 'The totem confirms platform 5 and lists the stops through Lajpat Nagar. Concept image.' },
   { label: 'Platform wall', question: 'How many stops to the change?', wide: true, src: `${N}/wall-strip.jpg`, w: 2400, h: 1000, alt: 'Numbered Violet Line stations ahead, with line bars marking interchanges', cap: 'Neha can count 11 stops to Lajpat Nagar on the wall strip.' },
-  { label: 'On the Violet Line', question: 'What’s the next stop?', src: '/signal/mockups/train-display.png', w: 1536, h: 1024, alt: 'Train display showing Mandi House next, doors on the left and the following stops', cap: 'The display names the next stop and the door side. AI-generated concept image.' },
+  { label: 'On the Violet Line', question: 'What’s the next stop?', src: `${MOCKUP}/violet-line-carriage.webp`, w: 1536, h: 1024, alt: 'Train display showing Mandi House next, doors on the left and the following stops', cap: 'The display names the next stop and the door side. AI-generated concept image.' },
   { label: 'Lajpat Nagar interchange', question: 'Where do I change?', wide: true, src: `${N}/change-split.jpg`, w: 1600, h: 300, alt: 'Interchange sign pointing left to the Pink Line and right to the exit', cap: 'Neha follows the Pink Line bar. The green panel points towards the exit.' },
   { label: 'Pink Line stairs', question: 'Which platform goes to Vinobapuri?', wide: true, src: `${N}/night-stair.jpg`, w: 1600, h: 300, alt: 'Pink Line stair sign showing platform 3 for Vinobapuri and Mayur Vihar-I, and platform 4 for South Extension and INA', cap: 'Vinobapuri is on the platform 3 row, matching the second leg printed on her ticket.' },
   { label: 'Vinobapuri · Exit', question: 'How do I find my exit?', wide: true, src: `${N}/exit-fork.jpg`, w: 1600, h: 300, alt: 'A green exit sign with arrows for Gates 1, 2 and 3', cap: 'Neha arrives at Vinobapuri. The green sign shows how the proposed exit system works, with sample gate numbers.' },
@@ -226,40 +225,56 @@ export const MANUAL_PREVIEW = [
   { label: 'Page 31 · Missing times and recovery', src: `${N}/standards-page-31.jpg`, alt: 'Two platform screens showing a missing arrival time and a service recovery message', cap: 'When live times are missing, the platform and stops stay visible.' },
 ].map((page) => ({ ...page, w: 1680, h: 1188 }))
 
-// In-context mockups that complement the ticket, gate and fork sign shown above.
-const MOCKUPS = [
+/*
+ * Short page, chapters 2 and 3 as one trip: Kashmere Gate towards Lajpat Nagar.
+ * `area` is the step's place in the mosaic.
+ */
+const JOURNEY = [
   {
-    label: 'On the platform',
-    src: `${N}/mock-platform.jpg`, w: 2000, h: 1333,
-    alt: 'Platform 5 wayfinding totem beside the tracks as a Delhi Metro train approaches',
+    name: 'Ticket', area: 'ticket', enlarge: true,
+    src: `${N}/ticket-new.jpg`, width: 928, height: 1446,
+    alt: 'Sample ticket for Vinobapuri showing Violet Line platform 5 and the change at Lajpat Nagar.',
+    caption: 'Platform 5 is printed on the ticket.',
   },
   {
-    label: 'Inside the train',
-    src: '/signal/mockups/train-display.png', w: 1672, h: 941,
+    name: 'Ticket scan', area: 'gate', enlarge: true, frame: '5/3', focus: '50% 88%',
+    src: `${MOCKUP}/kashmere-gate-fare-gate-v2.webp`,
+    alt: 'Fare gate screen with a check mark and a violet Platform 5 badge.',
+    caption: 'The gate confirms Platform 5 after the QR scan.',
+  },
+  {
+    name: 'Fork sign', area: 'fork', enlarge: true, frame: '5/3',
+    src: `${MOCKUP}/kashmere-gate-fork-approach.webp`,
+    alt: 'A close view of the proposed overhead fork sign at Kashmere Gate. The straight-ahead arrow serves platforms 1, 2 and 5, with Mandi House and Lajpat Nagar beside the violet 5.',
+    caption: 'The overhead sign points straight ahead for Platform 5.',
+  },
+  {
+    name: 'Platform', area: 'platform', enlarge: true, frame: '5/3',
+    src: `${MOCKUP}/violet-line-platform.webp`,
+    alt: 'Platform 5 wayfinding totem beside a passing Delhi Metro train.',
+    caption: 'The totem beside the track repeats platform 5.',
+  },
+  {
+    name: 'Train', area: 'train', enlarge: true, frame: '5/3',
+    src: `${MOCKUP}/violet-line-carriage.webp`,
     alt: 'In-train display above the doors showing Mandi House next and which doors will open',
+    caption: 'The display names the next stop and the door side.',
   },
-  {
-    label: 'Platform number marker',
-    src: `${W}/render-blade.jpg`, w: 1448, h: 1086,
-    alt: 'A violet Platform 5 marker mounted perpendicular to the station wall',
-  },
-  {
-    label: 'Saathi at the entrance',
-    src: `${W}/render-entrance.jpg`, w: 1600, h: 1200,
-    alt: 'A rider scans a QR poster at the station entrance to open the Saathi route finder',
-  },
-].map((frame) => ({ ...frame, fit: 'contain' }))
+]
 
-function MockupGallery() {
+function EdJourney() {
   return (
-    <section id="mockups" className="sig-mockups scroll-mt-24" aria-labelledby="mockups-title" tabIndex={-1}>
-      <header className="sig-section__header">
-        <p className="sig-eyebrow">Chapter 3</p>
-        <h2 id="mockups-title" className="headline">At the station and on the train</h2>
-        <p className="sig-section__lede text-muted">The same number on the platform, above the doors, and on the marker beside the track. Concept images.</p>
-      </header>
-      <Sheet frames={MOCKUPS} rail aspect="3 / 2" className="mt-4" />
-    </section>
+    <EdSection id="system" title="The number follows you"
+      lede="For a trip toward Lajpat Nagar, the ticket prints Platform 5, the fare gate confirms it, and the sign where the corridor splits points straight ahead.">
+      <div className="ed-grid ed-block">
+        <EditorialPhoto span={10} start={3} treatment="plain"
+          sizes="(min-width: 1024px) 1040px, 100vw"
+          src={`${MOCKUP}/ticket-to-gate-v2.webp`}
+          alt="A rider holds a paper ticket marked Platform 5 beside a fare gate screen with the same number in violet."
+          caption="The paper ticket and the gate screen give the rider the same platform number." />
+      </div>
+      <div className="ed-block"><JourneyStrip steps={JOURNEY} /></div>
+    </EdSection>
   )
 }
 
@@ -373,21 +388,179 @@ function WhoSection({ detail = false }) {
   )
 }
 
-/* The short page's facts row, after the Muesli case study: outcome first, then role, year and status. */
-const FACTS = [
-  ['Outcome', 'Right platform on the first try went from 45% to 80% in a photo test with 84 riders.'],
-  ['Role', 'Solo: research, design, prototype and test'],
-  ['Year', '2026 · M.Des Interaction Design, UPES'],
-  ['Status', 'Student project. A concept for DMRC, not affiliated.'],
+const PROBLEM_LEDE = 'Signs name each platform by the last station on its line, which doesn’t help someone who knows only where they’re going. Once lost underground, there’s often no signal for a map.'
+const WHO_LEDE = 'First-time and occasional riders, who know where they’re going but not how the network is laid out. I designed around two personas.'
+const IDEA_LEDE = 'Give each trip one platform number and repeat it at every step, from the ticket to the train.'
+
+/* Short page, the problem: his own rides as a large line under the title, then the two
+   "does not equal" card rows. No photo here
+   (removed Dec 2026 to keep the section short); the existing sign is shown in the next two sections. */
+function EdProblem() {
+  return (
+    <EdSection id="problem" title="The problem" lede={PROBLEM_LEDE}
+      note="It happened to me first: 2 of my own 6 rides went the wrong way.">
+      <Mismatch />
+    </EdSection>
+  )
+}
+
+const PERSONAS = [
+  ['Neha', '/signal/personas/neha.png', 'Minimal illustrated portrait of Neha, a fictional first-time Delhi Metro rider', 'First time on this route. She has a phone. She knows the place, not the station.'],
+  ['Mohan-ji', '/signal/personas/mohan-ji.png', 'Minimal illustrated portrait of Mohan-ji, a fictional older Delhi Metro rider', 'He uses his phone for calls, not maps. He trusts signs and staff.'],
 ]
 
-function ProjectFacts() {
+/* The two personas, with the rule they set for the design. */
+function EdPersonas({ heading = false }) {
   return (
-    <dl className="sig-facts" aria-label="Project facts">
-      {FACTS.map(([t, d]) => (
-        <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
-      ))}
-    </dl>
+    <div className={heading ? 'ed-who' : undefined}>
+      {heading && (
+        <div className="ed-grid ed-who__header">
+          <h3 className="headline ed-who__title">Who it’s for</h3>
+          <p className="ed-who__lede">{WHO_LEDE}</p>
+        </div>
+      )}
+      <div className="sig-personas">
+        {PERSONAS.map(([n, src, alt, d]) => (
+          <article key={n} className="sig-persona">
+            <figure className="sig-persona__portrait">
+              {/* The portraits are 2 MB PNGs shown at about 160px, so they go through next/image. */}
+              <Image src={src} width={1122} height={1402} sizes="170px" alt={alt} />
+            </figure>
+            <div>
+              <h3 className="headline text-ink" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1.05 }}>{n}</h3>
+              <p className="text-ink mt-3" style={{ fontSize: '1.08rem', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="ed-grid ed-block">
+        <p className="ed-statement">Every step has to work with no phone.</p>
+      </div>
+    </div>
+  )
+}
+
+/* Short page, the idea: the big statement line. RESULT_FIRST puts the personas under it. */
+function EdIdea({ withPersonas }) {
+  return (
+    <EdSection id="idea" title="The idea" lede={IDEA_LEDE}>
+      <SystemPivot />
+      {withPersonas && <EdPersonas heading />}
+    </EdSection>
+  )
+}
+
+/* STORY_FIRST keeps the personas as their own section, before the idea. */
+function EdWho() {
+  return (
+    <EdSection id="who" title="Who it’s for" lede={WHO_LEDE}>
+      <EdPersonas />
+    </EdSection>
+  )
+}
+
+/*
+ * Short page, chapter 1: what changed on the sign. The existing sign against
+ * the proposed black sign, then the proposed board in the concourse. Both are
+ * proposals and say so; the tested sign and its numbers follow in EdResult.
+ */
+function EdChapterOne() {
+  return (
+    <>
+      <div className="ed-wrap">
+      <EdSection id="direction-signs" title="Key stops replace the last station"
+        lede="At Kashmere Gate, I redesigned the overhead sign so riders can match key stops in their direction to a platform number.">
+        <DesignIntent />
+        <div className="ed-block">
+          <BeforeAfter ratio="16/9" label="Platform 3 on the existing sign and on the proposed sign"
+            before={{
+              src: `${W}/kg-today.jpg`, width: 1250, height: 780, crop: 'ed-ba__crop--existing',
+              alt: 'Platform 3 points up-left and reads Towards Rithala in Hindi and English.',
+              title: 'Existing sign', note: 'Names the last stop, Rithala.',
+            }}
+            after={{
+              src: `${N}/night-fork.jpg`, width: 2400, height: 300, crop: 'ed-ba__crop--proposal',
+              alt: 'Proposed Platform 3 sign points up-left and names the Red Line, Tis Hazari and Inderlok in Hindi and English.',
+              title: 'Proposed sign', note: 'Names two stops in that direction, Tis Hazari and Inderlok.',
+            }} />
+        </div>
+      </EdSection>
+      </div>
+      {/* The concourse mockup: plain (no grain, no tint), no caption. It takes 10 of the
+          12 columns, centred: the file is only 1536px wide, so it is not stretched edge to edge. */}
+      <div className="ed-wrap">
+        <div className="ed-grid ed-block">
+          <EditorialPhoto span={10} start={2} treatment="plain" ratio="3/2"
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            src={`${MOCKUP}/kashmere-gate-concourse.webp`}
+            alt="Mockup of the full proposed wayfinding board suspended above the concourse, with platforms grouped by walking direction." />
+        </div>
+      </div>
+    </>
+  )
+}
+
+/*
+ * Short page, the result. The numbers sit beside the exact sign that was
+ * tested (the first redesign), never beside the black proposal.
+ */
+function EdResult() {
+  return (
+    <EdSection id="result" title="What the test showed"
+      lede="In a phone study, riders chose a platform using photos of the existing sign and the first redesign.">
+      <div className="ed-block">
+        <BeforeAfter ratio="16/9" label="The two signs riders saw in the phone study"
+          before={{
+            src: `${W}/kg-today.jpg`, focus: 'center 45%',
+            alt: 'The existing Kashmere Gate fork sign uses line termini for directions.',
+            title: 'Existing sign',
+          }}
+          after={{
+            src: `${W}/kg-new.jpg`, focus: 'center 45%', status: 'tested',
+            alt: 'The first redesign gives each platform a row. Platform 5 is violet, with Mandi House and Lajpat Nagar listed.',
+            title: 'First redesign, as tested',
+          }} />
+      </div>
+      <div className="ed-grid ed-block ed-result-row">
+        <div className="ed-result-row__claim">
+          <ResultLine />
+          <p className="ed-statement">The gain was biggest when the sign named the rider’s stop: 48% to 91%. When it didn’t, 39% to 60%.</p>
+          <p className="text-sm"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>
+        </div>
+        <div className="ed-result-row__chart"><ResultsChart /></div>
+      </div>
+    </EdSection>
+  )
+}
+
+/*
+ * Short page, the ending: what is still untested, the idea in one line, the
+ * supporting work, and the disclaimer. This page is the full case study, so
+ * the links are "Go deeper", not "read the full version".
+ */
+function EdClosing() {
+  return (
+    <>
+      <EdSection id="limits" title="What I’d test next" lede="Can first-time riders follow Platform 5 from ticket to fork in the station?">
+        <div className="ed-grid ed-block ed-closing">
+          <p className="ed-statement">In short: one platform number, printed on the ticket, confirmed at the gate and repeated on every sign.</p>
+        </div>
+        <nav className="ed-grid ed-deeper" aria-labelledby="go-deeper">
+          <h3 id="go-deeper" className="headline ed-deeper__title">Go deeper</h3>
+          <ul className="ed-deeper__links">
+            <li><a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a></li>
+            <li><a className="prose-link" href="/signal/detail#manual">Standards manual</a></li>
+          </ul>
+        </nav>
+      </EdSection>
+      <footer className="ed-foot">
+        {/* The badges on each picture were removed at his request (Dec 2026). This one line
+            keeps the page honest about what was tested and which pictures are AI-generated. */}
+        <p>Only the first sign was tested with riders. The proposed station and train scenes are AI-generated concepts.</p>
+        <p>Student proposal. Independent of DMRC.</p>
+        <a className="prose-link" href="/signal/v4">Earlier study: waiting during a delay</a>
+      </footer>
+    </>
   )
 }
 
@@ -399,7 +572,7 @@ export default function SignalContent({ detail = false }) {
           The full system, for interviews. The short version is at <a className="prose-link" href="/signal">/signal</a>.
         </p>
       )}
-      <Hero detail={detail} />
+      {detail ? <Hero detail /> : <EditorialHero />}
       {detail && (
       <div className="sig-wide sig-flow pt-12 sm:pt-20">
         <dl className="sig-project-meta" aria-label="Project scope and context">
@@ -429,17 +602,27 @@ export default function SignalContent({ detail = false }) {
       )}
 
       {!detail && (
-      <div className="sig-wide sig-flow pt-12 sm:pt-20">
-        <ProjectFacts />
-        <ProblemSection />
-        <WhoSection />
-        <Section id="idea" title="The idea" lede="Give each trip one platform number and repeat it at every step, from the ticket to the train.">
-          <SystemPivot />
-        </Section>
+      <div className="ed-wrap sig-flow">
+        <EdProblem />
+        {HIERARCHY === 'STORY_FIRST'
+          ? <><EdWho /><EdIdea /></>
+          : <EdIdea withPersonas />}
       </div>
       )}
+      {/* Chapter 1. Its mockup runs edge to edge, so it sits outside the page column. */}
+      {!detail && <div className="sig-flow"><EdChapterOne /></div>}
+      {!detail && HIERARCHY !== 'STORY_FIRST' && <div className="ed-wrap sig-flow"><EdResult /></div>}
+      {!detail && <div className="ed-wrap sig-flow"><EdJourney /></div>}
+      {/* The rules behind the signs. (Named SignSystem here: SystemSection is already the page wrapper below.) */}
+      {!detail && (
+        <div className="ed-wrap sig-flow">
+          <EdSection id="pictograms" title="The system behind the signs" lede={SYSTEM_LEDE}>
+            <SignSystem />
+          </EdSection>
+        </div>
+      )}
 
-      <SystemSection><div className="sig-wide sig-flow pb-24 pt-16 sm:pt-24">
+      <SystemSection><div className={detail ? 'sig-wide sig-flow pb-24 pt-16 sm:pt-24' : 'ed-wrap sig-flow pb-24'}>
 
         {detail ? <>
         <SystemPivot />
@@ -470,15 +653,7 @@ export default function SignalContent({ detail = false }) {
         </Section>
         </> : (
           <>
-            <Section id="direction-signs" first eyebrow="Chapter 1" title="Key stops replace the last station" lede="At Kashmere Gate, I redesigned the overhead sign so riders can match key stops in their direction to a platform number.">
-              <DesignIntent />
-              <StationBoardComparison />
-            </Section>
-            <Section id="system" finalDesign eyebrow="Chapter 2" title="The number follows you" lede="For a trip toward Lajpat Nagar, the ticket prints Platform 5, the fare gate confirms it, and the sign where the corridor splits points straight ahead.">
-              <PlatformHandoff />
-            </Section>
-            <MockupGallery />
-            <TestEvidence />
+            {HIERARCHY === 'STORY_FIRST' && <EdResult />}
           </>
         )}
 
@@ -487,7 +662,7 @@ export default function SignalContent({ detail = false }) {
         <Section id="screens" title="Station and in-train screens" lede="The proposed screens add live times alongside the printed signs.">
           <Fig wide src={`${N}/digital-fork.jpg`} w={2400} h={300} alt="The fork as a live screen: the same layout as the static sign, with minutes to the next train beside each platform" cap="The fork sign with minutes added." />
           <LiveScreen cap="The next train, then arriving, then a service change." />
-          <Fig src="/signal/mockups/train-display.png" w={1536} h={1024} className="mt-16" alt="Concept image of an in-train display above the doors showing Mandi House as the next station, doors opening on the left, and the following Violet Line stops" cap="Next station, door side and what comes after. AI-generated concept image." />
+          <Fig src={`${MOCKUP}/violet-line-carriage.webp`} w={1536} h={1024} className="mt-16" alt="Concept image of an in-train display above the doors showing Mandi House as the next station, doors opening on the left, and the following Violet Line stops" cap="Next station, door side and what comes after. AI-generated concept image." />
           <div className="track-wide case-fig mt-8 grid gap-2">
             {[['train-interchange', 'an interchange coming up'], ['train-arriving', 'arriving at the station']].map(([n, t]) => (
               <img key={n} src={`${N}/${n}.jpg`} width={1920} height={360} loading="lazy" alt={`Display above the train doors showing ${t}`} className="block h-auto w-full rounded-lg" />
@@ -503,7 +678,7 @@ export default function SignalContent({ detail = false }) {
 
         {/* ---------- Ticket and gate ---------- */}
         <Section id="ticket" title="The ticket and the gate" lede="The ticket fits the existing 58 mm roll. The gate confirms the platform or directs riders to Customer Care.">
-          <Fig src={`${N}/fare-gate-qr.jpg`} w={1262} h={756} className="mt-16" alt="Concept image of a metro fare gate screen showing a tick and platform 5, Violet Line, Mandi House and Lajpat Nagar" cap="A QR scan confirms the first platform. A smart card tap shows only a tick, so nobody sees a balance. AI-generated concept image." />
+          <Fig src={`${MOCKUP}/kashmere-gate-fare-gate-v2.webp`} w={1536} h={1024} className="mt-16" alt="Concept image of a metro fare gate screen showing a tick and platform 5, Violet Line, Mandi House and Lajpat Nagar" cap="A QR scan confirms the first platform. A smart card tap shows only a tick, so nobody sees a balance. AI-generated concept image." />
           <div className="track-wide mt-8 grid items-start gap-4 sm:grid-cols-[minmax(0,19rem)_minmax(0,32rem)]">
             <figure className="case-fig">
               <Compare
@@ -569,7 +744,7 @@ export default function SignalContent({ detail = false }) {
         </>)}
 
         {/* ---------- Limits ---------- */}
-        <Section id="limits" title="What I’d test next" lede={detail ? SIGNAL_NEXT_TEST : "Can first-time riders follow Platform 5 from ticket to fork in the station?"}>
+        {detail && <Section id="limits" title="What I’d test next" lede={SIGNAL_NEXT_TEST}>
           {detail && <>
           <div className="mt-16">
             <Tradeoffs items={[
@@ -590,22 +765,14 @@ export default function SignalContent({ detail = false }) {
             ))}
           </ol>
           </>}
-          {!detail && <>
-            <p className="mt-10 max-w-[36rem]" style={{ fontSize: '1.05rem', lineHeight: 1.55 }}>Only the first, white sign was tested, on phones with station photos, and most riders in the test rode weekly. The black signs, the ticket and the gate are proposals, not yet tested with riders.</p>
-            <p className="headline text-ink mt-12" style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)', lineHeight: 1.2, maxWidth: '36rem' }}>In short: one platform number, printed on the ticket, confirmed at the gate and repeated on every sign.</p>
-            <FullCaseStudyCallout />
-            <nav className="sig-system-links" aria-label="More about the wayfinding system">
-              <a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a>
-              <a className="prose-link" href="/signal/detail#manual">Standards manual</a>
-            </nav>
-          </>}
-        </Section>
+        </Section>}
 
-        <footer className="mt-20 space-y-3 border-t border-rule pt-6 text-faint" style={{ fontSize: '0.85rem', lineHeight: 1.55 }}>
+        {detail && <footer className="mt-20 space-y-3 border-t border-rule pt-6 text-faint" style={{ fontSize: '0.85rem', lineHeight: 1.55 }}>
           {detail && <p>Network data from OpenStreetMap; only Kashmere Gate and Lajpat Nagar were checked on site.</p>}
           <p>Student proposal. Independent of DMRC.</p>
           <a className="prose-link" href="/signal/v4">Earlier study: waiting during a delay</a>
-        </footer>
+        </footer>}
+        {!detail && <EdClosing />}
       </div></SystemSection>
     </main>
   )

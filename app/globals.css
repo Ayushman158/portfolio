@@ -1158,12 +1158,8 @@ html[data-room] .lamp-glow-anchor { display: none; }
 .sig-project-meta__scope dd span { display: inline-flex; align-items: baseline; gap: .7rem; }
 .sig-project-meta__scope dd i { color: var(--faint); font-style: normal; }
 
-/* Signal short page: the facts row under the opening (outcome, role, year, status), left aligned like a spec sheet. */
-.sig-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.4rem 1.6rem; border-block: 1px solid var(--rule); }
-.sig-facts dt { color: var(--faint); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; }
-.sig-facts dd { margin: .5rem 0 0; color: var(--ink); font-size: .98rem; line-height: 1.45; text-wrap: pretty; }
-.sig-facts > div:first-child dd { font-size: 1.06rem; }
-@media (max-width: 52rem) { .sig-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; } }
+
+
 /* A small "Chapter 1" label above a chapter title. */
 .sig-eyebrow { margin-bottom: .6rem; color: var(--faint); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; }
 /* Inside "The idea" the pivot sits under the heading, so it drops its chapter-break spacing. */
@@ -1200,74 +1196,17 @@ html[data-room] .lamp-glow-anchor { display: none; }
 .sig-wide { width: min(78rem, calc(100% - clamp(2rem, 7vw, 6rem))); margin-inline: auto; }
 .sig-overview .case-opening__preview { width: 100%; margin-inline: 0; }
 .sig-overview .case-opening__lede { max-width: 53ch; }
-.sig-mockups { margin-top: clamp(3rem, 7vw, 6rem); }
 .sig-section__header { display: grid; align-items: end; gap: .6rem 2.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
 .sig-section__lede { max-width: 42ch; font-size: clamp(.98rem, 1.45vw, 1.125rem); line-height: 1.5; }
-.sig-handoff, .sig-test-images { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
-.sig-handoff__asset { min-width: 0; margin: 0; }
-.sig-handoff__asset img { display: block; width: 100%; height: auto; border-radius: .5rem; }
-.sig-handoff__asset:first-child a { display: block; width: min(100%, 19rem); }
-.sig-handoff__asset figcaption { display: grid; gap: .2rem; margin-top: .6rem; color: var(--faint); font-size: .875rem; }
-.sig-handoff__asset figcaption strong { color: var(--ink); font-weight: 600; }
-.sig-handoff__fork img {
-    padding: clamp(.55rem, 1.35vw, 1rem);
-    border-radius: .5rem;
-    background: #ddd4c8;
-}
-.sig-system-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .75rem 1.25rem;
-    margin-top: 1.75rem;
-    font-size: .95rem;
-}
-.sig-detail-callout {
-    display: grid;
-    justify-items: start;
-    gap: .35rem;
-    margin-top: 2.5rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--rule);
-}
-.sig-detail-callout__link {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    font-size: clamp(1.2rem, 2vw, 1.55rem);
-    font-weight: 600;
-}
+.sig-test-images { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
 .sig-design-intent { max-width: 60ch; margin-top: 1.25rem; }
-.sig-board-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.35rem;
-    margin-top: 1.75rem;
-}
-.sig-board-pair strong { display: block; color: var(--ink); }
-.sig-board-crop {
-    position: relative;
-    aspect-ratio: 2 / 1;
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: .55rem;
-    background: #141414;
-}
-.sig-board-crop img { position: absolute; inset-inline-start: 0; max-width: none; height: auto; }
-.sig-board-crop--existing img { width: 226%; top: -86%; }
-.sig-board-crop--proposal img { width: 381%; top: 50%; transform: translateY(-50%); }
-.sig-board-mockup { max-width: 48rem; margin: 1.75rem auto 0; }
-.sig-board-mockup img { display: block; width: 100%; height: auto; border-radius: .55rem; }
-@media (min-width: 48rem) { .sig-board-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .sig-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; margin-top: 1.5rem; }
 .sig-result strong { font-size: clamp(2.1rem, 4.3vw, 3.65rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 500; }
 .sig-result span { color: var(--faint); font-size: .875rem; }
 .sig-system .sig-panel { box-shadow: 0 0 0 1px var(--rule); }
 @media (min-width: 48rem) {
     .sig-section__header { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-    .sig-handoff { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2.5rem; }
-    .sig-handoff__asset:first-child a { width: 100%; }
-    .sig-handoff__fork { grid-column: 1 / -1; }
     .sig-test-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 html[data-sig-flow] .status__label { display: none !important; }
