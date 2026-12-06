@@ -1157,6 +1157,17 @@ html[data-room] .lamp-glow-anchor { display: none; }
 .sig-project-meta__scope dd { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem .7rem; max-width: 47rem; margin-inline: auto; }
 .sig-project-meta__scope dd span { display: inline-flex; align-items: baseline; gap: .7rem; }
 .sig-project-meta__scope dd i { color: var(--faint); font-style: normal; }
+
+/* Signal short page: the facts row under the opening (outcome, role, year, status), left aligned like a spec sheet. */
+.sig-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1.25rem, 3vw, 2.5rem); margin-top: clamp(3rem, 6vw, 5rem); padding-block: 1.4rem 1.6rem; border-block: 1px solid var(--rule); }
+.sig-facts dt { color: var(--faint); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; }
+.sig-facts dd { margin: .5rem 0 0; color: var(--ink); font-size: .98rem; line-height: 1.45; text-wrap: pretty; }
+.sig-facts > div:first-child dd { font-size: 1.06rem; }
+@media (max-width: 52rem) { .sig-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.4rem; } }
+/* A small "Chapter 1" label above a chapter title. */
+.sig-eyebrow { margin-bottom: .6rem; color: var(--faint); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; }
+/* Inside "The idea" the pivot sits under the heading, so it drops its chapter-break spacing. */
+.sig-section .sig-pivot { margin-top: 2rem; margin-bottom: 0; }
 .sig-personas { display: grid; gap: 0 3.5rem; margin-top: 4rem; border-bottom: 1px solid var(--rule); }
 .sig-persona { display: grid; grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr); align-items: end; gap: clamp(1.25rem, 3vw, 2rem); padding-block: 1.75rem; border-top: 1px solid var(--rule); }
 .sig-persona__portrait { align-self: stretch; min-height: 10rem; overflow: hidden; }

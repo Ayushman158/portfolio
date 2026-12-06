@@ -22,7 +22,7 @@ import * as record from './record-player'
  * Reduced Motion: the ticks stay still; the note still shows.
  */
 // /signal/v4 is left out: it has its own line map in the left margin.
-const CASE_STUDIES = ['/case-study', '/kizuku', '/signal', '/signal/detail', '/banyan', '/koi-wishing-pond']
+const CASE_STUDIES = ['/case-study', '/kizuku', '/client-commitment', '/signal', '/signal/detail', '/banyan', '/koi-wishing-pond']
 const TICKS = 33
 const PEAK = 2.6 // the active tick reaches 1 + PEAK times its resting length
 const FALLOFF = 0.9

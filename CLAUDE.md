@@ -12,8 +12,9 @@ already made, so they are not re-litigated or rebuilt from scratch.
   that he actually ships code (and came from security engineering); his own
   point is that what he cares about is the unique part, the background only
   supports it.
-- Three selected case studies, in this order: Signal (Delhi Metro wayfinding),
-  Kizuku (iOS app), Hoychoy Cafe (shipped client service, real orders).
+- Four selected case studies, in this order (Dec 2026): Client Commitment Tool
+  (work in progress, newest), Signal (Delhi Metro wayfinding), Kizuku (iOS app),
+  Hoychoy Cafe (shipped client service, real orders).
   Everything else lives in Craft, the drifting band on the homepage (`/#craft`).
 - Before changing any design decision, show him 2–3 options with the trade-off
   and a recommendation. Do not overwrite work with your own pick.
@@ -46,8 +47,10 @@ already made, so they are not re-litigated or rebuilt from scratch.
    answers the mouse, hides Assamese motifs when the mouse rests, and gathers
    into the photo window on scroll (pixel-glow.jsx). The lamp cord at the top
    right. No loader.
-2. **Selected work.** Signal leads at full width. Kizuku and Hoychoy sit side by
-   side on desktop and stack on mobile. Each has a large image, title, short
+2. **Selected work.** (Dec 2026, his call) Client Commitment Tool leads at full
+   width (work in progress; the card is a live cloud-shader sky behind its
+   screens, `app/client-commitment/case-tile.jsx`), then Signal at full width,
+   then Kizuku and Hoychoy side by side on desktop, stacked on mobile. Each has a large image, title, short
    description, and outcome. A card grows into its case study and shrinks back.
 3. **Craft** (was "Exploration", renamed Nov 2026). The checkered strip, then
    the display line "I explore a lot." with a typed note on the right

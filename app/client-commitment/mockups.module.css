@@ -1,0 +1,189 @@
+.comparisonPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 15.5rem));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.figure {
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.desktop img,
+.study img {
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+
+.phone img {
+  filter: drop-shadow(0 0.6rem 0.65rem rgb(15 10 8 / 20%));
+}
+
+.phone {
+  border-radius: 16% / 8%;
+}
+
+.frame:focus-visible,
+.viewer a:focus-visible,
+.viewer button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.inspect {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+@media (hover: hover) {
+  .frame .inspect {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .frame:hover .inspect,
+  .frame:focus-visible .inspect {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspect {
+    transition: none;
+  }
+}
+
+.caption {
+  margin-top: 0.7rem;
+  color: var(--faint);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.caption:first-child {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer {
+  box-sizing: border-box;
+  width: min(90rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.viewer[data-kind='phone'],
+.viewer[data-kind='study'] {
+  width: min(34rem, calc(100% - 1.5rem));
+}
+
+.viewer::backdrop {
+  background: rgb(14 11 10 / 76%);
+}
+
+.viewerBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--ground);
+}
+
+.viewerBar h2 {
+  flex: 1 1 14rem;
+  line-height: 1.3;
+  font-size: 0.9rem;
+}
+
+.viewerActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.viewerActions a,
+.viewerActions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.viewerActions button {
+  cursor: pointer;
+}
+
+.viewerImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.viewerImage[data-kind='phone'],
+.viewerImage[data-kind='study'] {
+  max-width: 30rem;
+}
+
+.viewerImage[data-kind='phone'] {
+  max-width: 32rem;
+}
+
+.pendingFrame {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The phone exports now fill the screen edge to edge (6 Dec), so the old pale
+   backing shape behind a see-through screen is gone: it showed as a white rim
+   past the phone's corners. */
+
+.pendingFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

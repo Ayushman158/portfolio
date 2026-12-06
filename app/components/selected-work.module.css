@@ -137,11 +137,12 @@
     column-gap: clamp(1.5rem, 4vw, 3rem);
   }
 
-  .projects[data-layout='feature'] .project:first-child {
+  .projects[data-layout='feature'] .project:first-child,
+  .projects[data-layout='feature'] .project[data-wide] {
     grid-column: 1 / -1;
   }
 
-  .projects[data-layout='feature'] .project:not(:first-child) {
+  .projects[data-layout='feature'] .project:not(:first-child):not([data-wide]) {
     --title-size: clamp(2rem, 3.3vw, 3.25rem);
   }
 }

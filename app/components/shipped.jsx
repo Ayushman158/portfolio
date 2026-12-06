@@ -9,6 +9,7 @@ import { openCase } from './case-transition'
 import { Media } from './pinboard'
 import { SELECTED } from './selected-projects'
 import styles from './selected-work.module.css'
+import ClientCommitmentTile from '../client-commitment/case-tile'
 
 export default function SelectedWork({ layout = 'feature', home = false }) {
   const sectionId = useId()
@@ -31,12 +32,12 @@ function Project({ project, index, layout, home, playVideo }) {
   const Title = home ? 'h3' : 'h2'
   const sizes = layout === 'editorial'
     ? '(min-width: 1330px) 750px, (min-width: 960px) 56vw, 94vw'
-    : layout === 'feature' && index > 0
+    : layout === 'feature' && index > 0 && !project.wide
       ? '(min-width: 1330px) 620px, (min-width: 960px) 46vw, 94vw'
       : '(min-width: 1330px) 1260px, 94vw'
 
   return (
-    <article className={styles.project}>
+    <article className={styles.project} data-wide={project.wide || undefined}>
       <Link
         className={styles.link}
         href={project.href}
@@ -44,7 +45,10 @@ function Project({ project, index, layout, home, playVideo }) {
         onClick={home ? (event) => openCase(event, router, project.href, event.currentTarget.firstElementChild) : undefined}
       >
         <div className={`relative ${styles.media}`} data-case-card={home ? project.href : undefined}>
-          {home && project.video ? (
+          {project.tile === 'client-commitment' ? (
+            // A live tile: the case study's cloud-shader sky behind its screens.
+            <ClientCommitmentTile />
+          ) : home && project.video ? (
             <Media piece={{ video: project.video, poster: project.shot }} play={playVideo} />
           ) : (
             <Image

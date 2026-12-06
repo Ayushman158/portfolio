@@ -46,10 +46,11 @@ const BOARD_PINS = [
 ]
 
 /* Chapters share an editorial frame; the wayfinding system gets one sign-like pivot below. */
-function Section({ id, title, lede, first = false, finalDesign = false, children }) {
+function Section({ id, title, lede, eyebrow, first = false, finalDesign = false, children }) {
   return (
     <section id={id} className={`sig-section scroll-mt-24 ${first ? '' : 'pt-16 sm:pt-24'}`}>
       <header className="sig-section__header">
+        {eyebrow && <p className="sig-eyebrow">{eyebrow}</p>}
         <h2 data-route="" id={finalDesign ? "final-design" : undefined} tabIndex={finalDesign ? -1 : undefined} className="headline scroll-mt-24">{title}</h2>
         {lede && <p className="sig-section__lede text-muted">{lede}</p>}
       </header>
@@ -253,7 +254,9 @@ function MockupGallery() {
   return (
     <section id="mockups" className="sig-mockups scroll-mt-24" aria-labelledby="mockups-title" tabIndex={-1}>
       <header className="sig-section__header">
+        <p className="sig-eyebrow">Chapter 3</p>
         <h2 id="mockups-title" className="headline">At the station and on the train</h2>
+        <p className="sig-section__lede text-muted">The same number on the platform, above the doors, and on the marker beside the track. Concept images.</p>
       </header>
       <Sheet frames={MOCKUPS} rail aspect="3 / 2" className="mt-4" />
     </section>
@@ -262,7 +265,7 @@ function MockupGallery() {
 
 function TestEvidence({ detail = false }) {
   return (
-    <Section id="result" title="Platform choice test results" lede={detail ? SIGNAL_TEST_METHOD : "In a phone study, riders chose a platform using photos of the existing sign and the first redesign."}>
+    <Section id="result" title={detail ? 'Platform choice test results' : 'What the test showed'} lede={detail ? SIGNAL_TEST_METHOD : "In a phone study, riders chose a platform using photos of the existing sign and the first redesign."}>
       <p className="sig-result">
         <strong className="tnum">45% → 80%</strong><span>First-attempt platform accuracy · 84 riders</span>
       </p>
@@ -275,6 +278,9 @@ function TestEvidence({ detail = false }) {
           cap="First redesign, as tested" />
       </div>
       <Note>{detail ? SIGNAL_TEST_SAMPLE : 'Most participants rode weekly. Only seven had ridden one to five times.'}</Note>
+      {!detail && <p className="text-ink mt-8" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+        The gain was biggest when the sign named the rider’s stop: 48% to 91%. When it didn’t, 39% to 60%.
+      </p>}
       {!detail && <p className="mt-4 text-sm"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>}
       {detail && <div className="mt-8 grid items-start gap-6 sm:grid-cols-2 sm:gap-12">
         <div>
@@ -310,6 +316,81 @@ function TestEvidence({ detail = false }) {
   )
 }
 
+/* The problem, shared by both lengths. The short page keeps the sign pair and one line; the full page adds the evidence. */
+function ProblemSection({ detail = false }) {
+  return (
+          <Section id="problem" title="The problem" lede="Signs name each platform by the last station on its line, which doesn’t help someone who knows only where they’re going. Once lost underground, there’s often no signal for a map.">
+            <Mismatch />
+            {detail ? <>
+            <p className="text-ink mt-16" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+              It happened to me first. On every ride I was unsure which way to go and which gate to leave by.
+            </p>
+            <dl className="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-10">
+              {[
+                ['2 of 6', 'of my own rides went the wrong way'],
+                ['3 of 5', 'occasional riders I know in Delhi said direction confuses them'],
+                ['4', 'people on r/DelhiMetro brought up wrong-direction trips without being asked'],
+              ].map(([n, d]) => (
+                <div key={n} className="m-0">
+                  <dt className="headline text-ink tnum" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1 }}>{n}</dt>
+                  <dd className="text-ink mt-3 ml-0" style={{ fontSize: '1.02rem', lineHeight: 1.45, maxWidth: '18rem' }}>{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <Note className="mt-6 max-w-[38rem]">I asked my friends about direction directly, so their answers were prompted. The Reddit thread asked about signs and exits in general.</Note>
+            </> : (
+              <p className="text-ink mt-12" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+                It happened to me first: 2 of my own 6 rides went the wrong way.
+              </p>
+            )}
+          </Section>
+  )
+}
+
+/* Who it's for: the two personas, shared by both lengths. */
+function WhoSection({ detail = false }) {
+  return (
+          <Section id="who" title="Who it’s for" lede="First-time and occasional riders, who know where they’re going but not how the network is laid out. I designed around two personas.">
+            <div className="sig-personas">
+              {[
+                ['Neha', '/signal/personas/neha.png', 'Minimal illustrated portrait of Neha, a fictional first-time Delhi Metro rider', 'First time on this route. She has a phone. She knows the place, not the station.'],
+                ['Mohan-ji', '/signal/personas/mohan-ji.png', 'Minimal illustrated portrait of Mohan-ji, a fictional older Delhi Metro rider', 'He uses his phone for calls, not maps. He trusts signs and staff.'],
+              ].map(([n, src, alt, d]) => (
+                <article key={n} className="sig-persona">
+                  <figure className="sig-persona__portrait">
+                    <img src={src} width={1122} height={1402} loading="lazy" alt={alt} />
+                  </figure>
+                  <div>
+                    <h3 className="headline text-ink" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1.05 }}>{n}</h3>
+                    <p className="text-ink mt-3" style={{ fontSize: '1.08rem', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="headline text-ink mt-10" style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)', lineHeight: 1.2 }}>Every step has to work with no phone.</p>
+            {detail && <Note className="mt-6 max-w-[38rem]">Neha and Mohan-ji are personas. Most of the 84 people in the test ride weekly, and only 7 had ridden 1 to 5 times, so riders like these two are under-represented in the result.</Note>}
+          </Section>
+  )
+}
+
+/* The short page's facts row, after the Muesli case study: outcome first, then role, year and status. */
+const FACTS = [
+  ['Outcome', 'Right platform on the first try went from 45% to 80% in a photo test with 84 riders.'],
+  ['Role', 'Solo: research, design, prototype and test'],
+  ['Year', '2026 · M.Des Interaction Design, UPES'],
+  ['Status', 'Student project. A concept for DMRC, not affiliated.'],
+]
+
+function ProjectFacts() {
+  return (
+    <dl className="sig-facts" aria-label="Project facts">
+      {FACTS.map(([t, d]) => (
+        <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
+      ))}
+    </dl>
+  )
+}
+
 export default function SignalContent({ detail = false }) {
   return (
     <main className="sig-page">
@@ -340,50 +421,21 @@ export default function SignalContent({ detail = false }) {
           </div>
         </dl>
 
-        {/* ---------- The problem ---------- */}
-        <Section id="problem" title="The problem" lede="Signs name each platform by the last station on its line, which doesn’t help someone who knows only where they’re going. Once lost underground, there’s often no signal for a map.">
-          <Mismatch />
-          <p className="text-ink mt-16" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
-            It happened to me first. On every ride I was unsure which way to go and which gate to leave by.
-          </p>
-          <dl className="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-10">
-            {[
-              ['2 of 6', 'of my own rides went the wrong way'],
-              ['3 of 5', 'occasional riders I know in Delhi said direction confuses them'],
-              ['4', 'people on r/DelhiMetro brought up wrong-direction trips without being asked'],
-            ].map(([n, d]) => (
-              <div key={n} className="m-0">
-                <dt className="headline text-ink tnum" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1 }}>{n}</dt>
-                <dd className="text-ink mt-3 ml-0" style={{ fontSize: '1.02rem', lineHeight: 1.45, maxWidth: '18rem' }}>{d}</dd>
-              </div>
-            ))}
-          </dl>
-          <Note className="mt-6 max-w-[38rem]">I asked my friends about direction directly, so their answers were prompted. The Reddit thread asked about signs and exits in general.</Note>
-        </Section>
-
-        {/* ---------- Who it's for ---------- */}
-        <Section id="who" title="Who it’s for" lede="First-time and occasional riders, who know where they’re going but not how the network is laid out. I designed around two personas.">
-          <div className="sig-personas">
-            {[
-              ['Neha', '/signal/personas/neha.png', 'Minimal illustrated portrait of Neha, a fictional first-time Delhi Metro rider', 'First time on this route. She has a phone. She knows the place, not the station.'],
-              ['Mohan-ji', '/signal/personas/mohan-ji.png', 'Minimal illustrated portrait of Mohan-ji, a fictional older Delhi Metro rider', 'He uses his phone for calls, not maps. He trusts signs and staff.'],
-            ].map(([n, src, alt, d]) => (
-              <article key={n} className="sig-persona">
-                <figure className="sig-persona__portrait">
-                  <img src={src} width={1122} height={1402} loading="lazy" alt={alt} />
-                </figure>
-                <div>
-                  <h3 className="headline text-ink" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1.05 }}>{n}</h3>
-                  <p className="text-ink mt-3" style={{ fontSize: '1.08rem', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="headline text-ink mt-10" style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)', lineHeight: 1.2 }}>Every step has to work with no phone.</p>
-          <Note className="mt-6 max-w-[38rem]">Neha and Mohan-ji are personas. Most of the 84 people in the test ride weekly, and only 7 had ridden 1 to 5 times, so riders like these two are under-represented in the result.</Note>
-        </Section>
+        <ProblemSection detail />
+        <WhoSection detail />
 
         <TestEvidence detail />
+      </div>
+      )}
+
+      {!detail && (
+      <div className="sig-wide sig-flow pt-12 sm:pt-20">
+        <ProjectFacts />
+        <ProblemSection />
+        <WhoSection />
+        <Section id="idea" title="The idea" lede="Give each trip one platform number and repeat it at every step, from the ticket to the train.">
+          <SystemPivot />
+        </Section>
       </div>
       )}
 
@@ -418,20 +470,15 @@ export default function SignalContent({ detail = false }) {
         </Section>
         </> : (
           <>
-            <Section id="direction-signs" first title="Key stops replace the last station" lede="At Kashmere Gate, I redesigned the overhead sign so riders can match key stops in their direction to a platform number.">
+            <Section id="direction-signs" first eyebrow="Chapter 1" title="Key stops replace the last station" lede="At Kashmere Gate, I redesigned the overhead sign so riders can match key stops in their direction to a platform number.">
               <DesignIntent />
               <StationBoardComparison />
             </Section>
-            <Section id="system" finalDesign title="How riders would find Platform 5 at Kashmere Gate" lede="For a trip toward Lajpat Nagar, the ticket tells riders to use Platform 5. The fare gate confirms it, and the sign where the corridor splits points straight ahead.">
+            <Section id="system" finalDesign eyebrow="Chapter 2" title="The number follows you" lede="For a trip toward Lajpat Nagar, the ticket prints Platform 5, the fare gate confirms it, and the sign where the corridor splits points straight ahead.">
               <PlatformHandoff />
-              <FullCaseStudyCallout />
-              <nav className="sig-system-links" aria-label="More about the wayfinding system">
-                <a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a>
-                <a className="prose-link" href="/signal/detail#manual">Standards manual</a>
-              </nav>
             </Section>
-            <TestEvidence />
             <MockupGallery />
+            <TestEvidence />
           </>
         )}
 
@@ -542,6 +589,15 @@ export default function SignalContent({ detail = false }) {
               </li>
             ))}
           </ol>
+          </>}
+          {!detail && <>
+            <p className="mt-10 max-w-[36rem]" style={{ fontSize: '1.05rem', lineHeight: 1.55 }}>Only the first, white sign was tested, on phones with station photos, and most riders in the test rode weekly. The black signs, the ticket and the gate are proposals, not yet tested with riders.</p>
+            <p className="headline text-ink mt-12" style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)', lineHeight: 1.2, maxWidth: '36rem' }}>In short: one platform number, printed on the ticket, confirmed at the gate and repeated on every sign.</p>
+            <FullCaseStudyCallout />
+            <nav className="sig-system-links" aria-label="More about the wayfinding system">
+              <a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a>
+              <a className="prose-link" href="/signal/detail#manual">Standards manual</a>
+            </nav>
           </>}
         </Section>
 
