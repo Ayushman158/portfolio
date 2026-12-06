@@ -43,11 +43,16 @@ export const viewport = { themeColor: '#121110' }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      style={{ backgroundColor: 'var(--ground, #121110)' }}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="stylesheet" href="/fonts/site-type.css" />
         {/* Apply any saved preference before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <link rel="stylesheet" href="/fonts/site-type.css" />
         {/* Without scripts nothing runs the entrance, so show what it reveals. */}
         <noscript><style>{'.magnet-drop{opacity:1!important}'}</style></noscript>
       </head>

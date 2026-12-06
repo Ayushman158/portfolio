@@ -171,8 +171,6 @@
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
-        transition: background-color var(--duration-fast) var(--ease-smooth-out),
-            color var(--duration-fast) var(--ease-smooth-out);
     }
 
     /* The custom dot cursor belongs to the pages that still draw one. The rebuilt

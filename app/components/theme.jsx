@@ -30,9 +30,15 @@ const assamSky = new Function(`return (${SUN_SRC})()`)
  */
 export const themeInitScript = `
 (function(){
-  var theme = 'dark';
-  try { if (localStorage.getItem('theme') === 'light') theme = 'light'; } catch(e) {}
-  document.documentElement.dataset.theme = theme;
+  var light = false;
+  try { light = localStorage.getItem('theme') === 'light'; } catch(e) {}
+  if (!light) return;
+
+  var root = document.documentElement;
+  root.dataset.theme = 'light';
+  root.style.backgroundColor = 'var(--ground, #f6f0e4)';
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', '#f6f0e4');
 })();
 `
 
