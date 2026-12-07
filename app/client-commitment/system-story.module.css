@@ -205,12 +205,10 @@
 }
 
 @media (min-width: 60rem) {
+  /* Two phones, then the studio's wider screen at about the same height. */
   .story {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .story li:last-child {
-    align-self: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.5fr);
+    align-items: start;
   }
 }
 
@@ -305,13 +303,6 @@
   text-align: center;
 }
 
-.overview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.8rem;
-  box-shadow: 0 1.4rem 3rem -1.2rem rgb(25 18 14 / 45%), 0 0 0 1px var(--rule);
-}
 
 /* Two parts, studio then client, each with a short heading and one line. */
 .side { display: grid; gap: clamp(1.5rem, 4vw, 2.25rem); }
@@ -331,13 +322,6 @@
   line-height: 1.5;
 }
 
-.desk img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0.8rem;
-  box-shadow: 0 1.4rem 3rem -1.2rem rgb(25 18 14 / 45%), 0 0 0 1px var(--rule);
-}
 
 .deskPair {
   display: grid;
@@ -348,10 +332,52 @@
   .deskPair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* The studio's decision in the files-to-launch story: the real Keep or waive panel. */
-.sheet {
+/* The studio's screens sit in a glass frame: a wide, frosted, see-through rim
+   with a hairline edge (the same frame as the hero). The rim is the image's own
+   border, so the screen's corners round with it. On the plain page ground the
+   rim is a soft tint of the ink colour, since there is no picture to blur. */
+.display,
+.overview img,
+.desk img {
+  --bezel: clamp(5px, 0.7vw, 11px);
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0.9rem 1.3rem rgb(25 18 14 / 28%));
+  box-sizing: border-box;
+  border: var(--bezel) solid color-mix(in srgb, var(--ink) 13%, transparent);
+  border-radius: calc(var(--bezel) * 2.3);
+  background: transparent;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 1.4rem 3rem -1.2rem rgb(25 18 14 / 40%);
+}
+
+/* The full-width Overview is twice the size of the paired screens, so its rim is too. */
+.side > .desk img { --bezel: clamp(6px, 1vw, 15px); }
+
+/* Zoomed crops (feature-reel.jsx): a soft square panel with the screen larger
+   than the panel, pinned to one top corner and running off the other edges. */
+.crop {
+  position: relative;
+  aspect-ratio: 10 / 9;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--raised);
+}
+
+.desk .crop img {
+  position: absolute;
+  top: 7%;
+  left: 7%;
+  width: 126%;
+  max-width: none;
+}
+
+/* The Keep or waive panel lives on the right of its screen. */
+.desk .crop[data-anchor='right'] img {
+  right: 7%;
+  left: auto;
+  width: 130%;
 }

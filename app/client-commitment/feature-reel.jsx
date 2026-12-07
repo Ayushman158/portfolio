@@ -11,8 +11,8 @@ const src = (f) => `/client-commitment/${f}.webp`
 
 const STUDIO_MAIN = ['overview', 'One morning view', 'The studio Overview: decisions waiting, what came in overnight, money by month with invoices, and how much of each plan’s time has passed.', 2160, 1673]
 const STUDIO = [
-  ['timeline-filled', 'The contract fills the plan', 'The timeline filled from the attached contract, each date with the page it came from, and the vague launch date waiting for a day.', 2160, 1536],
-  ['keep-or-waive', 'The studio decides what moves', 'Logo files arrived after their date. The panel shows what arrived, what could move and what changes if the new dates are kept.', 2160, 1712],
+  ['timeline-filled', 'The contract fills the plan', 'The timeline filled from the attached contract, each date with the page it came from, and the vague launch date waiting for a day.', 2160, 1536, 'left'],
+  ['keep-or-waive', 'The studio decides what moves', 'Logo files arrived after their date. The panel shows what arrived, what could move and what changes if the new dates are kept.', 2160, 1712, 'right'],
 ]
 
 const CLIENT = [
@@ -22,10 +22,14 @@ const CLIENT = [
   ['calendar-framed', 'The month at a glance', 'December with plan days, days something is due from the client, and today.'],
 ]
 
-function Desk({ file, title, alt, w, h, className = '' }) {
+/* A studio screen. With `crop`, the screen is zoomed in on a soft panel and
+   runs off the panel's edge, so the main feature is big enough to read:
+   'left' keeps the top-left of the screen, 'right' keeps the top-right. */
+function Desk({ file, title, alt, w, h, crop, className = '' }) {
+  const img = <img src={src(file)} alt={alt} width={w} height={h} loading="lazy" />
   return (
     <figure className={`${s.desk} ${className}`}>
-      <img src={src(file)} alt={alt} width={w} height={h} loading="lazy" />
+      {crop ? <div className={s.crop} data-anchor={crop}>{img}</div> : img}
       <figcaption>{title}</figcaption>
     </figure>
   )
@@ -42,7 +46,7 @@ export default function FeatureReel() {
         </header>
         <Desk file={file} title={title} alt={alt} w={w} h={h} />
         <div className={s.deskPair}>
-          {STUDIO.map(([f, t, a, ww, hh]) => <Desk key={f} file={f} title={t} alt={a} w={ww} h={hh} />)}
+          {STUDIO.map(([f, t, a, ww, hh, crop]) => <Desk key={f} file={f} title={t} alt={a} w={ww} h={hh} crop={crop} />)}
         </div>
       </section>
 

@@ -38,9 +38,19 @@
   height: auto;
 }
 
+/* Glass frame for the studio screen: a wide, frosted, see-through rim with a
+   bright hairline edge, so the sky shows softly through it. */
 .studio {
-  border-radius: 0.75rem;
-  box-shadow: 0 1.2rem 2.5rem rgb(25 44 70 / 31%);
+  --bezel: clamp(6px, 1vw, 15px);
+  box-sizing: border-box;
+  border: var(--bezel) solid rgb(255 255 255 / 26%);
+  border-radius: calc(var(--bezel) * 2.3);
+  background: transparent;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 55%),
+    0 1.2rem 2.5rem rgb(25 44 70 / 28%);
 }
 
 .plan,

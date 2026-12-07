@@ -23,10 +23,21 @@
   height: auto;
 }
 
-.desktop img,
-.study img {
+.desktop img {
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
+}
+
+/* The tested and revised client screens sit in a plain phone rim, to match
+   the iPhone mockups on the rest of the page. */
+.study img {
+  box-sizing: border-box;
+  border: 0.45rem solid #0d0d0f;
+  border-radius: 2.1rem;
+  background: #0d0d0f;
+  box-shadow:
+    0 0 0 1px rgb(120 120 126 / 55%),
+    0 0.9rem 1.3rem -0.4rem rgb(25 18 14 / 30%);
 }
 
 .phone img {

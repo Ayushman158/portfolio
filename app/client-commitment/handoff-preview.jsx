@@ -39,15 +39,14 @@ export default function HandoffPreview() {
 
       <li>
         <figure>
-          {/* The real Keep or waive panel from the studio app (was a coded rail
-              that didn't match the product's design). Sized to the phones' height. */}
+          {/* The whole studio screen with the Keep or waive panel open, in the same
+              black-rimmed display frame as the other studio screens. */}
           <img
-            className={styles.sheet}
-            style={{ maxWidth: '11.3rem', marginInline: 'auto' }}
-            src="/client-commitment/keep-sheet.webp"
-            alt="The studio's Keep or waive panel: the logo files that arrived, the plan being checked, and what changes if the new dates are kept (Launch 12 Jan to 14 Jan)."
-            width={920}
-            height={2352}
+            className={styles.display}
+            src="/client-commitment/keep-or-waive.webp"
+            alt="The studio's project screen with the Keep or waive panel open: the logo files that arrived, the plan being checked, and what changes if the new dates are kept (Launch 12 Jan to 14 Jan)."
+            width={2160}
+            height={1712}
             loading="lazy"
           />
           <figcaption>
