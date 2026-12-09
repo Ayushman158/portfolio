@@ -1,0 +1,141 @@
+/*
+ * The case study's chapters (chapters.jsx), after MetaLab and Oura: each feature is one screen on
+ * a stage, with a short caption beside it. The hero film carries the sky; every stage after it is
+ * the lightest periwinkle (#eef0fd, the product's own "being checked" tint), so the page reads as
+ * one family. To try the lightest sky blue instead, change --stage-ground to #e8f2fc.
+ */
+.stage,
+.film { --stage-ground: #eef0fd; }
+
+/* the stage: a flat light periwinkle ground */
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 3rem);
+  background: var(--stage-ground);
+}
+
+/* a full-width film (it carries its own ground) */
+.film {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--stage-ground);
+  box-shadow: 0 1.6rem 3.4rem -1.6rem rgb(0 0 0 / 45%);
+}
+
+/* the phone: the screen loop under the iPhone frame from the Figma file (screen inset from Figma) */
+.phone {
+  position: relative;
+  width: min(15.5rem, 62vw);
+  aspect-ratio: 1072 / 2163;
+  filter: drop-shadow(0 1.8rem 2.4rem rgb(16 18 24 / 35%));
+}
+.phone .screen {
+  position: absolute;
+  top: 3.37%;
+  left: 6.9%;
+  width: 86.57%;
+  height: 93.27%;
+  overflow: hidden;
+  border-radius: 12% / 5.8%;
+  background: #fbfbfa;
+}
+.phone .screen video,
+.phone .screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.phone .frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* desktop screens: the glass rim used across this case study (system-story.module.css .display) */
+.glass {
+  --bezel: clamp(5px, 0.8vw, 12px);
+  width: 100%;
+  overflow: hidden;
+  border: var(--bezel) solid rgb(38 48 110 / 8%);
+  border-radius: calc(var(--bezel) * 2.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgb(38 48 110 / 14%), 0 1.6rem 3.4rem -1.4rem rgb(38 48 110 / 35%);
+}
+.glass video {
+  border-radius: calc(var(--bezel) * 1.3);
+}
+
+/* a chapter: the visual, then a short caption; side by side on wide screens */
+.chapter {
+  display: grid;
+  gap: 1.25rem;
+}
+.caption h3 {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.caption p {
+  margin-top: 0.5rem;
+  color: var(--faint);
+  line-height: 1.55;
+}
+.detail {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .split.flip > :first-child { order: 2; }
+  .split.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+
+/* two stages side by side (the client's two choices); stacked on phones */
+.pair {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 40rem) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* the test result: two numbers, large */
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.numbers div {
+  padding: 1.1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--raised);
+}
+.numbers b {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.numbers span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--faint);
+  font-size: 0.92rem;
+}

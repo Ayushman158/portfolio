@@ -1,0 +1,208 @@
+<!doctype html>
+<!--
+  Storyboard v2 for the reworked /client-commitment case study (after MetaLab's Suno and
+  Uber, and Instrument's Oura). Served at http://localhost:4630/docs/client-commitment-storyboard.html
+  (launch entry "cc-storyboard"). Loops: public/client-commitment/loops, recorded from the coded prototype.
+
+  v2 changes: chapter 2 stops at "Sent" and chapter 4 starts where the plan changes, so they no
+  longer repeat; screens sit in device mockups on a background; each chapter adds a zoomed-in
+  detail of the one feature it is about. The three background options switch with the buttons
+  at the top, across the whole board. Nothing here is live on the site.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storyboard v4 · Client Commitment case study</title>
+<style>
+  :root { --bg:#121110; --ink:#ecebe6; --muted:#9a988f; --rule:#2a2826; --card:#1b1a18; --accent:#a9b4f5; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:15px/1.5 "Figtree", system-ui, sans-serif; padding:48px 40px 120px; }
+  header { max-width:1120px; margin:0 auto 40px; }
+  h1 { font-size:32px; font-weight:500; letter-spacing:-.02em; }
+  header p { color:var(--muted); max-width:70ch; margin-top:10px; }
+
+  /* background switcher */
+  .switch { position:sticky; top:12px; z-index:5; display:flex; gap:6px; align-items:center; margin-top:22px; padding:6px; width:fit-content; border-radius:99px; background:#1f1d1b; border:1px solid var(--rule); }
+  .switch span { font-size:13px; color:var(--muted); padding:0 10px 0 8px; }
+  .switch button { font:inherit; font-size:13px; border:0; border-radius:99px; padding:7px 14px; background:transparent; color:var(--ink); cursor:pointer; }
+  .switch button[aria-pressed="true"] { background:var(--ink); color:#121110; }
+
+  ol { list-style:none; padding:0; max-width:1120px; margin:0 auto; display:grid; gap:26px; }
+  li { display:grid; grid-template-columns:190px 1fr; gap:26px; padding:22px; border-radius:20px; background:var(--card); border:1px solid var(--rule); }
+  li.keep { opacity:.7; }
+  .meta { display:flex; flex-direction:column; gap:8px; }
+  .n { font-size:13px; color:var(--muted); }
+  .meta h2 { font-size:19px; font-weight:500; line-height:1.25; }
+  .tag { align-self:flex-start; font-size:12px; padding:3px 9px; border-radius:99px; background:#2a2826; color:var(--muted); }
+  .tag.new { background:rgba(169,180,245,.16); color:var(--accent); }
+  .module { font-size:13px; color:var(--muted); }
+  .frame { display:grid; gap:14px; }
+  .copy em { color:var(--muted); font-style:normal; }
+  .side p { font-size:14px; color:var(--muted); } .side p.lead { color:var(--ink); font-size:15px; }
+  .side { display:flex; flex-direction:column; gap:12px; }
+  .textblock { padding:18px 20px; border-radius:14px; background:#171614; color:var(--muted); font-size:14px; }
+
+  /* ── the stage: a rounded panel with the chosen background ── */
+  .stage { position:relative; border-radius:20px; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:4%; padding:6% 5%; isolation:isolate; }
+  .stage.tall { min-height:620px; }
+  /* A · sky: the case tile's cloud sky (live shader on the site; its still fallback here) */
+  body[data-bg="sky"] .stage { background:#75abe0 url(../public/client-commitment/cloud-fallback.webp) center/cover; }
+  /* B · lamp-lit room: warm near-black, one soft lamp glow, film grain (the portfolio's own light) */
+  body[data-bg="lamp"] .stage { background:
+      radial-gradient(60% 70% at 82% 8%, rgba(232,115,26,.32), transparent 62%),
+      radial-gradient(50% 60% at 10% 100%, rgba(180,102,79,.18), transparent 70%), #1a1512; }
+  body[data-bg="lamp"] .stage::after { content:""; position:absolute; inset:0; z-index:-1; opacity:.35; mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* C · drafting paper: the cream wall with a fine grid, like a plan on a desk */
+  body[data-bg="paper"] .stage { background:
+      linear-gradient(rgba(59,32,36,.07) 1px, transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg, rgba(59,32,36,.07) 1px, transparent 1px) 0 0/28px 28px, #f2ebdd; }
+
+  /* ── phone mockup: the screen loop under the Figma iPhone frame (screen inset from Figma) ── */
+  .phone { position:relative; width:var(--pw, 290px); aspect-ratio:1072/2163; flex:none; filter:drop-shadow(0 30px 40px rgba(16,18,24,.35)); }
+  .phone video, .phone img.screen { position:absolute; top:3.37%; bottom:3.36%; left:6.9%; right:6.53%; width:86.57%; height:93.27%; object-fit:cover; object-position:top; border-radius:calc(var(--pw, 290px) * .121); background:#fbfbfa; }
+  .phone img.frame { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+
+  /* ── desktop screens: the glass rim from the current case study (system-story.module.css .display):
+        a wide frosted, see-through border with a hairline edge; the background shows through it ── */
+  .laptop { width:var(--lw, 88%); flex:none; }
+  .laptop .base { display:none; }
+  .lid { --bezel:12px; padding:0; border:var(--bezel) solid rgba(255,255,255,.26); border-radius:calc(var(--bezel) * 2.3);
+         -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4);
+         box-shadow:0 0 0 1px rgba(255,255,255,.35), 0 1.6rem 3.4rem -1.2rem rgba(16,18,24,.45); overflow:hidden; }
+  body[data-bg="paper"] .lid { border-color:rgba(59,32,36,.13); box-shadow:0 0 0 1px rgba(59,32,36,.22), 0 1.4rem 3rem -1.2rem rgba(25,18,14,.4); }
+  .lid video, .lid img { display:block; width:100%; border-radius:calc(var(--bezel) * 1.3); background:#fbfbfa; }
+  /* cinematic close-up: full width, no device, the clip carries its own grade */
+  .cine { border-radius:20px; overflow:hidden; background:#000; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); }
+  .cine video { display:block; width:100%; }
+
+  /* ── zoom card: one feature, close up, no device ── */
+  .zoom { position:relative; border-radius:18px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:7% 6%; isolation:isolate; }
+  body[data-bg="sky"] .zoom { background:#75abe0 url(../public/client-commitment/cloud-fallback.webp) 30% 40%/260% auto; }
+  body[data-bg="lamp"] .zoom { background:radial-gradient(70% 90% at 90% 0%, rgba(232,115,26,.28), transparent 60%), #1a1512; }
+  body[data-bg="paper"] .zoom { background:linear-gradient(rgba(59,32,36,.07) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, rgba(59,32,36,.07) 1px, transparent 1px) 0 0/28px 28px, #f2ebdd; }
+  .zoom img, .zoom video { display:block; width:100%; border-radius:16px; box-shadow:0 24px 50px -12px rgba(16,18,24,.45), 0 0 0 1px rgba(0,0,0,.04); background:#fbfbfa; }
+  .zoom.narrow img, .zoom.narrow video { width:82%; }
+  .zcap { font-size:12px; color:var(--muted); margin-top:-6px; }
+
+  .grid2 { display:grid; grid-template-columns:1.4fr 1fr; gap:14px; align-items:start; }
+  .grid2.flip { grid-template-columns:1fr 1.4fr; }
+  .numbers { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .numbers div { padding:18px 20px; border-radius:14px; background:#171614; }
+  .numbers b { display:block; font-size:40px; font-weight:500; letter-spacing:-.02em; }
+  .numbers span { color:var(--muted); font-size:14px; }
+  .note { font-size:13px; color:#e7b75f; }
+  .bgcompare { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .bgcompare figure { display:grid; gap:8px; }
+  .bgcompare .stage { min-height:420px; }
+  .bgcompare figcaption b { font-weight:500; color:var(--ink); } .bgcompare figcaption { font-size:13px; color:var(--muted); }
+  .force-sky { background:#75abe0 url(../public/client-commitment/cloud-fallback.webp) center/cover !important; }
+  .force-lamp { background:radial-gradient(60% 70% at 82% 8%, rgba(232,115,26,.32), transparent 62%), radial-gradient(50% 60% at 10% 100%, rgba(180,102,79,.18), transparent 70%), #1a1512 !important; }
+  .force-paper { background:linear-gradient(rgba(59,32,36,.07) 1px, transparent 1px) 0 0/28px 28px, linear-gradient(90deg, rgba(59,32,36,.07) 1px, transparent 1px) 0 0/28px 28px, #f2ebdd !important; }
+  @media (max-width:900px) { li { grid-template-columns:1fr; } .grid2, .grid2.flip, .bgcompare { grid-template-columns:1fr; } }
+</style>
+</head>
+<body data-bg="sky">
+<header>
+  <h1>Storyboard v4 · Keeping creative projects moving</h1>
+  <p>Sky is the background throughout. The hero is now a short product film built from the real coded screens. Phones have an iPhone status bar and safe areas, so nothing sits under the Dynamic Island. The dotted “possible days” are now a pale flat tint. Text-heavy screens are cut down to the part that matters.</p>
+</header>
+
+<ol>
+
+  <li>
+    <div class="meta"><span class="n">01</span><h2>Hero · the film</h2><span class="tag new">new</span><span class="module">20 s product film, full width, plays once and holds on the end card (or loops)</span></div>
+    <div class="frame"><div class="cine"><video src="../public/client-commitment/loops/hero-film.mp4" poster="../public/client-commitment/loops/hero-film.webp" autoplay muted loop playsinline></video></div>
+      <p class="copy"><em>Title on the sky → Meera’s request, close, the cursor taps “Send 2 of 3” → the studio’s notice on its own, Decide → just the decision part of the panel beside her phone, Keep new dates → her plan card alone: 12 Jan with the pale possible days, then the date glides to 14 Jan in slow motion → end card. Built from the real screens at /film in the prototype app.</em></p></div>
+  </li>
+  <li class="keep">
+    <div class="meta"><span class="n">02</span><h2>The problem</h2><span class="tag">kept</span></div>
+    <div class="frame"><p class="textblock">Title, one line and role move under the film; “The problem” stays as it is.</p></div>
+  </li>
+
+  <li>
+    <div class="meta"><span class="n">03</span><h2>The main screens</h2><span class="tag new">context shot</span><span class="module">Your Figma-motion film, full width</span></div>
+    <div class="frame"><div class="stage"><div class="laptop" style="--lw:92%"><div class="lid"><video src="../public/client-commitment/flow.mp4" poster="../public/client-commitment/flow-poster.webp" autoplay muted loop playsinline></video></div><div class="base"></div></div></div></div>
+  </li>
+
+  <li>
+    <div class="meta"><span class="n">04</span><h2>Chapter 1<br>The plan builds itself</h2><span class="tag new">chapter</span><span class="module">Motion scene inside the studio dashboard: the contract is dropped on, read, and fills the timeline</span></div>
+    <div class="frame">
+      <div class="cine"><video src="../public/client-commitment/loops/contract-read.mp4" poster="../public/client-commitment/loops/contract-read.webp" autoplay muted loop playsinline></video></div>
+      <p class="copy">The contract fills the plan.<br><em>Three steps: the contract is dragged into the upload modal and uploads; page 3 is scanned, one reading line marking each date; then the studio’s timeline screen fills up, one milestone at a time, and the studio picks 12 Jan for Launch.</em></p>
+      <p class="zcap">The dashboard is the real studio timeline screen, told to start empty and add each bar and row on cue. Built at /film/contract in the prototype app. 12.6 s.</p>
+    </div>
+  </li>
+
+  <li>
+    <div class="meta"><span class="n">05</span><h2>Chapter 2<br>Send what’s ready</h2><span class="tag new">chapter</span><span class="module">Phone: request → Sent · close-up of the file list</span></div>
+    <div class="frame">
+      <div class="grid2">
+        <div class="stage tall"><div class="phone"><video src="../public/client-commitment/loops/ch2-send.mp4" poster="../public/client-commitment/loops/ch2-send.webp" autoplay muted loop playsinline></video><img class="frame" src="../public/client-commitment/loops/iphone-frame.png" alt=""></div></div>
+        <div class="side"><p class="lead">One link, no account.</p><p>They see what’s due and how long it takes, and send what they have. Two of three logo files go now; fonts can follow, or go to someone else.</p>
+          <div class="zoom narrow"><img src="../public/client-commitment/loops/ch2-zoom.webp" alt=""></div></div>
+      </div>
+    </div>
+  </li>
+
+  <li>
+    <div class="meta"><span class="n">06</span><h2>Chapter 3<br>The studio makes the call</h2><span class="tag new">chapter</span><span class="module">Studio screen in the glass rim · close-up: the files arrive</span></div>
+    <div class="frame">
+      <div class="stage"><div class="laptop"><div class="lid"><video src="../public/client-commitment/loops/studio-decide.mp4" poster="../public/client-commitment/loops/studio-decide.webp" autoplay muted loop playsinline></video></div><div class="base"></div></div></div>
+      <div class="grid2 flip">
+        <div class="side"><p class="lead">A late file never moves a date until the studio says so.</p><p>The files arrive, the studio taps Decide, checks them, and keeps the new dates.</p></div>
+        <div class="cine"><video src="../public/client-commitment/loops/ch3-toast.mp4" poster="../public/client-commitment/loops/ch3-toast.webp" autoplay muted loop playsinline></video></div>
+      </div>
+    </div>
+  </li>
+
+  <li>
+    <div class="meta"><span class="n">07</span><h2>Chapter 4<br>Both sides see the same date</h2><span class="tag new">chapter</span><span class="module">Close-up of the milestone moving · then the phone</span></div>
+    <div class="frame">
+      <div class="cine"><video src="../public/client-commitment/loops/milestone-move.mp4" poster="../public/client-commitment/loops/milestone-move.webp" autoplay muted loop playsinline></video></div>
+      <p class="zcap">Close-up, clean: the plan card alone on the sky. 12 Jan with the pale possible days, then the date cap glides to 14 Jan and the stretch turns citrus, in real slow motion (the prototype’s clock slowed while recording). No film grade.</p>
+      <div class="grid2 flip">
+        <div class="side"><p class="lead">Both sides see the decision and the reason.</p><p>Launch moved to 14 Jan, and the next payment moved with it.</p></div>
+        <div class="stage tall"><div class="phone"><video src="../public/client-commitment/loops/ch4-changed.mp4" poster="../public/client-commitment/loops/ch4-changed.webp" autoplay muted loop playsinline></video><img class="frame" src="../public/client-commitment/loops/iphone-frame.png" alt=""></div></div>
+      </div>
+    </div>
+  </li>
+
+  <li class="keep">
+    <div class="meta"><span class="n">08</span><h2>Both at once</h2><span class="tag">cut</span></div>
+    <div class="frame"><p class="textblock">Cut: the side-by-side view is long and dense with text. The chapters already tell the story; the cinematic close-up is the payoff.</p></div>
+  </li>
+
+  <li class="keep">
+    <div class="meta"><span class="n">09</span><h2>How the system works</h2><span class="tag">kept</span></div>
+    <div class="frame"><p class="textblock">Your system map, as it is.</p></div>
+  </li>
+
+  <li>
+    <div class="meta"><span class="n">10</span><h2>What the test changed</h2><span class="tag new">results block</span></div>
+    <div class="frame">
+      <div class="numbers"><div><b>4 of 4</b><span>sent files</span></div><div><b>0 of 3</b><span>understood the pending date</span></div></div>
+      <div class="grid2" style="grid-template-columns:1fr 1fr">
+        <div class="stage"><div class="phone" style="--pw:200px"><img class="screen" src="../public/client-commitment/pending-date-tested.webp" alt=""><img class="frame" src="../public/client-commitment/loops/iphone-frame.png" alt=""></div></div>
+        <div class="stage"><div class="phone" style="--pw:200px"><img class="screen" src="../public/client-commitment/pending-date-revised.webp" alt=""><img class="frame" src="../public/client-commitment/loops/iphone-frame.png" alt=""></div></div>
+      </div>
+      <p class="copy"><em>Tested · Revised. I made the agreed date explicit and marked the possible change with dots. Maze test with 8 proxy participants.</em></p>
+      <p class="note">The tested/revised images already have a frame baked in; on the site I’d use unframed exports so they sit in the same mockup.</p>
+    </div>
+  </li>
+
+  <li class="keep">
+    <div class="meta"><span class="n">11</span><h2>What’s next</h2><span class="tag">kept</span></div>
+    <div class="frame"><p class="textblock">Retest with real studio clients. Work in progress.</p></div>
+  </li>
+</ol>
+
+<script>
+  // background switcher: sets data-bg on <body>; every .stage and .zoom follows
+  document.querySelectorAll('.switch button').forEach((b) => b.addEventListener('click', () => {
+    document.body.dataset.bg = b.dataset.bg;
+    document.querySelectorAll('.switch button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>
+</body>
+</html>

@@ -1,10 +1,8 @@
 import Link from 'next/link'
 import { Back, Heading, Rule } from '../components/case-study'
 import { Mockup } from './mockups'
-import MockupHero from './mockup-hero'
-import HandoffPreview from './handoff-preview'
 import SystemMap from './system-map'
-import FeatureReel from './feature-reel'
+import { HeroFilm, ChapterPlan, ChapterAgree, ChapterSend, ChapterDecide, ChapterSameDate, ResultNumbers } from './chapters'
 import styles from './mockups.module.css'
 
 export default function ClientCommitment() {
@@ -20,7 +18,8 @@ export default function ClientCommitment() {
         <p className="text-faint text-sm">Client Commitment Tool · M.Des project · 2026 · Solo research, design, prototyping, and testing</p>
       </header>
 
-      <MockupHero />
+      {/* The hero film, built from the coded prototype (chapters.jsx). */}
+      <HeroFilm />
 
       <section className="mt-12 sm:mt-16">
         <Heading>The problem</Heading>
@@ -33,20 +32,15 @@ export default function ClientCommitment() {
 
       <Rule />
 
-      {/* The main features as small animated screens (feature-reel.jsx). */}
+      {/* The four features, one chapter each: a loop from the prototype on a sky stage, with a caption (chapters.jsx). */}
       <section>
         <Heading>What it does</Heading>
-        <div className="track-wide">
-          <FeatureReel />
-        </div>
-      </section>
-
-      <Rule />
-
-      <section>
-        <Heading>From files to launch</Heading>
-        <div className="track-wide">
-          <HandoffPreview />
+        <div className="track-wide flex flex-col gap-16 sm:gap-24">
+          <ChapterPlan />
+          <ChapterAgree />
+          <ChapterSend />
+          <ChapterDecide />
+          <ChapterSameDate />
         </div>
       </section>
 
@@ -63,6 +57,7 @@ export default function ClientCommitment() {
 
       <section>
         <Heading>What the test changed</Heading>
+        <ResultNumbers />
         <div className={styles.comparisonPair}>
           <Mockup
             file="pending-date-tested"
@@ -84,8 +79,7 @@ export default function ClientCommitment() {
           />
         </div>
         <p className="mt-5">
-          <strong>4 of 4</strong> sent files. <strong>0 of 3</strong> understood the pending date. I made the agreed date
-          explicit and marked the possible change with dots.
+          I made the agreed date explicit and marked the possible change with dots.
         </p>
         <p className="mt-2 text-faint text-sm">Maze test with 8 proxy participants.</p>
       </section>
