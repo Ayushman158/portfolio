@@ -11,11 +11,12 @@ export default function ClientCommitment() {
       <Back />
 
       <header className="mt-7 space-y-3">
-        <h1 className="display">Keeping creative projects moving</h1>
+        {/* The product's name is the heading; the film below opens on the tagline, so it is said once. */}
+        <h1 className="display">Trellis</h1>
         <p className="max-w-[38rem] text-ink">
-          A shared plan that shows clients what’s due and studios what might move.
+          Keeping creative projects moving: a shared plan that shows clients what’s due and studios what might move.
         </p>
-        <p className="text-faint text-sm">Client Commitment Tool · M.Des project · 2026 · Solo research, design, prototyping, and testing</p>
+        <p className="text-faint text-sm">M.Des project · 2026 · Solo research, design, prototyping, and testing</p>
       </header>
 
       {/* The hero film, built from the coded prototype (chapters.jsx). */}

@@ -4,7 +4,7 @@ export const SELECTED = [
     // Work in progress (Dec 2026). Leads the grid at his call: the newest
     // work and the strongest interface. The card shows the case study's
     // cloud-shader sky behind the screens (`tile`, client-commitment/case-tile.jsx).
-    name: 'Client Commitment Tool',
+    name: 'Trellis',
     summary: 'A shared plan that shows clients what’s due and studios what might move.',
     proof: 'Clients send what’s ready in a tap. The studio decides when a date moves, and both see why.',
     kind: 'Product design · Work in progress',

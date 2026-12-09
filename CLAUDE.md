@@ -12,7 +12,7 @@ already made, so they are not re-litigated or rebuilt from scratch.
   that he actually ships code (and came from security engineering); his own
   point is that what he cares about is the unique part, the background only
   supports it.
-- Four selected case studies, in this order (Dec 2026): Client Commitment Tool
+- Four selected case studies, in this order (Dec 2026): Trellis, the Client Commitment Tool (renamed 9 Dec 2026),
   (work in progress, newest), Signal (Delhi Metro wayfinding), Kizuku (iOS app),
   Hoychoy Cafe (shipped client service, real orders).
   Everything else lives in Craft, the drifting band on the homepage (`/#craft`).

@@ -16,7 +16,7 @@ export function HeroFilm() {
         name="hero-film"
         width={1920}
         height={1080}
-        label="A short film of the tool: Meera sends two of three logo files from her phone, the studio is told once, keeps the new dates, and her plan's launch date moves from 12 to 14 January."
+        label="A short film of the tool: the client sends two of three logo files from their phone, the studio is told once and keeps the new dates, and the client's launch date moves from 12 to 14 January."
       />
     </div>
   )
@@ -55,11 +55,11 @@ export function ChapterAgree() {
   return (
     <div className={`${s.chapter} ${s.split} ${s.flip}`}>
       <div className={s.stage}>
-        <Phone name="agree" label="Meera's first visit: she scrolls through what's due and how dates move for both sides, the box 'Dates and terms look right' is ticked, and she taps Agree to the plan. Her plan opens." />
+        <Phone name="agree" label="The client's first visit: they scroll through what's due and how dates move for both sides, 'Dates and terms look right' is ticked, and they tap Agree to the plan. Their plan opens." />
       </div>
       <div className={s.caption}>
         <h3>Both sides agree to the same plan</h3>
-        <p>Meera opens one link. She sees what’s needed from her, and how dates move for both sides if something arrives late, before anything does. She agrees, and the plan starts from there.</p>
+        <p>The client opens one link. They see what’s needed from them, and how dates move for both sides if something arrives late. They agree, and the plan starts from there.</p>
       </div>
     </div>
   )
@@ -71,11 +71,11 @@ export function ChapterSend() {
   return (
     <div className={`${s.chapter} ${s.split}`}>
       <div className={s.stage}>
-        <Phone name="ch2-choices" label="Meera's request for the logo files. First she taps Need more time, moves the date two days to Wednesday 2 December and uses it; Atelier Nine sees it too. Then she sends the two files that are ready, and the screen confirms they went to Atelier Nine." />
+        <Phone name="ch2-choices" label="The client's request for the logo files. First they tap Need more time, move the date two days to Wednesday 2 December and use it; the studio sees it too. Then they send the two files that are ready, and the screen confirms they went to the studio." />
       </div>
       <div className={s.caption}>
         <h3>Send what’s ready, or ask for time</h3>
-        <p>One link, no account. Meera sees what’s due and how long it takes. She can send what she has now, or pick a new date up to a week away, before the date passes. Either way, Atelier Nine sees it.</p>
+        <p>One link, no account. The client sees what’s due and how long it takes. They can send what they have now, or pick a new date up to a week away, before the date passes. Either way, the studio sees it.</p>
       </div>
     </div>
   )
@@ -93,7 +93,7 @@ export function ChapterDecide() {
       </div>
       <div className={s.caption}>
         <h3>The studio makes the call</h3>
-        <p>The studio’s morning is one list of what needs it. When Meera’s files arrive late, a decision row appears there. A late file never moves a date until the studio says so.</p>
+        <p>The studio’s morning is one list of what needs it. When the client’s files arrive late, a decision appears there. A late file never moves a date until the studio says so.</p>
       </div>
       <div className={s.stage}>
         <div className={s.glass}>
@@ -108,7 +108,7 @@ export function ChapterSameDate() {
   return (
     <div className={s.chapter}>
       <div className={s.film}>
-        <LoopVideo name="milestone-move" label="Meera's plan card: Launch on 12 January with two pale possible days; then the date glides to 14 January and the plan says Moved +2 days." />
+        <LoopVideo name="milestone-move" label="The client's plan card: Launch on 12 January with two pale possible days; then the date glides to 14 January and the plan says Moved +2 days." />
       </div>
       <div className={`${s.chapter} ${s.split}`}>
         <div className={s.caption}>
@@ -116,7 +116,7 @@ export function ChapterSameDate() {
           <p>Launch moved to 14 Jan, the next payment moved with it, and the studio’s note sits on the logo files.</p>
         </div>
         <div className={s.stage}>
-          <Phone name="ch4-changed" label="Meera's phone: her plan changes to Moved +2 days, with what changed and the studio's note on the mono logo." />
+          <Phone name="ch4-changed" label="The client's phone: their plan changes to Moved +2 days, with what changed and the studio's note on the mono logo." />
         </div>
       </div>
     </div>
