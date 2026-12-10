@@ -1,4 +1,4 @@
-import { Agentation } from 'agentation'
+import AgentationToolbar from './components/agentation-toolbar'
 import './globals.css'
 import './phosphor.css'
 import { ThemeProvider, themeInitScript, Lamp } from './components/theme'
@@ -66,7 +66,7 @@ export default function RootLayout({ children }) {
           <SmoothScroll />
           <PageReveal />
           {children}
-          {process.env.NODE_ENV === 'development' && <Agentation />}
+          {process.env.NODE_ENV === 'development' && <AgentationToolbar />}
         </ThemeProvider>
       </body>
     </html>

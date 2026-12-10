@@ -19,6 +19,7 @@
 
 const NAME = 'case-hero'
 const RETURN_KEY = 'case-return'
+const SKIP_AFTER_MS = 400
 
 const canTransition = (e) =>
   typeof document !== 'undefined' &&
@@ -56,7 +57,14 @@ function run(from, navigate, findTarget, after) {
         })
       }),
   )
-  vt.finished.finally(() => { if (to) to.style.viewTransitionName = '' })
+  // The browser freezes the old frame until the update resolves, and
+  // router.push can wait on a slow page-data request. If the new page is not
+  // there quickly, drop the morph so the visitor is never looking at a page
+  // that ignored their click; the navigation itself carries on.
+  let ready = false
+  vt.updateCallbackDone.finally(() => { ready = true })
+  const bail = setTimeout(() => { if (!ready) vt.skipTransition() }, SKIP_AFTER_MS)
+  vt.finished.finally(() => { clearTimeout(bail); if (to) to.style.viewTransitionName = '' })
 }
 
 /** On a card's media link: grow into the case study. */
