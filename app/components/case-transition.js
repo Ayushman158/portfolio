@@ -62,9 +62,12 @@ function run(from, navigate, findTarget, after) {
   // there quickly, drop the morph so the visitor is never looking at a page
   // that ignored their click; the navigation itself carries on.
   let ready = false
-  vt.updateCallbackDone.finally(() => { ready = true })
+  vt.updateCallbackDone.finally(() => { ready = true }).catch(() => {})
   const bail = setTimeout(() => { if (!ready) vt.skipTransition() }, SKIP_AFTER_MS)
-  vt.finished.finally(() => { clearTimeout(bail); if (to) to.style.viewTransitionName = '' })
+  // A skipped transition rejects `ready` with an AbortError. That is expected
+  // here, so it is caught instead of showing up as an error in the console.
+  vt.ready.catch(() => {})
+  vt.finished.finally(() => { clearTimeout(bail); if (to) to.style.viewTransitionName = '' }).catch(() => {})
 }
 
 /** On a card's media link: grow into the case study. */

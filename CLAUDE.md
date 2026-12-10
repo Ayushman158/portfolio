@@ -77,23 +77,31 @@ already made, so they are not re-litigated or rebuilt from scratch.
 
 ## Art direction
 
-**Feel.** A warm room at low light: editorial and quiet at rest, crafty in the
-details. Bohemian, but minimal: one touch at a time, never layered pattern.
+**Feel.** Editorial and quiet at rest, like a printed book of work, crafty in
+the details; the warm room lives in the footer. Bohemian, but minimal: one touch at a time, never layered pattern.
 His moodboard (Pinterest "Interior design") is 1970s rooms: cream walls,
 walnut, orange mushroom and arc lamps, framed graphic posters, records, plants.
 
-**Colour.** Light theme ground is the cream wall on every page:
-`--ground #F6F0E4`, `--raised #EFE7D8`, `--rule #DCD2C0`, ink `#3B2024`,
-muted `#3D3934`, faint `#5E5950` (6.1:1 on cream). One UI accent, terracotta
-`--accent #B4664F`, for marks and borders only, never body text. The lamp's
-orange `--lamp #E8731A` is the one bright colour (underlines, glows). Dark mode
-is a warm near-black and stays supported. Choose Assam's standalone page keeps
-its own white identity.
+**Colour.** (11 Dec 2026, his call, from the taste canvas in `taste/skshi`)
+Light theme: near-white paper `--ground #FAFAF8`, `--raised #F0F0ED`,
+`--rule #E2E2DE`, and every word black `#0A0A0A` (`--muted` and `--faint` are
+black too; hierarchy comes from size and weight, never colour). Dark theme:
+warm near-black, every word `#F2EFE9`. No colour emphasis in text. Never use
+terracotta `#B4664F` anywhere: he finds it reads as AI-made. Other colours
+(the lamp's orange `--lamp #E8731A` for glows, project and brand colours,
+pictures) are fine. Choose Assam's standalone page keeps its own identity.
 
 **Type.** Figtree for portfolio headings, body copy, and labels, with shared
 size tokens in globals.css. Reenie Beanie is for handwritten details, and
 Geist Mono is for technical data. Embedded products use their own type.
-17px root, 18px body.
+17px root. Five sizes only (Dec 2026, his pick "A"): `--type-meta` 15,
+`--type-body` 19, `--type-title` 44, `--type-display` 144, `--type-poster`
+400px on desktop, each with its own `--track-*` letter spacing.
+One weight rule (11 Dec 2026): everything at the title size and up is Light
+(300); meta and body are Regular (400); the only exception is a subheading set
+at the body size, which is Medium (500). Product screens, sign artwork and
+diagrams keep their own type. Homepage: hero version 3 ("split") is the
+default, Selected work is the card grid on the hero's track (one left edge).
 
 **Layout.** One left edge for the whole page; text narrows to a reading
 measure (`.measure`), figures and work use the wide track (`.track-wide`).
@@ -141,7 +149,7 @@ plant tag and the sign-off are the only words in the room.
 
 ## Tried and rejected: do not rebuild unless he asks
 
-- A white page, or cream on the homepage only.
+- Cream on the homepage only (one paper for every page).
 - The home gradient strip, extra footer lines, field notes on About.
 - Layered bohemian treatments (arches plus woven bands plus patterned frames).
 - An orange mushroom-lamp shade on the top lamp cord.

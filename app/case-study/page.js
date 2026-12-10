@@ -197,7 +197,7 @@ export default function Hoychoy() {
           {CAFE_PHOTOS.map(([src, alt, cap, w, h]) => (
             <figure key={src} className="min-w-0" style={{ flex: `${w / h} 1 0` , maxWidth: `calc(26rem * ${w / h})` }}>
               <img src={src} alt={alt} width={w} height={h} loading="lazy" className="block h-auto w-full rounded-xl" style={{ border: '1px solid var(--rule)' }} />
-              <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem' }}>{cap}</figcaption>
+              <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)' }}>{cap}</figcaption>
             </figure>
           ))}
         </div>
@@ -219,7 +219,7 @@ export default function Hoychoy() {
         <div className="mt-6 grid gap-6 sm:grid-cols-2 sm:items-center">
           <div>
             <Chat messages={SIGNALS} reply="Owner: matching screenshots to addresses while six more messages arrive." />
-            <p className="text-faint mt-3" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>
+            <p className="text-faint mt-3" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>
               Quoted as sent. No names, numbers or addresses are reproduced.
             </p>
           </div>

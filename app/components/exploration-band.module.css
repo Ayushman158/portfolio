@@ -109,8 +109,8 @@
 /* Caption text, shared by the cursor caption and the phone caption. */
 .title {
   display: block;
-  font-weight: var(--type-heading-weight);
-  font-size: 1.2rem;
+  font-weight: 400;
+  font-size: var(--type-body);
   line-height: 1.15;
   color: var(--ink);
 }
@@ -148,8 +148,8 @@
   border-radius: 999px;
   background: var(--ink);
   color: var(--ground);
-  font-size: .8rem;
-  font-weight: 500;
+  font-size: var(--type-meta);
+  font-weight: 400;
   line-height: 1.2;
   white-space: nowrap;
   box-shadow: 0 6px 18px -8px rgba(40, 25, 15, .45);

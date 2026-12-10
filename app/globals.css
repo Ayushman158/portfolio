@@ -24,21 +24,50 @@
     /* ---- Light: a cream wall, inked from the sunset palette. Every page
        shares it, so moving between pages never changes the paper. ---- */
     :root {
-        --text-body: 1.0625rem;
-        --text-meta: .875rem;
-        --text-lede: clamp(1.125rem, 1rem + .65vw, 1.45rem);
-        --text-title: clamp(2.65rem, 1.8rem + 4vw, 5rem);
-        --text-section: clamp(1.75rem, 1.45rem + 1.45vw, 2.65rem);
-        --type-heading-weight: 600;
-        --type-heading-tracking: -.03em;
-        --ground: #F6F0E4;
-        --raised: #EFE7D8;
-        --ink: #3B2024;
-        /* Secondary text is body text here, so it is held well above AA:
-           muted 10:1, faint 6.1:1 on the cream (5.7:1 on raised). */
-        --muted: #3D3934;
-        --faint: #5E5950;
-        --rule: #DCD2C0;
+        /* ---- Type system (Dec 2026, his pick: "A, one face") ----
+           One face (Figtree), five sizes, with big jumps between them.
+           Desktop values on the 17px root: 15 / 19 / 44 / 144 / 400px.
+             meta     nav, captions, credits, small labels
+             body     paragraphs, card text, ledes
+             title    section titles, 1 to 5 words
+             display  card titles and the one result on a page
+             poster   one word per page: the project's name
+           Each size has its own letter spacing: big type is pulled tighter
+           because its gaps look wider, small type is opened up a touch.
+           Product screens and sign artwork keep their own type. */
+        --type-meta: .882rem;
+        --type-body: 1.118rem;
+        --type-title: clamp(1.9rem, 1.45rem + 1.7vw, 2.588rem);
+        --type-display: clamp(3.25rem, 1.1rem + 7.6vw, 8.47rem);
+        --type-poster: clamp(5rem, .5rem + 24vw, 23.53rem);
+        --track-meta: .01em;
+        --track-body: 0;
+        --track-title: -.025em;
+        --track-display: -.045em;
+        --track-poster: -.06em;
+
+        /* Older names, pointed at the five sizes so existing rules follow. */
+        --text-body: var(--type-body);
+        --text-meta: var(--type-meta);
+        --text-lede: var(--type-body);
+        --text-section: var(--type-title);
+        /* Case-study h1s (the project's name) use the display size, capped
+           by the window so a long name still fits on a phone. */
+        --text-title: min(var(--type-display), 17vw);
+        /* One weight rule (11 Dec 2026, from the taste canvas): every line at
+           the title size and up is Light (300); meta and body are 400. */
+        --type-heading-weight: 300;
+        --type-heading-tracking: var(--track-title);
+        /* Paper (11 Dec 2026, his call, from the taste canvas in taste/skshi):
+           near-white ground, and every word black. Hierarchy comes from size
+           and weight, never from colour, so muted and faint are black too.
+           They stay as names so existing rules keep working. */
+        --ground: #FAFAF8;
+        --raised: #F0F0ED;
+        --ink: #0A0A0A;
+        --muted: #0A0A0A;
+        --faint: #0A0A0A;
+        --rule: #E2E2DE;
         /* Brand colours as text: the Signal orange and Telegram blue are too
            light to read small on paper, so text takes a deeper cut (5.5:1, 5.2:1). */
         --signal-text: #C22E00;
@@ -47,8 +76,10 @@
            only UI accent, for marks and borders: about 4:1 on white, so never
            body text. The rest stay the same in both themes. --sunset-ink is
            the palette's dark end, for places where --ink would flip in dark. */
-        --accent: #B4664F;
-        --accent-rgb: 180 102 79;
+        /* Never terracotta #B4664F (his rule: it reads as AI-made). Marks and
+           borders that used the accent take the ink. */
+        --accent: #0A0A0A;
+        --accent-rgb: 10 10 10;
         --sunset-ink: #3B2024;
         --brick: #70393A;
         --mauve: #A27E86;
@@ -60,7 +91,7 @@
         --sig-sky: #BFE3F8;
         --sig-line: #7CCBF5;
         --sig-on: #FFFFFF;
-        --sig-quiet: #5E5950;
+        --sig-quiet: #0A0A0A;
         --sig-tint: #EAF5FC;
         --sig-late: #C22E00;
         --sig-est: #B45309;
@@ -117,9 +148,11 @@
         --ground: #121110;
         --raised: #1C1A18;
         --ink: #F2EFE9;
-        /* muted 10.9:1, faint 7.4:1 on the ground */
-        --muted: #C9C4BA;
-        --faint: #A8A296;
+        /* One ink at night too: every word is the off-white. */
+        --muted: #F2EFE9;
+        --faint: #F2EFE9;
+        --accent: #F2EFE9;
+        --accent-rgb: 242 239 233;
         --rule: #3A3733;
         --signal-text: #FF3E00;
         --telegram-text: #229ED9;
@@ -171,7 +204,17 @@
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
+        /* Kerning: always use the font's own pair adjustments. */
+        font-kerning: normal;
+        font-feature-settings: "kern";
     }
+
+    /* The five sizes as classes, each with its spacing and line height. */
+    .t-meta    { font-size: var(--type-meta);    letter-spacing: var(--track-meta);    line-height: 1.5; }
+    .t-body    { font-size: var(--type-body);    letter-spacing: var(--track-body);    line-height: 1.55; }
+    .t-title   { font-size: var(--type-title);   letter-spacing: var(--track-title);   line-height: 1.05; font-weight: 300; color: var(--ink); text-wrap: balance; }
+    .t-display { font-size: var(--type-display); letter-spacing: var(--track-display); line-height: .92; font-weight: 300; color: var(--ink); text-wrap: balance; }
+    .t-poster  { font-size: var(--type-poster);  letter-spacing: var(--track-poster);  line-height: .78; font-weight: 300; color: var(--ink); }
 
     /* The custom dot cursor belongs to the pages that still draw one. The rebuilt
        home page uses the cursor-following work preview instead, and needs the
@@ -251,12 +294,14 @@
     .type-title,
     h1.display {
         font-size: var(--text-title);
-        line-height: 1.02;
+        line-height: .92;
+        letter-spacing: var(--track-display);
     }
 
     .type-meta {
         color: var(--faint);
         font-size: var(--text-meta);
+        letter-spacing: var(--track-meta);
         line-height: 1.5;
     }
 
@@ -605,7 +650,7 @@ figure.case-fig,
 .case-fig figcaption {
     margin-top: 0.6rem;
     font-family: var(--font-sans);
-    font-size: 0.72rem !important;
+    font-size: var(--type-meta) !important;
     line-height: 1.5;
     color: var(--faint);
 }
@@ -686,8 +731,8 @@ html[data-room] .status { display: none; }
     transform: translateY(-50%);
     background: var(--ground);
     color: var(--ink);
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: var(--type-meta);
+    font-weight: 400;
     line-height: 1.3;
     transition: top 0.16s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
@@ -931,7 +976,7 @@ html.theme-switching::view-transition-new(root) {
 .subhead {
     color: var(--ink);
     font-size: var(--text-lede);
-    font-weight: var(--type-heading-weight);
+    font-weight: 400;
     line-height: 1.35;
 }
 
@@ -1202,7 +1247,7 @@ html[data-room] .lamp-glow-anchor { display: none; }
 .sig-design-intent { max-width: 60ch; margin-top: 1.25rem; }
 
 .sig-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; margin-top: 1.5rem; }
-.sig-result strong { font-size: clamp(2.1rem, 4.3vw, 3.65rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 500; }
+.sig-result strong { font-size: clamp(2.1rem, 4.3vw, 3.65rem); line-height: 1.05; letter-spacing: -.04em; font-weight: 300; }
 .sig-result span { color: var(--faint); font-size: .875rem; }
 .sig-system .sig-panel { box-shadow: 0 0 0 1px var(--rule); }
 @media (min-width: 48rem) {
@@ -1248,7 +1293,7 @@ html[data-sig-flow] .status__label { display: none !important; }
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1rem;
-    font-size: .85rem;
+    font-size: var(--type-meta);
     color: var(--muted);
 }
 .lc__nav a, .lc__meta a { padding-block: .25rem; }
@@ -1266,12 +1311,12 @@ html[data-sig-flow] .status__label { display: none !important; }
     border-top: 1px solid var(--rule);
     padding-top: 1rem;
     color: var(--faint);
-    font-size: .75rem;
+    font-size: var(--type-meta);
 }
 .lc__meta small { font-size: inherit; }
 /* A sign-off in the hand-written face, between the copyright and back to top. */
 .lc__thanks {
-    font: 400 1.25rem/1 var(--font-sans);
+    font: 400 var(--type-body)/1 var(--font-sans);
     color: var(--muted);
     transform: rotate(-2deg);
 }
@@ -2054,7 +2099,83 @@ html.lenis, html.lenis body { height: auto; }
     margin-top: clamp(1.25rem, 3vh, 2rem);
     color: var(--ink);
 }
-.hero__intro a { font-size: 0.95rem; }
+.hero__intro a { font-size: var(--type-meta); letter-spacing: var(--track-meta); }
+
+/* ---- Hero versions from the extracted taste (hero-variants.jsx). Version 3
+   ("split") is the default; /?hero=1 (title page) and /?hero=0 (the earlier
+   hero) stay for comparison. Sizes are the five tokens, capped by the hero's
+   width (cqw). Delete the unused ones once he is settled. ---- */
+
+/* Shared: the links become a running foot, small type along the bottom
+   with a hairline above, like the foot of a book page. */
+.hero[data-v="1"] .hero__copy,
+.hero[data-v="3"] .hero__copy { text-align: left; }
+.hero:is([data-v="1"], [data-v="3"]) .hero__intro {
+    justify-content: space-between;
+    align-self: end;
+    padding-top: .8rem;
+    border-top: 1px solid var(--rule);
+}
+.hero:is([data-v="1"], [data-v="3"]) .hero-title {
+    font-weight: 300;
+    letter-spacing: var(--track-poster);
+    text-wrap: wrap;
+}
+
+/* 1 · Title page: the sentence light at the display size on the left edge,
+   the photo inline like a word. */
+.hero[data-v="1"] .hero-title {
+    font-size: min(var(--type-display), 12.5cqw);
+    line-height: .98;
+}
+.hero[data-v="1"] .photo-slot--hero {
+    width: 1.4em;
+    height: auto;
+    aspect-ratio: 1.53;
+    vertical-align: -.08em;
+    border-radius: .04em;
+}
+
+/* 3 · Split: "Designing experiences" light and huge at the top left, the
+   rest of the sentence at the title size, set to the right edge below. */
+.hero[data-v="3"] .hero__copy { grid-template-rows: 1fr auto 1fr; }
+/* Letter spacing is set on each line, at its own size: set on the h1 it was
+   inherited as a fixed px value from the h1's size, so the big line only got
+   about half the tightening it needed. */
+.hero[data-v="3"] .hero-title { grid-row: 2; letter-spacing: normal; }
+/* No links or hairline here (his call): "about" is in the nav and Seat View
+   leads the Craft band, so the hero is the sentence alone. */
+.hero[data-v="3"] .hero__intro { display: none; }
+.hero[data-v="3"] .hero-v3__big {
+    font-size: min(var(--type-display), 13cqw);
+    line-height: .92;
+    letter-spacing: var(--track-display);
+}
+.hero[data-v="3"] .hero-v3__small {
+    margin-top: .8em;
+    margin-left: auto;
+    max-width: none;
+    font-size: var(--type-title);
+    line-height: 1.1;
+    letter-spacing: var(--track-title);
+    /* The one deliberate break from the left edge: this line hangs from the
+       right edge instead, the same edge as the clock in the nav, so the hero
+       mirrors the nav's two ends (index at left, time at right). */
+    text-align: right;
+}
+/* Phones: the line wraps, and two right-aligned lines give a ragged left
+   edge that is hard to read. It moves back to a left edge, indented a
+   quarter so it still reads as the second voice. */
+@media (max-width: 47.99rem) {
+    .hero[data-v="3"] .hero-v3__small { margin-left: 25%; text-align: left; }
+}
+.hero[data-v="3"] .hero-v3__small .photo-slot--hero {
+    width: 2.2em;
+    height: auto;
+    aspect-ratio: 1.53;
+    vertical-align: -.12em;
+    border-radius: .06em;
+}
 
 .seat-view-preview {
     position: fixed;

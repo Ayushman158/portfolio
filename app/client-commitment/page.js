@@ -16,7 +16,7 @@ export default function ClientCommitment() {
         <p className="max-w-[38rem] text-ink">
           Keeping creative projects moving: a shared plan that shows clients what’s due and studios what might move.
         </p>
-        <p className="text-faint text-sm">M.Des project · 2026 · Solo research, design, prototyping, and testing</p>
+        <p className="text-faint text-[length:var(--type-meta)]">M.Des project · 2026 · Solo research, design, prototyping, and testing</p>
       </header>
 
       {/* The hero film, built from the coded prototype (chapters.jsx). */}
@@ -82,7 +82,7 @@ export default function ClientCommitment() {
         <p className="mt-5">
           I made the agreed date explicit and marked the possible change with dots.
         </p>
-        <p className="mt-2 text-faint text-sm">Maze test with 8 proxy participants.</p>
+        <p className="mt-2 text-faint text-[length:var(--type-meta)]">Maze test with 8 proxy participants.</p>
       </section>
 
       <Rule />
@@ -92,7 +92,7 @@ export default function ClientCommitment() {
         <p>
           Retest with real studio clients, then see on a live project whether files arrive sooner and follow-ups drop.
         </p>
-        <p className="mt-4 text-faint text-sm"><strong>Work in progress.</strong> The redesign is awaiting a retest.</p>
+        <p className="mt-4 text-faint text-[length:var(--type-meta)]"><strong>Work in progress.</strong> The redesign is awaiting a retest.</p>
       </section>
 
       <p className="mt-12">

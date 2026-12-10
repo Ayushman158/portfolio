@@ -36,9 +36,9 @@ export const themeInitScript = `
 
   var root = document.documentElement;
   root.dataset.theme = 'light';
-  root.style.backgroundColor = 'var(--ground, #f6f0e4)';
+  root.style.backgroundColor = 'var(--ground, #fafaf8)';
   var themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.setAttribute('content', '#f6f0e4');
+  if (themeColor) themeColor.setAttribute('content', '#fafaf8');
 })();
 `
 

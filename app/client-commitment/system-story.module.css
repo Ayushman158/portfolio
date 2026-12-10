@@ -33,15 +33,15 @@
 
 .story h3 {
   color: var(--ink);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--type-body);
+  font-weight: 500;
   line-height: 1.25;
 }
 
 .story figcaption p {
   margin-top: 0.35rem;
   color: var(--faint);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   line-height: 1.45;
 }
 
@@ -71,7 +71,7 @@
 
 .outcomes dt {
   color: var(--ink);
-  font-size: 0.82rem;
+  font-size: var(--type-meta);
 }
 
 .outcomes dd {
@@ -80,7 +80,7 @@
   gap: 0.35rem;
   margin: 0;
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -133,7 +133,7 @@
   margin-top: 0.4rem;
   padding-left: calc(var(--agreed-width) - 2rem);
   color: var(--faint);
-  font-size: 0.74rem;
+  font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
 }
 
@@ -177,13 +177,14 @@
 
 .systemMap strong {
   color: var(--ink);
-  font-size: 0.94rem;
+  font-size: var(--type-meta);
+  font-weight: 500;
   line-height: 1.3;
 }
 
 .systemMap span {
   color: var(--faint);
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   line-height: 1.35;
 }
 
@@ -298,7 +299,7 @@
 .desk figcaption {
   margin-top: 0.9rem;
   color: var(--faint);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   line-height: 1.3;
   text-align: center;
 }
@@ -309,8 +310,8 @@
 
 .sideHead h3 {
   color: var(--ink);
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: var(--type-body);
+  font-weight: 500;
   line-height: 1.25;
 }
 
@@ -318,7 +319,7 @@
   max-width: 38rem;
   margin-top: 0.4rem;
   color: var(--faint);
-  font-size: 0.95rem;
+  font-size: var(--type-meta);
   line-height: 1.5;
 }
 

@@ -48,7 +48,7 @@ export function Overview({ items }) {
       {items.map(([k, v]) => (
         <div key={k}>
           <dt className="type-meta mb-1.5">{k}</dt>
-          <dd className="text-ink text-[1rem] leading-relaxed">{v}</dd>
+          <dd className="text-ink text-[length:var(--type-meta)] leading-relaxed">{v}</dd>
         </div>
       ))}
     </dl>
@@ -58,7 +58,7 @@ export function Overview({ items }) {
 export function Back({ href = '/#work', label = '← work' }) {
   const router = useRouter()
   // Arrived from a card? The top image shrinks back into it.
-  return <Link href={href} onClick={href === '/#work' ? (e) => backToCard(e, router) : undefined} className="prose-link text-[0.95rem]">{label}</Link>
+  return <Link href={href} onClick={href === '/#work' ? (e) => backToCard(e, router) : undefined} className="prose-link text-[length:var(--type-meta)]">{label}</Link>
 }
 
 /** Role, scope, stack — the four rows a recruiter reads first. */
@@ -82,12 +82,12 @@ export function Decisions({ items }) {
       {items.map(([title, body], i) => (
         <div key={title} className="py-5" style={{ borderBottom: '1px solid var(--rule)' }}>
           <div className="flex gap-4">
-            <span className="text-faint tabular-nums" style={{ fontSize: '0.9rem', paddingTop: '0.15rem' }}>
+            <span className="text-faint tabular-nums" style={{ fontSize: 'var(--type-meta)', paddingTop: '0.15rem' }}>
               {String(i + 1).padStart(2, '0')}
             </span>
             <div>
               <p style={{ color: 'var(--ink)' }}>{title}</p>
-              <p className="text-faint mt-1" style={{ fontSize: '0.95rem' }}>{body}</p>
+              <p className="text-faint mt-1" style={{ fontSize: 'var(--type-meta)' }}>{body}</p>
             </div>
           </div>
         </div>
@@ -101,9 +101,9 @@ export function BeforeAfter({ rows }) {
   return (
     <div className="mt-8">
       <div className="index-row" style={{ gridTemplateColumns: '1fr auto auto', gap: '1.25rem' }}>
-        <span className="text-faint" style={{ fontSize: '0.85rem' }} />
-        <span className="text-faint" style={{ fontSize: '0.85rem', minWidth: '5.5rem', textAlign: 'right' }}>before</span>
-        <span className="text-faint" style={{ fontSize: '0.85rem', minWidth: '5.5rem', textAlign: 'right' }}>after</span>
+        <span className="text-faint" style={{ fontSize: 'var(--type-meta)' }} />
+        <span className="text-faint" style={{ fontSize: 'var(--type-meta)', minWidth: '5.5rem', textAlign: 'right' }}>before</span>
+        <span className="text-faint" style={{ fontSize: 'var(--type-meta)', minWidth: '5.5rem', textAlign: 'right' }}>after</span>
       </div>
       {rows.map(([label, before, after]) => (
         <div key={label} className="index-row" style={{ gridTemplateColumns: '1fr auto auto', gap: '1.25rem' }}>
@@ -134,7 +134,7 @@ export function Figure({ src, alt, caption, track = 'track-full', className = ''
         style={{ border: '1px solid var(--rule)' }}
       />
       {caption && (
-        <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>
+        <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>
           {caption}
         </figcaption>
       )}
@@ -166,7 +166,7 @@ export function Shots({ items, cols = 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5
             className={`w-full h-auto rounded-xl${crop ? ' aspect-[430/932] object-cover' : ''}`}
             style={{ border: '1px solid var(--rule)', objectPosition: crop || undefined }}
           />
-          <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>
+          <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>
             {caption}
           </figcaption>
         </figure>
@@ -181,10 +181,10 @@ export function Numbers({ items, cols = 'grid-cols-2 sm:grid-cols-4' }) {
     <div className={`grid ${cols} gap-px overflow-hidden rounded-xl`} style={{ background: 'var(--rule)', border: '1px solid var(--rule)' }}>
       {items.map(([value, text]) => (
         <div key={text} className="p-4 sm:p-5" style={{ background: 'var(--ground)' }}>
-          <p className="tnum font-medium" style={{ color: 'var(--ink)', fontSize: '2.6rem', lineHeight: 1 }}>
+          <p className="tnum font-light" style={{ color: 'var(--ink)', fontSize: 'var(--type-title)', lineHeight: 1 }}>
             {value}
           </p>
-          <p className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{text}</p>
+          <p className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.4 }}>{text}</p>
         </div>
       ))}
     </div>
@@ -199,17 +199,17 @@ export function Numbers({ items, cols = 'grid-cols-2 sm:grid-cols-4' }) {
 export function Impact({ items, note, label = 'Outcome' }) {
   return (
     <section aria-label={label} className="mt-10">
-      <p className="text-faint mb-3 text-[0.85rem]">{label}</p>
+      <p className="text-faint mb-3 text-[length:var(--type-meta)]">{label}</p>
       <div className={`grid grid-cols-2 gap-px overflow-hidden rounded-xl ${items.length > 3 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`} style={{ background: 'var(--rule)', border: '1px solid var(--rule)' }}>
         {items.map(([value, text, before]) => (
           <div key={text} className="p-4 sm:p-5" style={{ background: 'var(--ground)' }}>
-            {before && <p className="text-faint tnum line-through" style={{ fontSize: '0.9rem', textDecorationColor: 'var(--faint)' }}>{before}</p>}
-            <p className="tnum font-medium" style={{ color: 'var(--ink)', fontSize: '2.2rem', lineHeight: 1.05 }}>{value}</p>
-            <p className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{text}</p>
+            {before && <p className="text-faint tnum line-through" style={{ fontSize: 'var(--type-meta)', textDecorationColor: 'var(--faint)' }}>{before}</p>}
+            <p className="tnum font-light" style={{ color: 'var(--ink)', fontSize: 'var(--type-title)', lineHeight: 1.05 }}>{value}</p>
+            <p className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.4 }}>{text}</p>
           </div>
         ))}
       </div>
-      {note && <p className="text-faint mt-3" style={{ fontSize: '0.85rem', lineHeight: 1.5 }}>{note}</p>}
+      {note && <p className="text-faint mt-3" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.5 }}>{note}</p>}
     </section>
   )
 }
@@ -223,15 +223,15 @@ export function Tradeoffs({ items }) {
   const head = ['Constraint', 'What I chose', 'What it cost']
   return (
     <div className="track-wide">
-      <div className="text-faint hidden grid-cols-3 gap-8 border-b border-rule pb-2 text-[0.85rem] md:grid">
+      <div className="text-faint hidden grid-cols-3 gap-8 border-b border-rule pb-2 text-[length:var(--type-meta)] md:grid">
         {head.map((h) => <span key={h}>{h}</span>)}
       </div>
       {items.map((row) => (
         <div key={row[0]} className="grid gap-x-8 gap-y-1.5 border-b border-rule py-4 md:grid-cols-3">
           {row.map((cell, i) => (
             <div key={i}>
-              <span className="text-faint block text-[0.8rem] md:hidden">{head[i]}</span>
-              <span className={i === 0 ? 'text-ink' : 'text-[0.95rem]'}>{cell}</span>
+              <span className="text-faint block text-[length:var(--type-meta)] md:hidden">{head[i]}</span>
+              <span className={i === 0 ? 'text-ink' : 'text-[length:var(--type-meta)]'}>{cell}</span>
             </div>
           ))}
         </div>
@@ -246,9 +246,9 @@ export function Cards({ items, cols = 'sm:grid-cols-2' }) {
     <div className={`grid gap-3 ${cols}`}>
       {items.map(([title, body], i) => (
         <div key={title} className="rounded-xl p-5" style={{ border: '1px solid var(--rule)' }}>
-          <p className="text-faint tnum" style={{ fontSize: '0.8rem' }}>{String(i + 1).padStart(2, '0')}</p>
+          <p className="text-faint tnum" style={{ fontSize: 'var(--type-meta)' }}>{String(i + 1).padStart(2, '0')}</p>
           <p className="mt-2" style={{ color: 'var(--ink)' }}>{title}</p>
-          <p className="text-faint mt-1.5" style={{ fontSize: '0.9rem', lineHeight: 1.45 }}>{body}</p>
+          <p className="text-faint mt-1.5" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>{body}</p>
         </div>
       ))}
     </div>
@@ -295,7 +295,7 @@ export function Gallery({ items }) {
               className="block aspect-[4/3] w-full object-cover object-top transition-transform duration-500 ease-out hover:scale-[1.02]"
             />
           </a>
-          <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>{caption}</figcaption>
+          <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>{caption}</figcaption>
         </figure>
       ))}
     </div>

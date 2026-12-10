@@ -96,9 +96,9 @@ const Part = ({ label, children }) => (
   </div>
 )
 
-const Note = ({ children, className = 'mt-4' }) => <p className={`text-faint ${className}`} style={{ fontSize: '0.88rem', lineHeight: 1.5 }}>{children}</p>
+const Note = ({ children, className = 'mt-4' }) => <p className={`text-faint ${className}`} style={{ fontSize: 'var(--type-meta)', lineHeight: 1.5 }}>{children}</p>
 
-const Cap = ({ children }) => <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>{children}</figcaption>
+const Cap = ({ children }) => <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>{children}</figcaption>
 
 /* One image from the system. Signs are flat artwork, so they get a small radius and no border. */
 function Fig({ src, alt, w, h, cap, side, className = 'mt-16', framed = false, wide = false }) {
@@ -293,19 +293,19 @@ function TestEvidence({ detail = false }) {
           cap="First redesign, as tested" />
       </div>
       <Note>{detail ? SIGNAL_TEST_SAMPLE : 'Most participants rode weekly. Only seven had ridden one to five times.'}</Note>
-      {!detail && <p className="text-ink mt-8" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+      {!detail && <p className="text-ink mt-8" style={{ fontSize: 'var(--type-body)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
         The gain was biggest when the sign named the rider’s stop: 48% to 91%. When it didn’t, 39% to 60%.
       </p>}
-      {!detail && <p className="mt-4 text-sm"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>}
+      {!detail && <p className="mt-4 text-[length:var(--type-meta)]"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>}
       {detail && <div className="mt-8 grid items-start gap-6 sm:grid-cols-2 sm:gap-12">
         <div>
-          <p className="text-ink" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+          <p className="text-ink" style={{ fontSize: 'var(--type-body)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
             The biggest gain was for destinations printed on the sign. First-attempt accuracy rose from 48% to 91% for those destinations and from 39% to 60% for the others.
           </p>
           <OutOf100 before={45} after={80} />
         </div>
-        <div style={{ fontSize: '0.98rem', lineHeight: 1.5 }}>
-          <p className="text-faint mb-3" style={{ fontSize: '0.85rem' }}>Share of attempts, existing signs → first redesign</p>
+        <div style={{ fontSize: 'var(--type-meta)', lineHeight: 1.5 }}>
+          <p className="text-faint mb-3" style={{ fontSize: 'var(--type-meta)' }}>Share of attempts, existing signs → first redesign</p>
           <dl className="space-y-3">
             {[
               ['Right first try, when the sign named their stop', '48% → 91%'],
@@ -337,7 +337,7 @@ function ProblemSection({ detail = false }) {
           <Section id="problem" title="The problem" lede="Signs name each platform by the last station on its line, which doesn’t help someone who knows only where they’re going. Once lost underground, there’s often no signal for a map.">
             <Mismatch />
             {detail ? <>
-            <p className="text-ink mt-16" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+            <p className="text-ink mt-16" style={{ fontSize: 'var(--type-body)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
               It happened to me first. On every ride I was unsure which way to go and which gate to leave by.
             </p>
             <dl className="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-10">
@@ -347,14 +347,14 @@ function ProblemSection({ detail = false }) {
                 ['4', 'people on r/DelhiMetro brought up wrong-direction trips without being asked'],
               ].map(([n, d]) => (
                 <div key={n} className="m-0">
-                  <dt className="headline text-ink tnum" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1 }}>{n}</dt>
-                  <dd className="text-ink mt-3 ml-0" style={{ fontSize: '1.02rem', lineHeight: 1.45, maxWidth: '18rem' }}>{d}</dd>
+                  <dt className="headline text-ink tnum" style={{ fontSize: 'var(--type-title)', lineHeight: 1 }}>{n}</dt>
+                  <dd className="text-ink mt-3 ml-0" style={{ fontSize: 'var(--type-body)', lineHeight: 1.45, maxWidth: '18rem' }}>{d}</dd>
                 </div>
               ))}
             </dl>
             <Note className="mt-6 max-w-[38rem]">I asked my friends about direction directly, so their answers were prompted. The Reddit thread asked about signs and exits in general.</Note>
             </> : (
-              <p className="text-ink mt-12" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.45rem)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
+              <p className="text-ink mt-12" style={{ fontSize: 'var(--type-body)', lineHeight: 1.35, maxWidth: '34rem', textWrap: 'balance' }}>
                 It happened to me first: 2 of my own 6 rides went the wrong way.
               </p>
             )}
@@ -376,13 +376,13 @@ function WhoSection({ detail = false }) {
                     <img src={src} width={1122} height={1402} loading="lazy" alt={alt} />
                   </figure>
                   <div>
-                    <h3 className="headline text-ink" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1.05 }}>{n}</h3>
-                    <p className="text-ink mt-3" style={{ fontSize: '1.08rem', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
+                    <h3 className="headline text-ink" style={{ fontSize: 'var(--type-title)', lineHeight: 1.05 }}>{n}</h3>
+                    <p className="text-ink mt-3" style={{ fontSize: 'var(--type-body)', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="headline text-ink mt-10" style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)', lineHeight: 1.2 }}>Every step has to work with no phone.</p>
+            <p className="headline text-ink mt-10" style={{ fontSize: 'var(--type-title)', lineHeight: 1.2 }}>Every step has to work with no phone.</p>
             {detail && <Note className="mt-6 max-w-[38rem]">Neha and Mohan-ji are personas. Most of the 84 people in the test ride weekly, and only 7 had ridden 1 to 5 times, so riders like these two are under-represented in the result.</Note>}
           </Section>
   )
@@ -427,8 +427,8 @@ function EdPersonas({ heading = false }) {
               <Image src={src} width={1122} height={1402} sizes="170px" alt={alt} />
             </figure>
             <div>
-              <h3 className="headline text-ink" style={{ fontSize: 'clamp(2.2rem, 3.6vw, 3.25rem)', lineHeight: 1.05 }}>{n}</h3>
-              <p className="text-ink mt-3" style={{ fontSize: '1.08rem', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
+              <h3 className="headline text-ink" style={{ fontSize: 'var(--type-title)', lineHeight: 1.05 }}>{n}</h3>
+              <p className="text-ink mt-3" style={{ fontSize: 'var(--type-body)', lineHeight: 1.5, maxWidth: '26rem' }}>{d}</p>
             </div>
           </article>
         ))}
@@ -525,7 +525,7 @@ function EdResult() {
         <div className="ed-result-row__claim">
           <ResultLine />
           <p className="ed-statement">The gain was biggest when the sign named the rider’s stop: 48% to 91%. When it didn’t, 39% to 60%.</p>
-          <p className="text-sm"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>
+          <p className="text-[length:var(--type-meta)]"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>
         </div>
         <div className="ed-result-row__chart"><ResultsChart /></div>
       </div>
@@ -568,7 +568,7 @@ export default function SignalContent({ detail = false }) {
   return (
     <main className="sig-page">
       {detail && (
-        <p className="measure pt-24 text-faint" style={{ fontSize: '0.9rem' }}>
+        <p className="measure pt-24 text-faint" style={{ fontSize: 'var(--type-meta)' }}>
           The full system, for interviews. The short version is at <a className="prose-link" href="/signal">/signal</a>.
         </p>
       )}
@@ -649,7 +649,7 @@ export default function SignalContent({ detail = false }) {
           <Trip>
             {TRIP.map((stop) => <Stop key={stop.label} {...stop} />)}
           </Trip>
-          <p className="mt-10 text-sm text-muted">See <a className="prose-link" href="#saathi">Saathi for a separate trip ending at Lajpat Nagar</a>.</p>
+          <p className="mt-10 text-[length:var(--type-meta)] text-muted">See <a className="prose-link" href="#saathi">Saathi for a separate trip ending at Lajpat Nagar</a>.</p>
         </Section>
         </> : (
           <>
@@ -672,7 +672,7 @@ export default function SignalContent({ detail = false }) {
           <div className="track-wide mt-16 grid grid-cols-2 items-end gap-4 sm:grid-cols-[1fr_1fr_2fr]">
             <figure className="case-fig"><img src={`${N}/kiosk-home.jpg`} width={1080} height={1920} loading="lazy" alt="Station finder kiosk start screen asking Where are you going, with common trips listed" className="block h-auto w-full rounded-lg" /></figure>
             <figure className="case-fig"><img src={`${N}/kiosk-answer.jpg`} width={1080} height={1920} loading="lazy" alt="Station finder kiosk answer: Lajpat Nagar, a large arrow and platform 5" className="block h-auto w-full rounded-lg" /></figure>
-            <p className="col-span-2 text-ink sm:col-span-1 sm:pl-6" style={{ fontSize: '1.05rem', lineHeight: 1.5 }}>A station finder kiosk asks where you’re going, offers common trips first, then gives one big answer.</p>
+            <p className="col-span-2 text-ink sm:col-span-1 sm:pl-6" style={{ fontSize: 'var(--type-body)', lineHeight: 1.5 }}>A station finder kiosk asks where you’re going, offers common trips first, then gives one big answer.</p>
           </div>
         </Section>
 
@@ -696,7 +696,7 @@ export default function SignalContent({ detail = false }) {
 
         {/* ---------- Manual ---------- */}
         <Section id="manual" title="The standards manual" lede="The rules for tickets, signs, and live screens.">
-          <p className="mt-5 text-sm text-muted">{MANUAL_SCOPE}</p>
+          <p className="mt-5 text-[length:var(--type-meta)] text-muted">{MANUAL_SCOPE}</p>
           <div className="track-wide mt-10 grid gap-x-5 gap-y-8 sm:grid-cols-2">
             {MANUAL_PREVIEW.map(({ label, src, alt, w, h, cap }) => (
               <figure key={src} className="case-fig">
@@ -704,13 +704,13 @@ export default function SignalContent({ detail = false }) {
                   <img src={src} width={w} height={h} loading="lazy" alt={alt} className="block h-auto w-full rounded-lg border border-rule" />
                 </a>
                 <figcaption className="mt-3">
-                  <p className="text-sm text-ink">{label}</p>
-                  <p className="mt-1 text-sm text-faint">{cap}</p>
+                  <p className="text-[length:var(--type-meta)] text-ink">{label}</p>
+                  <p className="mt-1 text-[length:var(--type-meta)] text-faint">{cap}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
-          <p className="mt-10" style={{ fontSize: '0.95rem' }}>
+          <p className="mt-10" style={{ fontSize: 'var(--type-meta)' }}>
             <a className="prose-link" href="/signal/Delhi-Metro-Standards-Manual.pdf" target="_blank" rel="noreferrer">Read the manual (PDF, 1 MB)</a>
           </p>
         </Section>
@@ -736,7 +736,7 @@ export default function SignalContent({ detail = false }) {
             pins={SAATHI_PINS}
             caption="Saathi is an unofficial student prototype, not made with or for DMRC. It still uses the first sign style."
           />
-          <p className="mt-10" style={{ fontSize: '0.95rem' }}>
+          <p className="mt-10" style={{ fontSize: 'var(--type-meta)' }}>
             Live at <a className="prose-link" href="https://saathi-delhi-metro.vercel.app" target="_blank" rel="noreferrer">saathi-delhi-metro.vercel.app</a>.
           </p>
         </Section>
@@ -754,9 +754,9 @@ export default function SignalContent({ detail = false }) {
               ['Hindi station names on the ticket', 'One row per ride, with both stations in both scripts', 'The ticket is about 6 mm longer than today’s for a two-ride trip'],
             ]} />
           </div>
-          <p className="mt-12 max-w-[36rem]" style={{ fontSize: '1.05rem', lineHeight: 1.55 }}>Apart from the phone test of the first sign, none of this has been tested with riders or built in a station. This work only helps people who find their way by sight. Blind and low-vision riders need their own research, and <a className="prose-link" href="https://www.behance.net/gallery/184857911/MetroInSight-Innovating-Accessibility-In-DMRC" target="_blank" rel="noreferrer">MetroInSight</a> is a student project on that for the Delhi Metro.</p>
+          <p className="mt-12 max-w-[36rem]" style={{ fontSize: 'var(--type-body)', lineHeight: 1.55 }}>Apart from the phone test of the first sign, none of this has been tested with riders or built in a station. This work only helps people who find their way by sight. Blind and low-vision riders need their own research, and <a className="prose-link" href="https://www.behance.net/gallery/184857911/MetroInSight-Innovating-Accessibility-In-DMRC" target="_blank" rel="noreferrer">MetroInSight</a> is a student project on that for the Delhi Metro.</p>
           <Subhead>References</Subhead>
-          <ol className="mt-6 space-y-2" style={{ fontSize: '0.85rem' }}>
+          <ol className="mt-6 space-y-2" style={{ fontSize: 'var(--type-meta)' }}>
             {CREDITS.map(([t, href], i) => (
               <li key={t} id={`ref-${i + 1}`} className="grid scroll-mt-24 grid-cols-[2rem_1fr] border-t border-rule pt-2">
                 <span className="text-faint tnum">[{i + 1}]</span>
@@ -767,7 +767,7 @@ export default function SignalContent({ detail = false }) {
           </>}
         </Section>}
 
-        {detail && <footer className="mt-20 space-y-3 border-t border-rule pt-6 text-faint" style={{ fontSize: '0.85rem', lineHeight: 1.55 }}>
+        {detail && <footer className="mt-20 space-y-3 border-t border-rule pt-6 text-faint" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.55 }}>
           {detail && <p>Network data from OpenStreetMap; only Kashmere Gate and Lajpat Nagar were checked on site.</p>}
           <p>Student proposal. Independent of DMRC.</p>
           <a className="prose-link" href="/signal/v4">Earlier study: waiting during a delay</a>

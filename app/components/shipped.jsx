@@ -15,7 +15,9 @@ export default function SelectedWork({ layout = 'feature', home = false }) {
   const sectionId = useId()
   const reduceMotion = useReducedMotion()
   return (
-    <section className={home ? 'track-full mt-16' : undefined} aria-labelledby={home ? sectionId : undefined} aria-label={home ? undefined : 'Selected projects'}>
+    // On the homepage the section sits on the hero's track, so the hero, the
+    // nav and the work share one left edge.
+    <section className={home ? 'track-wide mt-16' : undefined} aria-labelledby={home ? sectionId : undefined} aria-label={home ? undefined : 'Selected projects'}>
       {home && <h2 id={sectionId} className={`display ${styles.heading}`}>Selected work</h2>}
       <div className={styles.projects} data-layout={layout}>
         {SELECTED.map((project, index) => (
@@ -67,7 +69,8 @@ function Project({ project, index, layout, home, playVideo }) {
           <Title id={titleId}>{project.name}</Title>
           <p className={styles.summary}>{project.summary}</p>
           <p className={styles.proof}>{project.proof}</p>
-          <span className={styles.read}>Read case study <span aria-hidden="true">→</span></span>
+          {/* On the homepage the whole card is the link, so no extra line. */}
+          {!home && <span className={styles.read}>Read case study <span aria-hidden="true">→</span></span>}
         </div>
       </Link>
       {home && project.url && (
@@ -106,7 +109,7 @@ function LiveBadge() {
     <span
       title="Live from the café’s own ordering system"
       className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-2 rounded-full py-1 pl-2 pr-2.5"
-      style={{ background: 'rgba(20,19,17,.72)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', color: '#f3efe6', fontSize: '0.78rem', lineHeight: 1.3 }}
+      style={{ background: 'rgba(20,19,17,.72)', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', color: '#f3efe6', fontSize: 'var(--type-meta)', lineHeight: 1.3 }}
     >
       <span className="live-dot block h-[7px] w-[7px] rounded-full" data-open={status.open || undefined} style={{ background: status.open ? undefined : '#b0a99c' }} />
       {status.open ? 'Taking orders now' : back ? `Closed · back at ${back}` : 'Not taking orders right now'}

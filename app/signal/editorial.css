@@ -33,7 +33,7 @@
 /* ---------- Status badge ---------- */
 .ed-badge {
     display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px;
-    font-size: .72rem; font-weight: 500; line-height: 1.2; white-space: nowrap;
+    font-size: var(--type-meta); font-weight: 400; line-height: 1.2; white-space: nowrap;
 }
 /* Tested: the site accent, with near-black text (4.9:1 on the terracotta). */
 .ed-badge--tested { background: var(--accent); color: var(--ed-badge-ink); border: 1px solid var(--accent); }
@@ -80,8 +80,8 @@
 
 /* Caption: "Fig. 1", then one plain sentence. Below the image by default. */
 .ed-cap { display: grid; gap: .3rem; margin-top: .7rem; }
-.ed-cap__fig { color: var(--faint); font-size: .8rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
-.ed-cap__text { color: var(--muted); font-size: .875rem; line-height: 1.45; max-width: 34ch; }
+.ed-cap__fig { color: var(--faint); font-size: var(--type-meta); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.ed-cap__text { color: var(--muted); font-size: var(--type-meta); line-height: 1.45; max-width: 34ch; }
 
 /* Full-bleed: placed outside .ed-wrap, so it fills the page from edge to edge (no 100vw,
    which would add the scrollbar's width). Its caption returns to the page edge. */
@@ -108,13 +108,13 @@
 /* ---------- Hero ---------- */
 .ed-hero { padding-top: clamp(5rem, 9vw, 7.5rem); }
 /* (.sig-page h1 in front so this size wins over the site's own h1 size.) */
-.sig-page h1.ed-hero__title { max-width: 20ch; margin-top: 1.75rem; min-width: 0; overflow-wrap: break-word; font-size: clamp(2rem, 1.25rem + 2.7vw, 3.5rem); line-height: 1.04; letter-spacing: -.03em; }
+.sig-page h1.ed-hero__title { max-width: 20ch; margin-top: 1.75rem; min-width: 0; overflow-wrap: break-word; font-size: var(--type-title); line-height: 1.04; letter-spacing: -.03em; }
 /* Summary on the left, the result and one line of facts on the right. */
 .ed-hero__row { row-gap: 1.25rem; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
 .ed-hero__summary { max-width: 46ch; color: var(--muted); font-size: var(--text-lede); line-height: 1.45; }
 .ed-hero__side { display: grid; gap: .9rem; align-content: start; }
 .ed-hero__result { max-width: 40ch; color: var(--ink); font-size: var(--text-lede); line-height: 1.45; }
-.ed-hero__facts { color: var(--faint); font-size: .875rem; line-height: 1.5; }
+.ed-hero__facts { color: var(--faint); font-size: var(--type-meta); line-height: 1.5; }
 .ed-hero__photo { margin-top: clamp(2rem, 4vw, 3.25rem); }
 @media (min-width: 1024px) {
     .ed-hero__summary { grid-column: 1 / span 6; }
@@ -123,26 +123,26 @@
 
 /* Result line: the numbers at display size, what they measure in small type beside them. */
 .ed-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.1rem; margin: 0; }
-.ed-result__figures { color: var(--ink); font-size: clamp(2.9rem, 1.6rem + 4.6vw, 5.4rem); font-weight: 500; line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
+.ed-result__figures { color: var(--ink); font-size: var(--type-display); font-weight: 300; line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
 .ed-result__arrow { display: inline-block; margin-inline: .16em; color: var(--accent); font-weight: 400; transform: translateY(-.04em); }
-.ed-result__caption { color: var(--faint); font-size: .875rem; line-height: 1.45; }
+.ed-result__caption { color: var(--faint); font-size: var(--type-meta); line-height: 1.45; }
 
 /* ---------- Sections ---------- */
 /* A hairline above every section; the title sits left, its lede on the right half. */
 .ed-section { padding-top: clamp(4.5rem, 9vw, 8rem); }
 .ed-section__header { row-gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.ed-section__lede { max-width: 44ch; color: var(--muted); font-size: clamp(.98rem, 1.45vw, 1.125rem); line-height: 1.5; }
+.ed-section__lede { max-width: 44ch; color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
 /* A block inside a section: an image, or a line of large text. */
 .ed-block { margin-top: clamp(2.5rem, 5vw, 4rem); }
 /* A sentence set large, in about five columns. */
-.ed-statement { max-width: 22ch; color: var(--ink); font-size: clamp(1.5rem, 1rem + 1.9vw, 2.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.ed-statement { max-width: 22ch; color: var(--ink); font-size: var(--type-title); font-weight: 300; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 /* The problem cards keep their own look; this only sets the gap above them. */
 .ed-section .track-wide.mt-14 { margin-top: clamp(2.5rem, 5vw, 4rem); }
 /* Personas, under the idea. */
 .ed-who { margin-top: clamp(3.5rem, 7vw, 6rem); }
 .ed-who__header { row-gap: .9rem; }
-.ed-who__title { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); }
-.ed-who__lede { max-width: 44ch; color: var(--muted); font-size: clamp(.98rem, 1.45vw, 1.125rem); line-height: 1.5; }
+.ed-who__title { font-size: var(--type-title); }
+.ed-who__lede { max-width: 44ch; color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
 .ed-who .sig-personas { margin-top: 2rem; }
 @media (min-width: 1024px) {
     .ed-section__title { grid-column: 1 / span 6; }
@@ -163,8 +163,8 @@
 .ed-ba__panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 @media (min-width: 768px) { .ed-ba__panes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ed-ba__frame { background: var(--ed-sign-black); }
-.ed-ba__text { display: grid; gap: .15rem; margin-top: .7rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
-.ed-ba__text strong { color: var(--ink); font-weight: 600; }
+.ed-ba__text { display: grid; gap: .15rem; margin-top: .7rem; color: var(--muted); font-size: var(--type-meta); line-height: 1.45; }
+.ed-ba__text strong { color: var(--ink); font-weight: 500; }
 .ed-ba .ed-cap { margin-top: 1.25rem; }
 /* Close crops of platform 3: each image is enlarged and placed by hand so the same
    part of the sign fills both panes. Change the two numbers to re-frame a crop. */
@@ -190,7 +190,7 @@
 .ed-chart__bar--existing { fill: var(--faint); }
 .ed-chart__bar--redesign { fill: var(--ink); }
 .ed-chart__value { fill: var(--ground); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.ed-chart__axis { margin-top: .6rem; color: var(--faint); font-size: .8rem; line-height: 1.45; }
+.ed-chart__axis { margin-top: .6rem; color: var(--faint); font-size: var(--type-meta); line-height: 1.45; }
 .ed-cap__text--wide { max-width: 60ch; }
 
 /* ---------- Journey: mosaic on wide screens, stacked list below ---------- */
@@ -214,10 +214,10 @@
 .ed-journey__inner { position: relative; display: block; width: 100%; overflow: hidden; }
 .ed-photo .ed-journey__img { display: block; width: 100%; height: auto; }
 .ed-journey__link { display: block; border-radius: 2px; }
-.ed-journey__caption { display: grid; justify-items: start; gap: .2rem; margin-top: .8rem; color: var(--muted); font-size: .875rem; line-height: 1.45; }
-.ed-journey__name { color: var(--ink); font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.ed-journey__caption { display: grid; justify-items: start; gap: .2rem; margin-top: .8rem; color: var(--muted); font-size: var(--type-meta); line-height: 1.45; }
+.ed-journey__name { color: var(--ink); font-size: var(--type-body); font-weight: 500; line-height: 1.3; }
 /* The step's number, quieter than its name. */
-.ed-journey__num { margin-right: .5em; color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ed-journey__num { margin-right: .5em; color: var(--faint); font-weight: 400; font-variant-numeric: tabular-nums; }
 .ed-journey__rail { display: none; }
 /* On a phone the tall ticket would fill the screen; cap it. */
 @media (max-width: 1023px) { .ed-journey__step--ticket .ed-journey__frame { max-width: 15rem; } }
@@ -241,24 +241,24 @@
     /* The line under the block: five stops, evenly spaced, each with its step's name. */
     .ed-journey__rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; margin-top: 3.5rem; border-top: 1px solid var(--rule); }
     .ed-journey__rail-stop { display: grid; justify-items: start; gap: .7rem; margin-top: -4.5px; }
-    .ed-journey__rail-name { color: var(--faint); font-size: .8rem; line-height: 1.3; white-space: nowrap; }
+    .ed-journey__rail-name { color: var(--faint); font-size: var(--type-meta); line-height: 1.3; white-space: nowrap; }
     .ed-journey__rail-stop:last-child { justify-items: end; }
 }
 
 /* ---------- System section ---------- */
-.ed-system__note { display: grid; gap: 1rem; max-width: 46ch; color: var(--muted); font-size: clamp(.98rem, 1.45vw, 1.125rem); line-height: 1.5; }
+.ed-system__note { display: grid; gap: 1rem; max-width: 46ch; color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
 @media (min-width: 1024px) { .ed-system__note { grid-column: 7 / -1; } }
 
 /* ---------- Closing ---------- */
 .ed-closing { row-gap: 1.5rem; }
-.ed-closing__limits { max-width: 44ch; color: var(--muted); font-size: clamp(.98rem, 1.45vw, 1.125rem); line-height: 1.5; }
+.ed-closing__limits { max-width: 44ch; color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
 /* "Go deeper": the supporting work, under its own hairline. */
 .ed-deeper { row-gap: .9rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: 1rem; border-top: 1px solid var(--rule); }
-.ed-deeper__title { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); }
-.ed-deeper__links { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); }
+.ed-deeper__title { font-size: var(--type-title); }
+.ed-deeper__links { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; font-size: var(--type-body); }
 /* Each link is at least 44px tall, so it is easy to tap. */
 .ed-deeper__links a { display: inline-flex; align-items: center; min-height: 44px; }
-.ed-foot { display: grid; justify-items: start; gap: .5rem; margin-top: clamp(4rem, 8vw, 6rem); padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--faint); font-size: .875rem; line-height: 1.5; }
+.ed-foot { display: grid; justify-items: start; gap: .5rem; margin-top: clamp(4rem, 8vw, 6rem); padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--faint); font-size: var(--type-meta); line-height: 1.5; }
 @media (min-width: 1024px) {
     .ed-closing__limits { grid-column: 7 / -1; align-self: end; }
     .ed-deeper__title { grid-column: 1 / span 6; }

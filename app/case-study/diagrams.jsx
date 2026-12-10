@@ -9,8 +9,8 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/rea
  * Ayushman's; only the drawing changed.
  */
 
-const small = { fontSize: '0.8rem', lineHeight: 1.35 }
-const eyebrow = { fontSize: '0.78rem', letterSpacing: '0.06em', textTransform: 'uppercase' }
+const small = { fontSize: 'var(--type-meta)', lineHeight: 1.35 }
+const eyebrow = { fontSize: 'var(--type-meta)' }
 
 /** Real messages from the threads, as the owner saw them. */
 export function Chat({ messages, reply }) {
@@ -76,7 +76,7 @@ export function Blueprint({ states }) {
               aria-pressed={which === k}
               onClick={() => setWhich(k)}
               className="rounded-full px-4 py-1.5 capitalize transition-colors duration-150"
-              style={{ fontSize: '0.9rem', background: which === k ? 'var(--ink)' : 'transparent', color: which === k ? 'var(--ground)' : 'var(--muted)' }}
+              style={{ fontSize: 'var(--type-meta)', background: which === k ? 'var(--ink)' : 'transparent', color: which === k ? 'var(--ground)' : 'var(--muted)' }}
             >
               {k}
             </button>
@@ -130,7 +130,7 @@ function Divider({ label }) {
   return (
     <div className="col-span-4 flex items-center gap-2 py-0.5">
       <span className="h-px flex-1" style={{ backgroundImage: 'linear-gradient(90deg, var(--faint) 50%, transparent 0)', backgroundSize: '6px 1px', opacity: 0.6 }} />
-      <span className="text-faint" style={{ fontSize: '0.78rem' }}>{label}</span>
+      <span className="text-faint" style={{ fontSize: 'var(--type-meta)' }}>{label}</span>
       <span className="h-px w-6" style={{ backgroundImage: 'linear-gradient(90deg, var(--faint) 50%, transparent 0)', backgroundSize: '6px 1px', opacity: 0.6 }} />
     </div>
   )
@@ -155,7 +155,7 @@ function Node({ children, strong, sub }) {
         border: `1px solid ${strong ? 'var(--ink)' : 'var(--rule)'}`,
         background: strong ? 'var(--ink)' : 'var(--ground)',
         color: strong ? 'var(--ground)' : 'var(--ink)',
-        fontSize: '0.92rem',
+        fontSize: 'var(--type-meta)',
         lineHeight: 1.3,
       }}
     >
@@ -190,7 +190,7 @@ export function Funnel() {
           <li className="list-none"><Down /></li>
           <li className="list-none">
             <div className="rounded-xl px-4 py-3" style={{ border: '1px solid var(--ink)', background: 'var(--ground)' }}>
-              <p className="text-center" style={{ color: 'var(--ink)', fontSize: '0.92rem' }}>Checkout</p>
+              <p className="text-center" style={{ color: 'var(--ink)', fontSize: 'var(--type-meta)' }}>Checkout</p>
               <ul className="mt-2 grid gap-1 p-0 sm:grid-cols-3">
                 {['Contact and address', 'Delivery or pickup', 'Kitchen notes'].map((t) => (
                   <li key={t} className="list-none text-center text-faint" style={small}>✓ {t}</li>
@@ -224,7 +224,7 @@ export function Backbone({ items }) {
       {items.map(([name, role, body, hot], i) => (
         <div key={name} className="contents">
           {i > 0 && (
-            <span aria-hidden="true" className="self-center text-center text-faint sm:px-1" style={{ fontSize: '1.1rem' }}>
+            <span aria-hidden="true" className="self-center text-center text-faint sm:px-1" style={{ fontSize: 'var(--type-body)' }}>
               <span className="sm:hidden">↓</span><span className="hidden sm:inline">→</span>
             </span>
           )}
@@ -236,8 +236,8 @@ export function Backbone({ items }) {
             }}
           >
             <p style={{ ...eyebrow, color: hot ? 'var(--telegram-text)' : 'var(--faint)' }}>{role}</p>
-            <p className="mt-2" style={{ color: 'var(--ink)', fontSize: '1.05rem', fontWeight: 500 }}>{name}</p>
-            <p className="text-faint mt-2" style={{ fontSize: '0.88rem', lineHeight: 1.45 }}>{body}</p>
+            <p className="mt-2" style={{ color: 'var(--ink)', fontSize: 'var(--type-body)', fontWeight: 500 }}>{name}</p>
+            <p className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>{body}</p>
           </div>
         </div>
       ))}
@@ -251,9 +251,9 @@ export function Outcomes({ items }) {
     <div className="track-wide grid grid-cols-2 gap-3 lg:grid-cols-4">
       {items.map(([label, before, after]) => (
         <div key={label} className="rounded-xl p-4 sm:p-5" style={{ border: '1px solid var(--rule)' }}>
-          <p className="text-faint tnum line-through" style={{ fontSize: '0.95rem', textDecorationColor: 'var(--faint)' }}>{before}</p>
-          <p className="tnum font-medium mt-1" style={{ color: 'var(--ink)', fontSize: '2.4rem', lineHeight: 1.05 }}>{after}</p>
-          <p className="text-faint mt-3" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{label}</p>
+          <p className="text-faint tnum line-through" style={{ fontSize: 'var(--type-meta)', textDecorationColor: 'var(--faint)' }}>{before}</p>
+          <p className="tnum font-light mt-1" style={{ color: 'var(--ink)', fontSize: 'var(--type-title)', lineHeight: 1.05 }}>{after}</p>
+          <p className="text-faint mt-3" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.4 }}>{label}</p>
         </div>
       ))}
     </div>
@@ -327,7 +327,7 @@ export function AssamMap() {
         ))}
         <span className="text-faint absolute left-[6%] top-[7%]" style={{ fontSize: '0.72rem', letterSpacing: '0.12em' }}>ASSAM</span>
       </div>
-      <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>
+      <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>
         About 213 km from Guwahati and 1,665 km from Delhi, in a straight line.
       </figcaption>
     </figure>
@@ -387,8 +387,8 @@ export function OrderRelay({ rows }) {
           <div key={row.title} className="mt-8 first:mt-0">
             <div className="mb-2 flex items-baseline justify-between gap-4">
               <p className="text-faint" style={eyebrow}>{row.title}</p>
-              <p className="headline tnum transition-opacity duration-500" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', lineHeight: 1, opacity: landed ? 1 : 0.15 }}>
-                {row.time}<span className="text-faint" style={{ fontSize: '0.9rem', fontFamily: 'var(--font-sans)' }}> per order</span>
+              <p className="headline tnum transition-opacity duration-500" style={{ fontSize: 'var(--type-title)', lineHeight: 1, opacity: landed ? 1 : 0.15 }}>
+                {row.time}<span className="text-faint" style={{ fontSize: 'var(--type-meta)', fontWeight: 400, fontFamily: 'var(--font-sans)' }}> per order</span>
               </p>
             </div>
             <ol className="flex flex-wrap items-stretch gap-1.5 p-0">

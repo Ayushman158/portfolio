@@ -6,8 +6,8 @@
  * reasons are Ayushman's own.
  */
 
-const small = { fontSize: '0.8rem', lineHeight: 1.35 }
-const eyebrow = { fontSize: '0.78rem', letterSpacing: '0.08em', textTransform: 'uppercase' }
+const small = { fontSize: 'var(--type-meta)', lineHeight: 1.35 }
+const eyebrow = { fontSize: 'var(--type-meta)' }
 
 /**
  * Artwork drawn on white. It stays on white in the dark theme too — the same
@@ -20,7 +20,7 @@ export function Plate({ src, alt, caption, w, h, track = 'track-wide', pad = 'p-
       <div className={`overflow-hidden rounded-xl ${pad}`} style={{ background: '#FFFFFF', border: '1px solid var(--rule)' }}>
         <img src={src} alt={alt} width={w} height={h} loading="lazy" className="mx-auto block h-auto w-full" />
       </div>
-      {caption && <figcaption className="text-faint mt-2" style={{ fontSize: '0.85rem', lineHeight: 1.45 }}>{caption}</figcaption>}
+      {caption && <figcaption className="text-faint mt-2" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.45 }}>{caption}</figcaption>}
     </figure>
   )
 }
@@ -83,9 +83,9 @@ export function Palette({ colours }) {
           <div className="p-3.5">
             <p className="flex items-baseline justify-between gap-2">
               <span style={{ color: 'var(--ink)' }}>{name}</span>
-              <span className="tnum text-faint" style={{ fontSize: '0.8rem' }}>{hex}</span>
+              <span className="tnum text-faint" style={{ fontSize: 'var(--type-meta)' }}>{hex}</span>
             </p>
-            <p className="text-faint mt-1.5" style={{ fontSize: '0.85rem', lineHeight: 1.4 }}>{reason}</p>
+            <p className="text-faint mt-1.5" style={{ fontSize: 'var(--type-meta)', lineHeight: 1.4 }}>{reason}</p>
           </div>
         </div>
       ))}
@@ -105,7 +105,7 @@ export function Onboarding({ before, after }) {
             <span
               className="rounded-lg px-2.5 py-1.5"
               style={{
-                fontSize: '0.85rem',
+                fontSize: 'var(--type-meta)',
                 border: `1px solid ${hot ? (strike ? 'var(--warm-b)' : '#2C5228') : 'var(--rule)'}`,
                 background: hot ? (strike ? 'color-mix(in srgb, var(--warm-a) 50%, transparent)' : 'color-mix(in srgb, #2C5228 10%, transparent)') : 'transparent',
                 color: 'var(--ink)',

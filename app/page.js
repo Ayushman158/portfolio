@@ -7,12 +7,14 @@ import SelectedWork from './components/shipped'
 import ListeningCorner from './components/listening-corner'
 import CraftBand from './components/exploration-band'
 import CheckerStrip from './components/checker-strip'
-import PhotoSlot from './components/photo-slot'
+import { HeroTitle, useHeroVariant } from './components/hero-variants'
 import PixelGlow from './components/pixel-glow'
 import SeatViewLink from './components/seat-view-link'
 
 export default function Home() {
   const reduceMotion = useReducedMotion()
+  // TRIAL: ?hero=1|2|3 swaps the hero's type treatment (hero-variants.jsx).
+  const heroV = useHeroVariant()
   // Coming back from a case study, the page is already here: a card is about
   // to shrink into place, and a page fading in underneath would swallow it.
   const [returning] = useState(() => typeof window !== 'undefined' && window.__caseReturn === true)
@@ -30,18 +32,9 @@ export default function Home() {
     <PixelGlow target=".photo-slot--hero" clear=".hero-title" clearText="#hero-copy .hero-title__text, #hero-copy .photo-slot--hero, #hero-copy .hero__intro a" />
     {/* data-wall: the home page is a cream wall the work hangs on (globals.css). */}
     <main data-wall className="measure min-h-screen pb-8 sm:pb-12">
-      <div className="hero track-wide">
+      <div className="hero track-wide" data-v={heroV}>
         <div id="hero-copy" className="hero__copy">
-          <h1 className="hero-title">
-            <span className="hero-title__line"><span className="hero-title__text">Designing experiences</span></span>{' '}
-            <span className="hero-title__line hero-title__line--photo">
-              <span className="hero-title__pair">
-                <span className="hero-title__text">with care</span>{' '}
-                <PhotoSlot className="photo-slot--hero" />
-              </span>{' '}
-              <span className="hero-title__text">and a little delight.</span>
-            </span>
-          </h1>
+          <HeroTitle v={heroV} />
           <div className="hero__intro flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link href="/about" className="prose-link">More about me</Link>
             <SeatViewLink />
