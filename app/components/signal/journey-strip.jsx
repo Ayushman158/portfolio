@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import FramedImage from './framed-image'
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useScroll, useTransform } from 'motion/react'
 
@@ -22,7 +23,7 @@ import { motion, useMotionValue, useScroll, useTransform } from 'motion/react'
  * (shown whole), or frame (the cell's shape) with focus (object-position) for a
  * crop, or frame + inner (the picture's own shape, centred in the cell on black)
  * for very wide artwork. enlarge: true opens the full image in a new tab }.
- * Pictures are shown as exported: no grain, no tint, no filter.
+ * Concept photos can use a calmRegion polygon in the frame to keep the sign in colour.
  */
 function Picture({ step }) {
   const sizes = step.area === 'ticket' ? '(min-width: 1024px) 400px, 240px' : '(min-width: 1024px) 420px, 100vw'
@@ -38,7 +39,7 @@ function Picture({ step }) {
   } else if (step.frame) {
     img = (
       <span className="ed-photo ed-photo--plain ed-journey__frame" style={{ aspectRatio: step.frame.replace('/', ' / ') }}>
-        <Image src={step.src} alt={step.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: step.focus || 'center' }} />
+        <FramedImage src={step.src} alt={step.alt} sizes={sizes} focus={step.focus} calmRegion={step.calmRegion} />
       </span>
     )
   } else {

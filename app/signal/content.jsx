@@ -239,24 +239,28 @@ const JOURNEY = [
   {
     name: 'Ticket scan', area: 'gate', enlarge: true, frame: '5/3', focus: '50% 88%',
     src: `${MOCKUP}/kashmere-gate-fare-gate-v2.webp`,
+    calmRegion: '18% 15%, 70% 13%, 86% 80%, 29% 88%',
     alt: 'Fare gate screen with a check mark and a violet Platform 5 badge.',
     caption: 'The gate confirms Platform 5 after the QR scan.',
   },
   {
     name: 'Fork sign', area: 'fork', enlarge: true, frame: '5/3',
     src: `${MOCKUP}/kashmere-gate-fork-approach.webp`,
+    calmRegion: '0 21%, 100% 21%, 100% 55.5%, 0 55.5%',
     alt: 'A close view of the proposed overhead fork sign at Kashmere Gate. The straight-ahead arrow serves platforms 1, 2 and 5, with Mandi House and Lajpat Nagar beside the violet 5.',
     caption: 'The overhead sign points straight ahead for Platform 5.',
   },
   {
     name: 'Platform', area: 'platform', enlarge: true, frame: '5/3',
     src: `${MOCKUP}/violet-line-platform.webp`,
+    calmRegion: '48.5% 8%, 64% 8%, 65% 94%, 48% 94%',
     alt: 'Platform 5 wayfinding totem beside a passing Delhi Metro train.',
     caption: 'The totem beside the track repeats platform 5.',
   },
   {
     name: 'Train', area: 'train', enlarge: true, frame: '5/3',
     src: `${MOCKUP}/violet-line-carriage.webp`,
+    calmRegion: '14.5% 12.5%, 92.5% 24%, 92.5% 47%, 14% 41%',
     alt: 'In-train display above the doors showing Mandi House next and which doors will open',
     caption: 'The display names the next stop and the door side.',
   },
@@ -270,6 +274,7 @@ function EdJourney() {
         <EditorialPhoto span={10} start={3} treatment="plain"
           sizes="(min-width: 1024px) 1040px, 100vw"
           src={`${MOCKUP}/ticket-to-gate-v2.webp`}
+          calmRegion="41% 22%, 87% 18%, 96% 66%, 49% 75%"
           alt="A rider holds a paper ticket marked Platform 5 beside a fare gate screen with the same number in violet."
           caption="The paper ticket and the gate screen give the rider the same platform number." />
       </div>
@@ -486,13 +491,13 @@ function EdChapterOne() {
         </div>
       </EdSection>
       </div>
-      {/* The concourse mockup: plain (no grain, no tint), no caption. It takes 10 of the
-          12 columns, centred: the file is only 1536px wide, so it is not stretched edge to edge. */}
+      {/* The concourse mockup takes 10 of the 12 columns, centred. */}
       <div className="ed-wrap">
         <div className="ed-grid ed-block">
           <EditorialPhoto span={10} start={2} treatment="plain" ratio="3/2"
             sizes="(min-width: 1024px) 1024px, 100vw"
             src={`${MOCKUP}/kashmere-gate-concourse.webp`}
+            calmRegion="7.9% 38.4%, 94.6% 25.8%, 94.6% 44.8%, 7.9% 53.1%"
             alt="Mockup of the full proposed wayfinding board suspended above the concourse, with platforms grouped by walking direction." />
         </div>
       </div>

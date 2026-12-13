@@ -47,6 +47,9 @@
 .ed-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.08) brightness(.98); }
 /* Artwork, mockups and AI concepts stay exactly as exported. */
 .ed-photo--plain img { filter: none; }
+/* Quiet the station surfaces while the sign matches the original concept art. */
+.ed-photo .ed-photo__context { filter: saturate(.26) contrast(.92); }
+.ed-photo .ed-photo__sign { filter: none; pointer-events: none; }
 .ed-photo::before { /* hairline frame, inside the image edge */
     content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
     box-shadow: inset 0 0 0 1px var(--ed-frame);

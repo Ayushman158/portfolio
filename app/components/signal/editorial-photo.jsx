@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import FramedImage from './framed-image'
 import { useEffect, useRef, useState } from 'react'
 import StatusBadge from './status-badge'
 
@@ -11,16 +11,16 @@ import StatusBadge from './status-badge'
  *   'photo'  a real field photo: slight desaturation, grain, vignette, and the
  *            navy tint when tone="navy". All of it is CSS; the file is untouched.
  *   'plain'  sign artwork, mockups and AI-generated concepts: frame, caption and
- *            badge only. Nothing is filtered, because legibility is what was
- *            tested, and an AI image must never be dressed up as a photograph.
- * An image badged `ai` is always plain, whatever is passed.
+ *            badge only. For concept images, calmRegion can keep the sign in
+ *            colour while toning down its surroundings.
+ * An image badged `ai` still uses the plain frame.
  *
  * `span` is how many of the 12 grid columns the image takes (8, 10 or 12) and
  * `start` is the column it begins on. `bleed` runs it to both window edges.
  * `focus` is the CSS object-position, for keeping the sign text inside the crop.
  */
 export default function EditorialPhoto({
-  src, alt, fig, caption, status,
+  src, alt, fig, caption, status, calmRegion,
   ratio = '3/2', bleed = false, tone = 'neutral', treatment = 'photo',
   span = 12, start, focus = 'center', priority = false, hero = false,
   sizes = '(min-width: 1280px) 1280px, 100vw',
@@ -57,8 +57,8 @@ export default function EditorialPhoto({
       style={start ? { '--ed-start': start } : undefined} {...(hero ? { 'data-case-hero': '' } : {})}>
       <div ref={frame} className={`ed-photo ${plain ? 'ed-photo--plain' : ''} ${!plain && tone === 'navy' ? 'navy' : ''}`}
         data-state={reveal} style={{ aspectRatio: ratio.replace('/', ' / ') }}>
-        <Image src={src} alt={alt} fill sizes={bleed ? '100vw' : sizes} priority={priority}
-          style={{ objectFit: 'cover', objectPosition: focus }} />
+        <FramedImage src={src} alt={alt} sizes={bleed ? '100vw' : sizes} priority={priority}
+          focus={focus} calmRegion={calmRegion} />
         {!plain && tone === 'navy' && <span className="tint" aria-hidden="true" />}
         {!plain && <span className="lift" aria-hidden="true" />}
         {!plain && <span className="grain" aria-hidden="true" />}
