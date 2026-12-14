@@ -19,6 +19,7 @@ export const SELECTED = [
     proof: 'Clients send what’s ready in a tap. The studio decides when a date moves, and both see why.',
     kind: 'Product design · Work in progress',
     href: '/client-commitment',
+    wide: true,
     shot: '/client-commitment/tile.jpg',
     width: 2400,
     height: 1350,

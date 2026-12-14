@@ -8,11 +8,9 @@ import StatusBar from './components/status-bar'
 import SmoothScroll from './components/smooth-scroll'
 import PageReveal from './components/page-reveal'
 
-// One positioning line, everywhere. It matches the home h1 and the Connect
-// section rather than offering a third phrasing to anyone reading the preview.
-const TITLE = 'Ayushman Bharadwaj — a designer who likes figuring things out'
-const DESCRIPTION =
-  'A designer who likes figuring things out, drawn to the space between people and technology. I take ideas from research through design to shipping.'
+const TITLE = 'Ayushman Bharadwaj — Interaction Design Portfolio'
+const DESCRIPTION = 'Designing experiences with care and a little delight. Selected work includes Signal, a Delhi Metro wayfinding study, and Trellis, a shared plan for creative projects.'
+const SHARE_IMAGE = { url: '/portfolio-share.jpg', width: 1200, height: 630, alt: 'Ayushman Bharadwaj’s portfolio. Designing experiences with care and a little delight, with previews of Signal and Trellis.' }
 
 export const metadata = {
   // Absolute base so social/OG images resolve against the live site rather than
@@ -25,9 +23,7 @@ export const metadata = {
     description: DESCRIPTION,
     url: '/',
     siteName: 'Ayushman Bharadwaj',
-    // The work, not the avatar: a card in the site's own palette carrying the
-    // one line the whole page is built to deliver.
-    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Ayushman Bharadwaj, a designer who likes figuring things out.' }],
+    images: [SHARE_IMAGE],
     locale: 'en_IN',
     type: 'website',
   },
@@ -35,7 +31,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og.jpg'],
+    images: [SHARE_IMAGE],
   },
 }
 
