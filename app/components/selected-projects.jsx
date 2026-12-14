@@ -1,21 +1,6 @@
 // Homepage order is also the order used in the layout comparison.
 export const SELECTED = [
   {
-    // Work in progress (Dec 2026). Leads the grid at his call: the newest
-    // work and the strongest interface. The card shows the case study's
-    // cloud-shader sky behind the screens (`tile`, client-commitment/case-tile.jsx).
-    name: 'Trellis',
-    summary: 'A shared plan that shows clients what’s due and studios what might move.',
-    proof: 'Clients send what’s ready in a tap. The studio decides when a date moves, and both see why.',
-    kind: 'Product design · Work in progress',
-    href: '/client-commitment',
-    shot: '/client-commitment/tile.jpg',
-    width: 2400,
-    height: 1350,
-    tile: 'client-commitment',
-    alt: 'The studio Overview on desktop next to two client phone screens: the plan due today, and a launch date being checked.',
-  },
-  {
     name: 'Signal',
     summary: 'One platform number, from the ticket to the train.',
     proof: 'In a photo test of the first sign, accuracy rose from 45% to 80%.',
@@ -27,6 +12,18 @@ export const SELECTED = [
     width: 2400,
     height: 1351,
     alt: 'Concept render of an overhead Delhi Metro fork sign with color-coded platform numbers and arrows for the three directions.',
+  },
+  {
+    name: 'Trellis',
+    summary: 'A shared plan that shows clients what’s due and studios what might move.',
+    proof: 'Clients send what’s ready in a tap. The studio decides when a date moves, and both see why.',
+    kind: 'Product design · Work in progress',
+    href: '/client-commitment',
+    shot: '/client-commitment/tile.jpg',
+    width: 2400,
+    height: 1350,
+    tile: 'client-commitment',
+    alt: 'The studio Overview on desktop next to two client phone screens: the plan due today, and a launch date being checked.',
   },
   {
     name: 'Kizuku',

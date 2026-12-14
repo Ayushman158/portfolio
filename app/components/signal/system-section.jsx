@@ -9,7 +9,7 @@ import EditorialPhoto from './editorial-photo'
  * The sheet is artwork, so it is shown exactly as exported: no crop, no filter.
  * Its 4/3 frame matches the file (1600 x 1200), so nothing is cut off.
  */
-export const SYSTEM_LEDE = 'The signs share one 1200-unit grid. Every shape is solid, nothing is thinner than 100 of the 1200 units, and corners turn at 45 degrees. Hindi and English are paired on every label.'
+export const SYSTEM_LEDE = 'The signs share one 1200-unit grid. Every shape is solid, and nothing is thinner than 100 of the 1200 units. Chamfered corners use 45° cuts. Hindi and English are paired on every label.'
 
 /*
  * Where the pictograms sit in the 1600 x 1200 sheet, measured from the file:

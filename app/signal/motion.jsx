@@ -157,7 +157,7 @@ export function LiveScreen({ cap }) {
 // This background is local, so the reader’s site-wide theme stays intact.
 export function SystemSection({ children }) {
   useEffect(() => {
-    // The wider Signal layout leaves room for ticks only in the fixed section guide.
+    // Keep labels off the wide layout until someone points to or focuses a tick.
     const root = document.documentElement
     root.setAttribute('data-sig-flow', '')
     return () => root.removeAttribute('data-sig-flow')

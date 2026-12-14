@@ -5,7 +5,7 @@
  * must match the evidence table: 48 to 91 and 39 to 60.
  */
 const GROUPS = [
-  { title: 'The sign names the rider’s stop', existing: 48, redesign: 91 },
+  { title: 'The sign names the commuter’s stop', existing: 48, redesign: 91 },
   { title: 'The sign does not name it', existing: 39, redesign: 60 },
 ]
 
@@ -20,7 +20,7 @@ const GROUP = TITLE + ROW * 2
 const PLOT = GROUP * GROUPS.length + GROUP_GAP * (GROUPS.length - 1)
 const AXIS = 26
 
-export const CHART_CAPTION = 'First-attempt platform accuracy by whether the sign named the rider’s own stop. Phone study, 84 riders; most rode weekly, 7 had ridden 1 to 5 times.'
+export const CHART_CAPTION = 'First-attempt platform accuracy by whether the sign named the commuter’s own stop. Phone study, 84 commuters; most rode weekly, 7 had ridden 1 to 5 times.'
 
 function Bar({ y, value, name, kind }) {
   return (
@@ -38,7 +38,7 @@ export default function ResultsChart() {
     <figure className="ed-fig ed-chart" data-reveal="">
       <svg className="ed-chart__svg" width="100%" height={PLOT + AXIS} role="img" aria-labelledby="ed-chart-title ed-chart-desc">
         <title id="ed-chart-title">First-attempt platform accuracy, existing sign against the first redesign</title>
-        <desc id="ed-chart-desc">When the sign named the rider’s stop, 48% with the existing sign and 91% with the first redesign. When it did not, 39% and 60%.</desc>
+        <desc id="ed-chart-desc">When the sign named the commuter’s stop, 48% with the existing sign and 91% with the first redesign. When it did not, 39% and 60%.</desc>
         {/* Guide lines at 0, 50 and 100 percent. */}
         {[0, 50, 100].map((t) => (
           <line key={t} x1={`${t}%`} x2={`${t}%`} y1="0" y2={PLOT} className="ed-chart__grid" />
@@ -57,7 +57,7 @@ export default function ResultsChart() {
           <text key={t} x={`${t}%`} y={PLOT + 20} textAnchor={anchor} className="ed-chart__tick">{t}%</text>
         ))}
       </svg>
-      <p className="ed-chart__axis">Across: share of riders who chose the right platform on the first attempt. Down: sign version.</p>
+      <p className="ed-chart__axis">Across: share of commuters who chose the right platform on the first attempt. Down: sign version.</p>
       <figcaption className="ed-cap">
         <span className="ed-cap__text ed-cap__text--wide">{CHART_CAPTION}</span>
       </figcaption>

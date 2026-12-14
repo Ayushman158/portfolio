@@ -126,7 +126,7 @@
 
 /* Result line: the numbers at display size, what they measure in small type beside them. */
 .ed-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.1rem; margin: 0; }
-.ed-result__figures { color: var(--ink); font-size: var(--type-display); font-weight: 300; line-height: .95; letter-spacing: -.045em; white-space: nowrap; }
+.ed-result__figures { color: var(--ink); font-size: clamp(2rem, 12cqi, 4.5rem); font-weight: 300; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
 .ed-result__arrow { display: inline-block; margin-inline: .16em; color: var(--accent); font-weight: 400; transform: translateY(-.04em); }
 .ed-result__caption { color: var(--faint); font-size: var(--type-meta); line-height: 1.45; }
 
@@ -141,25 +141,223 @@
 .ed-statement { max-width: 22ch; color: var(--ink); font-size: var(--type-title); font-weight: 300; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 /* The problem cards keep their own look; this only sets the gap above them. */
 .ed-section .track-wide.mt-14 { margin-top: clamp(2.5rem, 5vw, 4rem); }
-/* Personas, under the idea. */
-.ed-who { margin-top: clamp(3.5rem, 7vw, 6rem); }
-.ed-who__header { row-gap: .9rem; }
-.ed-who__title { font-size: var(--type-title); }
-.ed-who__lede { max-width: 44ch; color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
-.ed-who .sig-personas { margin-top: 2rem; }
 @media (min-width: 1024px) {
     .ed-section__title { grid-column: 1 / span 6; }
     .ed-section__lede { grid-column: 7 / -1; align-self: end; }
     .ed-statement { grid-column: 1 / span 6; }
-    .ed-who__title { grid-column: 1 / span 6; }
-    .ed-who__lede { grid-column: 7 / -1; align-self: end; }
 }
-/* Under the idea heading the pivot drops its own top rule: the section already has one. */
-.ed-section .sig-pivot { border-top: 0; border-bottom: 0; padding-top: clamp(1rem, 3vw, 2.5rem); }
-/* The idea section keeps one rule, at its top. Inside it, space does the separating:
-   no lines around the pivot, the "Who it's for" heading or the two personas. */
-.ed-who .sig-personas { border-bottom: 0; }
-.ed-who .sig-persona { border-top: 0; }
+/* Sign redesign and the view from the concourse. */
+#direction-signs .ed-section__title,
+#direction-signs .ed-section__lede { grid-column: 1 / -1; }
+#direction-signs .ed-section__lede { max-width: 62ch; margin: 0; }
+#direction-signs > .ed-block:first-of-type { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+.ed-sign-decisions {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--rule);
+}
+.ed-sign-decisions > div { min-width: 0; }
+.ed-sign-decisions__title { color: var(--ink); font-size: var(--type-body); font-weight: 600; }
+.ed-sign-decisions__intro {
+    margin: .4rem 0 1.2rem;
+    max-width: 57ch;
+    color: var(--muted);
+    font-size: var(--type-body);
+    line-height: 1.5;
+}
+.ed-sign-specimen {
+    display: flex;
+    align-items: center;
+    gap: clamp(.55rem, 1.6vw, 1.4rem);
+    padding: clamp(.8rem, 2vw, 1.5rem);
+    border: 1px solid var(--ed-frame);
+    border-radius: .25rem;
+    background: var(--ed-sign-black);
+    color: var(--ed-on-violet);
+    line-height: 1.15;
+}
+.ed-sign-specimen__arrow { width: clamp(1.4rem, 3.2vw, 2.75rem); flex: none; }
+.ed-sign-specimen__badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: clamp(2.3rem, 5.25vw, 4rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ed-violet);
+    font-size: clamp(1.5rem, 3.5vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1;
+}
+.ed-sign-specimen__stops {
+    display: grid;
+    gap: .16em;
+    min-width: 0;
+    font-size: clamp(.75rem, 1.55vw, 1.2rem);
+}
+.ed-sign-specimen__line { font-size: var(--type-meta); }
+.ed-sign-contrast { max-width: 38rem; margin-top: 1.5rem; }
+.ed-sign-contrast table { width: 100%; border-collapse: collapse; font-size: var(--type-meta); text-align: left; }
+.ed-sign-contrast caption { margin-bottom: .6rem; color: var(--ink); font-size: var(--type-body); font-weight: 600; text-align: left; }
+.ed-sign-contrast th, .ed-sign-contrast td { padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ed-sign-contrast thead th { color: var(--muted); font-weight: 500; }
+.ed-sign-contrast tbody th { font-weight: 600; }
+.ed-sign-contrast td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.ed-sign-decisions__source, .ed-vision__key {
+    color: var(--muted);
+    font-size: var(--type-meta);
+    line-height: 1.5;
+}
+.ed-sign-decisions__source { display: block; margin-top: .55rem; }
+.ed-vision__key dt { color: var(--ink); font-weight: 600; }
+.ed-sign-vision { max-width: 36rem; }
+.ed-vision {
+    padding: clamp(.65rem, 2vw, 1.15rem);
+    border: 1px solid var(--rule);
+    border-radius: .25rem;
+}
+.ed-vision svg { display: block; width: 100%; max-width: 27rem; margin-inline: auto; }
+.ed-vision__field { fill: var(--rule); stroke: var(--muted); stroke-opacity: .45; }
+.ed-vision__focus { fill: var(--ed-violet); fill-opacity: .48; }
+.ed-vision__sightline { stroke: var(--ink); stroke-opacity: .6; stroke-dasharray: 3 5; }
+.ed-vision__sign rect { fill: var(--ed-sign-black); stroke: var(--muted); }
+.ed-vision__sign path { fill: none; stroke: var(--ed-on-violet); stroke-width: 1.5; stroke-linecap: round; }
+.ed-vision__cue { fill: var(--ed-violet); }
+.ed-vision__number { fill: var(--ed-on-violet); font-size: 10px; font-weight: 700; }
+.ed-vision__person { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.ed-vision__head { fill: var(--ink); }
+.ed-vision__key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.ed-vision__key dt { display: flex; align-items: center; gap: .4rem; }
+.ed-vision__key i { flex: none; width: .65rem; aspect-ratio: 1; border: 1px solid var(--muted); background: var(--rule); }
+.ed-vision__key div + div i { border-color: var(--ed-violet); background: var(--ed-violet); }
+
+@media (min-width: 960px) {
+    .ed-sign-decisions { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+
+/* Audience context and the three touchpoints in the short case study. */
+#who .ed-section__lede { grid-column: 1 / -1; margin: 0; }
+.ed-who__facts { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.ed-who__stats { display: grid; gap: .75rem; }
+.ed-who__stats > div {
+    display: grid;
+    align-content: start;
+    gap: .35rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--raised);
+}
+.ed-who__stats dt { font-weight: 500; }
+.ed-who__stats dd { display: grid; gap: .5rem; margin: 0; }
+.ed-who__stats strong { font-size: var(--type-title); font-weight: 300; line-height: 1.1; letter-spacing: var(--track-title); }
+.ed-who__stats a { justify-self: start; }
+.ed-who__profiles { margin-top: clamp(2.25rem, 5vw, 3.75rem); }
+.ed-personas { display: grid; gap: 1rem; margin-top: .75rem; }
+.ed-persona { min-width: 0; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; }
+.ed-persona__identity {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 1rem clamp(1rem, 3vw, 1.75rem);
+    background: var(--raised);
+}
+.ed-persona__identity img { width: clamp(64px, 8vw, 100px); height: auto; flex: none; }
+.ed-persona__identity h3 { font-size: var(--type-title); margin-bottom: .25rem; }
+.ed-persona__details { display: grid; gap: 0 1.25rem; padding: 0 clamp(1rem, 3vw, 1.75rem) .65rem; }
+.ed-persona__details > div { padding-block: .65rem; border-top: 1px solid var(--rule); }
+.ed-persona__details dt { margin-bottom: .35rem; font-weight: 500; }
+.ed-persona__details dd { margin: 0; }
+.ed-persona__trip { grid-column: 1 / -1; }
+.ed-persona__details > .ed-persona__trip { border-top: 0; }
+.ed-persona__trip dd { display: flex; flex-wrap: wrap; gap: .15rem .5rem; font-size: var(--type-meta); font-weight: 600; }
+.ed-persona__connector { margin-inline-end: .5rem; color: var(--muted); }
+@media (min-width: 768px) { .ed-personas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .ed-persona__details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.sig-cue { width: min(100%, 50rem); margin: clamp(1.5rem, 4vw, 3rem) 0 0; }
+.sig-cue__stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5 / 3;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--raised);
+}
+.sig-cue__slide { position: absolute; inset: 0; opacity: 0; transition: opacity var(--duration-medium) var(--ease-out); }
+.sig-cue__slide[data-active="true"] { opacity: 1; }
+.sig-cue__slide .sig-cue__ticket {
+    width: auto;
+    height: 90%;
+    max-width: 90%;
+    margin: auto;
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+}
+.sig-cue__caption { margin-top: .75rem; }
+.sig-cue__controls,
+.sig-cue__steps { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+.sig-cue__controls { justify-content: space-between; margin-top: .25rem; }
+.sig-cue__controls button {
+    min-height: 44px;
+    padding-inline: .7rem;
+    border-radius: 4px;
+    color: var(--ink);
+    font-size: var(--type-meta);
+}
+.sig-cue__controls button:hover,
+.sig-cue__controls button[aria-pressed="true"] { background: var(--raised); }
+.sig-cue__controls button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--ed-violet); }
+.sig-cue__play { text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 640px) { .ed-who__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .sig-cue__slide { transition: none; } }
+
+/* Selected stops in the example, with the destination marked on the route. */
+.sig-mismatch {
+    max-width: 46rem;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: var(--raised);
+}
+.sig-mismatch__route { display: grid; margin-block: 1.4rem; }
+.sig-mismatch__route li { position: relative; padding: 0 0 1rem 1.35rem; }
+.sig-mismatch__route li:last-child { padding-bottom: 0; }
+.sig-mismatch__route li::before,
+.sig-mismatch__route li:not(:last-child)::after { content: ""; position: absolute; }
+.sig-mismatch__route li::before {
+    z-index: 1;
+    inset: .44rem auto auto 0;
+    width: .6rem;
+    height: .6rem;
+    border: 2px solid var(--ed-violet);
+    border-radius: 50%;
+    background: var(--raised);
+}
+.sig-mismatch__route li:nth-child(2)::before { background: var(--ed-violet); }
+.sig-mismatch__route li:not(:last-child)::after {
+    inset: .68rem auto auto calc(.3rem - 1px);
+    width: 2px;
+    height: 100%;
+    background: var(--ed-violet);
+}
+.sig-mismatch__route strong { font-weight: 500; }
+.sig-mismatch__route span { display: block; }
+@media (min-width: 640px) {
+    .sig-mismatch__route { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sig-mismatch__route li { padding: 1.1rem .65rem 0 0; }
+    .sig-mismatch__route li::before { top: 0; }
+    .sig-mismatch__route li:not(:last-child)::after {
+        inset: calc(.3rem - 1px) auto auto .3rem;
+        width: 100%;
+        height: 2px;
+    }
+}
 
 /* ---------- Before and after ---------- */
 /* Two panes of one ratio, side by side from tablet width up, stacked on a phone. */
@@ -174,13 +372,27 @@
 .ed-photo .ed-ba__crop { position: absolute; left: 0; max-width: none; height: auto; object-fit: fill; }
 .ed-photo .ed-ba__crop--existing { width: 226%; top: -76%; }
 .ed-photo .ed-ba__crop--proposal { width: 381%; top: 50%; translate: 0 -50%; }
+.ed-sign-annotation { position: absolute; inset: 0; color: var(--ed-on-violet); pointer-events: none; }
+.ed-sign-annotation svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ed-sign-annotation path { fill: none; stroke: currentColor; stroke-width: 1; }
+.ed-sign-annotation span {
+    position: absolute;
+    bottom: 4%;
+    font-size: clamp(.67rem, 1.35vw, var(--type-meta));
+    font-weight: 600;
+    line-height: 1.2;
+}
+.ed-sign-annotation__arrow { left: 4%; }
+.ed-sign-annotation__badge { left: 35%; }
 
 /* ---------- Result row: the claim on the left, the chart on the right ---------- */
-.ed-result-row { row-gap: 2.5rem; }
-.ed-result-row__claim { display: grid; gap: 1.5rem; align-content: start; }
+.ed-result-row { grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+.ed-result-header { container-type: inline-size; }
+.ed-result-row__claim { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.ed-result-row__claim .ed-statement { font-size: var(--type-body); line-height: 1.55; max-width: 44ch; }
 @media (min-width: 1024px) {
-    .ed-result-row__claim { grid-column: 1 / span 5; }
-    .ed-result-row__chart { grid-column: 7 / -1; }
+    .ed-result-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .ed-result-row > * { grid-column: auto; }
 }
 
 /* ---------- Results chart ---------- */
@@ -190,7 +402,7 @@
 .ed-chart__label { fill: var(--muted); font-size: 13px; }
 .ed-chart__tick { fill: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
 /* The existing sign is the quieter bar; the redesign is full ink. Both carry their name. */
-.ed-chart__bar--existing { fill: var(--faint); }
+.ed-chart__bar--existing { fill: color-mix(in srgb, var(--ink) 64%, var(--ground)); }
 .ed-chart__bar--redesign { fill: var(--ink); }
 .ed-chart__value { fill: var(--ground); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ed-chart__axis { margin-top: .6rem; color: var(--faint); font-size: var(--type-meta); line-height: 1.45; }

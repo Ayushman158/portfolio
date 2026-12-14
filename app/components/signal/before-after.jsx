@@ -6,7 +6,7 @@ import StatusBadge from './status-badge'
  * Both panes share one ratio, and neither is filtered: a fair comparison needs
  * the two pictures treated the same, and sign artwork is never filtered.
  *
- * Each pane is { src, alt, title, note, status?, focus?, crop? }.
+ * Each pane is { src, alt, title, note, status?, focus?, crop?, annotation? }.
  *   focus  CSS object-position, when the picture simply fills the pane
  *   crop   a class that positions a zoomed image by hand (used for the close
  *          crops of platform 3), with the image's own width and height
@@ -19,6 +19,7 @@ function Pane({ pane, ratio, sizes }) {
           ? <img src={pane.src} alt={pane.alt} width={pane.width} height={pane.height} loading="lazy" className={`ed-ba__crop ${pane.crop}`} />
           : <Image src={pane.src} alt={pane.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: pane.focus || 'center' }} />}
         {pane.status && <StatusBadge variant={pane.status} className="ed-photo__badge" />}
+        {pane.annotation}
       </div>
       <p className="ed-ba__text"><strong>{pane.title}</strong>{pane.note && <span>{pane.note}</span>}</p>
     </div>

@@ -52,37 +52,18 @@ export function Collage() {
   )
 }
 
-/* The two problems: a sign the rider can't read, and no help once they're lost. */
 export function Mismatch() {
   return (
-    <div className="track-wide mt-14 space-y-3" style={{ fontFamily: SIGN_FONT }}>
-    <div className="grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
-      <div className="rounded-xl p-6 sm:p-8" style={{ background: '#fbfbf8', color: ON_DARK }}>
-        <Label className="!text-[#5c5c5c]">What the rider knows</Label>
-        <p className="mt-6" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 700, lineHeight: 1.1 }}>Lajpat Nagar</p>
-        <p className="mt-2" style={{ color: '#5c5c5c' }}>The place they’re going</p>
-      </div>
-      <div className="grid place-items-center py-2 text-faint" aria-hidden="true" style={{ fontSize: '2rem' }}>≠</div>
-      <div className="rounded-xl p-6 sm:p-8" style={{ background: PANEL, color: '#fbfbf8' }}>
-        <Label className="!text-[#c9cff0]">What the sign says</Label>
-        <p className="mt-6" style={{ fontSize: 'clamp(1.4rem, 3vw, 2.1rem)', fontWeight: 700, lineHeight: 1.15 }}>Towards Raja Nahar Singh (Ballabhgarh)</p>
-        <p className="mt-2" style={{ color: '#c9cff0' }}>The last station of the line</p>
-      </div>
-    </div>
-      <div className="grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
-        <div className="rounded-xl p-6 sm:p-8" style={{ background: '#fbfbf8', color: ON_DARK }}>
-          <Label className="!text-[#5c5c5c]">When a new rider is lost</Label>
-          <p className="mt-6" style={{ fontSize: 'clamp(1.4rem, 3vw, 2.1rem)', fontWeight: 700, lineHeight: 1.15 }}>“Which way now?”</p>
-          <p className="mt-2" style={{ color: '#5c5c5c' }}>Inside the station, below ground</p>
-        </div>
-        <div className="grid place-items-center py-2 text-faint" aria-hidden="true" style={{ fontSize: '2rem' }}>≠</div>
-        <div className="rounded-xl p-6 sm:p-8" style={{ background: PANEL, color: '#fbfbf8' }}>
-          <Label className="!text-[#c9cff0]">What there is to help</Label>
-          <p className="mt-6" style={{ fontSize: 'clamp(1.4rem, 3vw, 2.1rem)', fontWeight: 700, lineHeight: 1.15 }}>No signal for a map</p>
-          <p className="mt-2" style={{ color: '#c9cff0' }}>And the sign above is the one that confused them</p>
-        </div>
-      </div>
-    </div>
+    <figure className="sig-mismatch">
+      <p className="type-meta">Direction shown on the sign</p>
+      <p className="mt-1 font-medium">Towards Raja Nahar Singh (Ballabhgarh)</p>
+      <ol className="sig-mismatch__route" aria-label="Selected Violet Line stops in travel order">
+        <li><strong>Kashmere Gate</strong><span className="type-meta">You are here</span></li>
+        <li><strong>Lajpat Nagar</strong><span className="type-meta">Your stop</span></li>
+        <li><strong>Raja Nahar Singh</strong><span className="type-meta">Last stop</span></li>
+      </ol>
+      <figcaption className="type-meta">Lajpat Nagar is on this route, but its name doesn’t appear in the direction label.</figcaption>
+    </figure>
   )
 }
 
@@ -104,7 +85,7 @@ export function KeyDiagram() {
         </span>
       </div>
       <ol className="mt-4 grid grid-cols-3 gap-3">
-        {[['The number', 'The platform, carried from the ticket to the train'], ['The colour', 'The badge is the line’s colour'], ['The name', 'Two stations riders travel to']].map(([t, d], i) => (
+        {[['The number', 'The platform, carried from the ticket to the train'], ['The colour', 'The badge is the line’s colour'], ['The name', 'Two stations commuters travel to']].map(([t, d], i) => (
           <li key={t} className="border-t border-rule pt-3">
             <Label>{String(i + 1).padStart(2, '0')} · {t}</Label>
             <p className="text-ink mt-1" style={{ fontSize: '0.9rem', lineHeight: 1.4 }}>{d}</p>
@@ -138,7 +119,7 @@ export function ColourVision() {
           </div>
         ))}
       </div>
-      <figcaption className="text-faint mt-3" style={{ fontSize: '0.82rem' }}>Colours merge for some riders; the shapes and letters never do.<Ref n={1} /></figcaption>
+      <figcaption className="text-faint mt-3" style={{ fontSize: '0.82rem' }}>Colours merge for some commuters; the shapes and letters never do.<Ref n={1} /></figcaption>
     </figure>
   )
 }
@@ -165,7 +146,7 @@ const Badge = ({ x, y, s, c, n, dark }) => (
 /*
  * The sign family to scale, in elevation (after sign-family sheets such as Urbanite's
  * modular sign family). 1 unit = 10 mm. Sign sizes are the artwork's; mounting heights are
- * proposals, to be measured at Kashmere Gate. The rider is 1650 mm, for scale.
+ * proposals, to be measured at Kashmere Gate. The commuter is 1650 mm, for scale.
  */
 export function SignFamily() {
   const F = 330 // floor line: y of 0 mm
@@ -183,7 +164,7 @@ export function SignFamily() {
   return (
     <figure className="track-wide mt-10 overflow-x-auto">
       <svg viewBox="-34 -6 940 380" className="block w-full min-w-[46rem] text-faint" role="img" style={{ fontFamily: SIGN_FONT }}
-        aria-label="The sign family to scale beside a 1650 mm rider: an A3 QR board at the counter, at eye height, a 600 by 2000 mm platform totem, a 1600 by 300 mm walkway sign and a 2400 by 300 mm fork sign, both hung with their underside at a proposed 2500 mm.">
+        aria-label="The sign family to scale beside a 1650 mm commuter: an A3 QR board at the counter, at eye height, a 600 by 2000 mm platform totem, a 1600 by 300 mm walkway sign and a 2400 by 300 mm fork sign, both hung with their underside at a proposed 2500 mm.">
         {/* height grid */}
         {grid.map((mm) => (
           <g key={mm}>
@@ -195,7 +176,7 @@ export function SignFamily() {
         <line x1="0" x2="900" y1="0" y2="0" stroke="currentColor" strokeWidth="0.8" />
         <rect x="0" y={F} width="900" height="4" fill="currentColor" opacity="0.5" />
 
-        {/* rider, 1650 mm */}
+        {/* commuter, 1650 mm */}
         <g fill="currentColor" opacity="0.45">
           <circle cx="52" cy={y(1540)} r="11" />
           <rect x="40" y={y(1410)} width="24" height="58" rx="10" />
@@ -204,7 +185,7 @@ export function SignFamily() {
           <rect x="32" y={y(1395)} width="9" height="56" rx="4.5" />
           <rect x="63" y={y(1395)} width="9" height="56" rx="4.5" />
         </g>
-        {label(30, 50, 'Rider', '1650 mm, for scale')}
+        {label(30, 50, 'Commuter', '1650 mm, for scale')}
 
         {/* QR board on a pillar by the counter, centred at eye height */}
         <rect x="124" y="0" width="56" height={F} fill="currentColor" opacity="0.12" />
@@ -318,7 +299,7 @@ function SignRow({ id, blur = {} }) {
 }
 
 /*
- * What a rider can read on the way to the fork. Reading distance from cap height, using a
+ * What a commuter can read on the way to the fork. Reading distance from cap height, using a
  * rule of thumb (to be measured on site): the number and arrow decide from across the hall,
  * the names confirm the direction, the line name is for the last few metres.
  */
@@ -341,7 +322,7 @@ export function ReadingDistance() {
     <div className="track-wide mt-10">
       <div className="overflow-x-auto">
         <svg viewBox="-20 0 920 190" className="block w-full min-w-[40rem] text-faint" role="img" style={{ fontFamily: SIGN_FONT }}
-          aria-label="Distance from the sign, 0 to 45 metres. The arrow and number read from 16 to 42 metres, the station names from 9 to 24 metres, the line name from 4 to 10 metres. Riders stand at 40, 20 and 8 metres.">
+          aria-label="Distance from the sign, 0 to 45 metres. The arrow and number read from 16 to 42 metres, the station names from 9 to 24 metres, the line name from 4 to 10 metres. Commuters stand at 40, 20 and 8 metres.">
           {/* the sign, hung at the left */}
           <line x1={x(0)} x2={x(0)} y1="0" y2="96" stroke="currentColor" strokeWidth="1" />
           <rect x={x(0) - 6} y="96" width="12" height="10" rx="1.5" fill="#1f2a6b" />
@@ -356,7 +337,7 @@ export function ReadingDistance() {
               <text x={x(hi) + 6} y={19 + i * 26} fontSize="7.5" fill="currentColor" className="tnum">{lo}–{hi} m</text>
             </g>
           ))}
-          {/* riders and their sight lines */}
+          {/* commuters and their sight lines */}
           {views.map(([m]) => <line key={m} x1={x(m)} x2={x(m)} y1="6" y2="108" stroke="var(--ink)" strokeWidth="0.6" strokeDasharray="2 2.5" />)}
           {views.map(([m]) => rider(m))}
           {/* floor and distance scale */}
@@ -392,7 +373,7 @@ export function Principles() {
     <div className="mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-6 sm:grid-cols-3">
       {[
         ['Number first', 'The platform number is the largest thing everywhere.'],
-        ['Real stations', 'Each direction names two stations riders go to.'],
+        ['Real stations', 'Each direction names two stations commuters go to.'],
         ['Never colour alone', 'Every colour carries a number, a name and a shape.'],
       ].map(([t, d]) => (
         <div key={t}>
@@ -563,11 +544,11 @@ export function BeforeAfter() {
   )
 }
 
-/* One trip, step by step: what a new rider had to go on, and what they have now. */
+/* One trip, step by step: what a new commuter had to go on, and what they have now. */
 const JOURNEY = [
   ['Customer care', 'Which way to my train?', 'A map app, if there’s signal', 'A QR board at the counter opens Saathi; the route stays on the phone', 'Built · untested'],
   ['Ticket counter', 'Where do I go after the gates?', 'The fare printed largest', 'The ticket prints platform 5 · Violet Line', 'Built · 1 tester'],
-  ['The fork', 'Which of three platforms?', 'One arrow, last stations only', 'One row per platform: Mandi House · Lajpat Nagar', 'Tested with 84 riders'],
+  ['The fork', 'Which of three platforms?', 'One arrow, last stations only', 'One row per platform: Mandi House · Lajpat Nagar', 'Tested with 84 commuters'],
   ['Top of the stairs', 'Is this my side?', 'The last station again, nothing to confirm it', 'The same violet 5 confirms it', 'Same key as the fork'],
   ['On the train', 'When do I get off?', 'Count the stations yourself', 'Saathi lists every stop, to match the light strip above the doors', 'Built · untested'],
   ['Exit', 'Which gate?', 'Guess', 'Gate 5, nearest the market', 'Built · untested'],
@@ -593,7 +574,7 @@ export function Journey() {
           )
         })}
       </ol>
-      <p className="text-faint mt-8" style={{ fontSize: '0.82rem' }}>One trip, Kashmere Gate to Lajpat Nagar Central Market, drawn as a concept storyboard. On this trip, only the fork sign has been tested with riders so far.</p>
+      <p className="text-faint mt-8" style={{ fontSize: '0.82rem' }}>One trip, Kashmere Gate to Lajpat Nagar Central Market, drawn as a concept storyboard. On this trip, only the fork sign has been tested with commuters so far.</p>
     </div>
   )
 }
