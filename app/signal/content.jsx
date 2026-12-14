@@ -580,6 +580,7 @@ function EdChapterOne() {
         lede="With the blue sign, 60% chose the right platform on their first try when their stop wasn’t listed. That gap still needs testing. The dark sign focuses on making the direction and platform easier to spot.">
         <div className="ed-block">
           <BeforeAfter ratio="16/9" label="Platform 3 on the existing sign and on the proposed sign"
+            caption="I removed the box around the arrow to make the two cues distinct. The arrow shows which way to walk, and the badge tells commuters which platform to follow."
             before={{
               src: `${W}/kg-today.jpg`, width: 1250, height: 780, crop: 'ed-ba__crop--existing',
               alt: 'Platform 3 points up-left and reads Towards Rithala in Hindi and English.',
@@ -592,9 +593,9 @@ function EdChapterOne() {
               annotation: (
                 <div className="ed-sign-annotation">
                   <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M13 66V84M38 77V84" vectorEffect="non-scaling-stroke" />
+                    <path d="M13 66V78M38 77V84" vectorEffect="non-scaling-stroke" />
                   </svg>
-                  <span className="ed-sign-annotation__arrow">Larger arrow</span>
+                  <span className="ed-sign-annotation__arrow">Unboxed direction arrow</span>
                   <span className="ed-sign-annotation__badge">Filled platform badge</span>
                 </div>
               ),

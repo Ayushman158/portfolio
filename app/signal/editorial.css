@@ -382,7 +382,7 @@
     font-weight: 600;
     line-height: 1.2;
 }
-.ed-sign-annotation__arrow { left: 4%; }
+.ed-sign-annotation__arrow { left: 4%; max-width: 29%; }
 .ed-sign-annotation__badge { left: 35%; }
 
 /* ---------- Result row: the claim on the left, the chart on the right ---------- */
