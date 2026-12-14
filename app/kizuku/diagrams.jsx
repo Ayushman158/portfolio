@@ -81,7 +81,7 @@ export function Palette({ colours }) {
         <div key={name} className="overflow-hidden rounded-xl" style={{ border: '1px solid var(--rule)' }}>
           <div className="h-16 sm:h-20" style={{ background: hex }} />
           <div className="p-3.5">
-            <p className="flex items-baseline justify-between gap-2">
+            <p className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
               <span style={{ color: 'var(--ink)' }}>{name}</span>
               <span className="tnum text-faint" style={{ fontSize: 'var(--type-meta)' }}>{hex}</span>
             </p>

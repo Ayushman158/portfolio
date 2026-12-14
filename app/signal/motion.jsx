@@ -239,14 +239,14 @@ export function OutOf100({ before, after }) {
   const done = b === after
   const big = { fontSize: 'clamp(2.6rem, 5vw, 3.8rem)', lineHeight: 1 }
   return (
-    <div ref={ref} className="mt-6">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-4 sm:gap-8" style={{ maxWidth: '38rem' }}>
+    <div ref={ref} className="sig-dot-study mt-6">
+      <div className="sig-dot-study__comparison">
         <figure className="min-w-0">
           <p className="mb-3 text-faint" style={{ fontSize: '0.92rem' }}>Today’s sign</p>
           <DotGrid shown={a} base={before} total={before} label="today’s sign" />
           <p className="mt-3"><span className="headline tnum" style={big}>{a}</span><span className="text-faint"> of 100</span></p>
         </figure>
-        <p aria-hidden="true" className="mb-10 text-center text-faint transition-opacity duration-500" style={{ opacity: done ? 1 : 0, fontSize: '0.95rem', lineHeight: 1.2 }}>
+        <p aria-hidden="true" className="sig-dot-study__gain text-faint transition-opacity duration-500" style={{ opacity: done ? 1 : 0, fontSize: '0.95rem', lineHeight: 1.2 }}>
           →<br /><span style={{ color: 'var(--signal-text)' }}>+{after - before}</span><br />points
         </p>
         <figure className="min-w-0">

@@ -119,7 +119,7 @@ export default function About() {
   })
 
   return (
-    <main className="measure min-h-screen pb-28 pt-20 sm:pt-28 lg:pt-36">
+    <main className="portfolio-frame min-h-screen pb-28 pt-20 sm:pt-28 lg:pt-36">
       <div className="track-wide flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
         <motion.div {...rise(0.06)} className="min-w-0 flex-1 space-y-5 [&>*]:max-w-[38rem]">
           <h1 className="display">About</h1>

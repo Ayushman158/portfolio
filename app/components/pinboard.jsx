@@ -11,10 +11,10 @@ import styles from './pinboard.module.css'
  * can be dragged around, and "tidy up" puts them back. Videos play while they
  * are on screen; under Reduced Motion they rest on their posters.
  *
- * `kind`: 'page' opens a page of this site, 'static' a static page of this site
- * (a plain link), 'out' another site in a new tab.
+ * `kind`: 'page' opens a page of this site, 'out' another site in a new tab.
  */
 export const PIECES = [
+  { title: 'Creative Juice', note: 'motion studies · React components', video: '/creative-juice/pitaya.mp4', poster: '/creative-juice/pitaya.webp', href: '/creative-juice', kind: 'page', tilt: 0, lift: 0, tape: 'a' },
   { title: 'Calendar Timeline', note: 'motion experiment · DialKit', video: '/calendar-timeline/loop.mp4', poster: '/calendar-timeline/poster.jpg', href: '/calendar-timeline', kind: 'page', tilt: -1, lift: 0, tape: 'b' },
   // The hand on camera (MediaPipe skeleton) inset over the pond it moves: cut
   // from the reel (~/Desktop/Koi_Wishing_Pond_Reel.mp4, 19.5–26s).
@@ -25,7 +25,6 @@ export const PIECES = [
   // the stage from it. Live on Netlify, so it opens in a new tab.
   { title: 'Seat View', note: "experiment · three.js · Guns N' Roses", video: '/seat-view/loop.mp4', poster: '/seat-view/poster.jpg', href: 'https://gnr-stadium-seat-view.netlify.app', kind: 'out', tilt: 2, lift: 26, tape: 'a' },
   { title: 'Gone or Still Here?', note: 'experiment · Teachable Machine', img: '/gone/home.jpg', href: '/gone-or-still-here', kind: 'page', tilt: 2, lift: -8, tape: 'b' },
-  { title: 'Choose Assam', note: 'campaign · Tata Tea Premium', img: '/choose-assam/card.jpg', href: '/choose-assam', kind: 'static', tilt: -2.5, lift: 30, tape: 'a' },
   { title: 'Banyan Tree', note: 'client work · himanshugarg.in', img: '/shipped/banyan.jpg', href: '/banyan', kind: 'page', tilt: 1.5, lift: 4, tape: 'c' },
 ]
 
@@ -143,7 +142,6 @@ export default function Pinboard({ only, cols = 3, showHint = false }) {
               data-dragging={drag.current?.title === p.title || undefined}
             >
               {p.kind === 'page' && <Link href={p.href} {...common}>{inner}</Link>}
-              {p.kind === 'static' && <a href={p.href} {...common}>{inner}</a>}
               {p.kind === 'out' && <a href={p.href} target="_blank" rel="noopener noreferrer" {...common}>{inner}</a>}
             </li>
           )

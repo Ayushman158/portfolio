@@ -22,6 +22,16 @@
 }
 .band[data-dragging] { cursor: grabbing; }
 
+/* Reserve the tighter homepage spacing before the canvas measures the band. */
+.band[data-compact] {
+  --top: 48px;
+  --bottom: 24px;
+  height: calc(min(var(--card-h), 52.25vw) + var(--top) + var(--bottom));
+}
+@media (max-width: 699px) {
+  .band[data-compact] { --top: 24px; --bottom: 16px; }
+}
+
 /* Optional: both the canvas and the plain row dissolve into the wall at the sides. */
 .canvas, .row {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--dissolve), #000 calc(100% - var(--dissolve)), transparent);
@@ -106,7 +116,7 @@
   object-fit: cover;
   pointer-events: none;
 }
-/* Caption text, shared by the cursor caption and the phone caption. */
+/* The centered photo's caption. */
 .title {
   display: block;
   font-weight: 400;
@@ -118,14 +128,36 @@
 .note {
   display: block;
   margin-top: .15rem;
+  text-wrap: balance;
   font-size: var(--text-meta);
   color: var(--faint);
 }
 
-/* Phones and touch screens: no hover, so the photo in the middle is named
-   under the band instead. */
-.centreCap { display: none; margin-top: .25rem; text-align: center; }
-@media (hover: none) { .centreCap { display: block; } }
+.controls {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, 16rem) minmax(44px, 1fr);
+  align-items: center;
+  gap: .5rem;
+  margin-top: .25rem;
+}
+.centreCap { grid-column: 2; text-align: center; }
+.playback {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.playback svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--ground);
+}
+.playback:hover svg { border-color: var(--faint); }
+.playback:focus-visible { outline: 2px solid var(--ink); }
 
 /* The hover pill beside the cursor: small, dark, one line. Placed from JS;
    fades in quickly. */

@@ -7,7 +7,7 @@ export default function ResultLine({ from = '45%', to = '80%', caption = 'First-
   return (
     <p className="ed-result">
       <span className="ed-result__figures tnum">
-        <span aria-hidden="true">{from}<span className="ed-result__arrow">→</span>{to}</span>
+        <span aria-hidden="true">{from}<span className="ed-result__arrow">→</span><wbr />{to}</span>
         <span className="sr-only">{from} to {to}</span>
       </span>
       <span className="ed-result__caption">{caption}</span>

@@ -20,13 +20,12 @@
     --ed-grid-line: rgb(255 255 255 / .5);     /* the pictogram grid, over the black sheet */
     --ed-grid-box: #ffc400;                  /* the 1200-unit box around each pictogram (the sign system's yellow) */
     --ed-sign-black: #141414;                /* behind the close crop of the black sign */
-    --ed-edge: clamp(2rem, 7vw, 6rem);       /* the page's side margins, both together */
 }
 
-/* ---------- The 12-column grid ---------- */
-/* Max width 1280, 24px gutters. Text sits in 4 to 5 columns; images take 8, 10 or 12. */
-.ed-wrap { width: min(1280px, calc(100% - var(--ed-edge))); margin-inline: auto; }
-.ed-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+/* Signal uses the portfolio frame. Long text stays in its own reading measure. */
+.sig-page :where(p, h1, h2, dd, figcaption) { overflow-wrap: anywhere; }
+.ed-wrap { width: var(--layout-frame); margin-inline: auto; }
+.ed-grid { display: grid; grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); column-gap: var(--layout-gutter); }
 .ed-grid > * { grid-column: 1 / -1; min-width: 0; }
 
 
@@ -82,7 +81,7 @@
 }
 
 /* Caption: "Fig. 1", then one plain sentence. Below the image by default. */
-.ed-cap { display: grid; gap: .3rem; margin-top: .7rem; }
+.ed-cap { display: grid; gap: .3rem; margin-top: var(--layout-caption-gap); }
 .ed-cap__fig { color: var(--faint); font-size: var(--type-meta); line-height: 1.4; font-variant-numeric: tabular-nums; }
 .ed-cap__text { color: var(--muted); font-size: var(--type-meta); line-height: 1.45; max-width: 34ch; }
 
@@ -91,8 +90,8 @@
 .ed-fig--bleed { width: 100%; }
 .ed-fig--bleed .ed-photo { border-radius: 0; }
 /* The badge lines up with the page's left edge, not the window's. */
-.ed-fig--bleed .ed-photo__badge { top: 16px; left: max(12px, calc((100% - min(1280px, 100% - var(--ed-edge))) / 2)); }
-.ed-fig--bleed .ed-cap { width: min(1280px, calc(100% - var(--ed-edge))); margin-inline: auto; }
+.ed-fig--bleed .ed-photo__badge { top: 16px; left: max(12px, calc((100% - var(--layout-frame)) / 2)); }
+.ed-fig--bleed .ed-cap { width: var(--layout-frame); margin-inline: auto; }
 
 /* Desktop: images take 8 or 10 columns and the caption moves into the margin beside them. */
 @media (min-width: 1024px) {
@@ -126,21 +125,21 @@
 
 /* Result line: the numbers at display size, what they measure in small type beside them. */
 .ed-result { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.1rem; margin: 0; }
-.ed-result__figures { color: var(--ink); font-size: clamp(2rem, 12cqi, 4.5rem); font-weight: 300; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.ed-result__figures { color: var(--ink); font-size: clamp(2rem, 12cqi, 4.5rem); font-weight: 300; line-height: 1; letter-spacing: -.045em; }
 .ed-result__arrow { display: inline-block; margin-inline: .16em; color: var(--accent); font-weight: 400; transform: translateY(-.04em); }
 .ed-result__caption { color: var(--faint); font-size: var(--type-meta); line-height: 1.45; }
 
 /* ---------- Sections ---------- */
 /* A hairline above every section; the title sits left, its lede on the right half. */
-.ed-section { padding-top: clamp(4.5rem, 9vw, 8rem); }
+.ed-section { padding-top: var(--layout-section-gap); }
 .ed-section__header { row-gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .ed-section__lede { max-width: 44ch; color: var(--muted); font-size: var(--type-body); line-height: 1.5; }
 /* A block inside a section: an image, or a line of large text. */
-.ed-block { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ed-block { margin-top: var(--layout-block-gap); }
 /* A sentence set large, in about five columns. */
 .ed-statement { max-width: 22ch; color: var(--ink); font-size: var(--type-title); font-weight: 300; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
 /* The problem cards keep their own look; this only sets the gap above them. */
-.ed-section .track-wide.mt-14 { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ed-section .track-wide.mt-14 { margin-top: var(--layout-block-gap); }
 @media (min-width: 1024px) {
     .ed-section__title { grid-column: 1 / span 6; }
     .ed-section__lede { grid-column: 7 / -1; align-self: end; }
@@ -361,8 +360,9 @@
 
 /* ---------- Before and after ---------- */
 /* Two panes of one ratio, side by side from tablet width up, stacked on a phone. */
-.ed-ba__panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.ed-ba__panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--layout-gutter); }
 @media (min-width: 768px) { .ed-ba__panes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ed-ba__visual { position: relative; container-type: inline-size; }
 .ed-ba__frame { background: var(--ed-sign-black); }
 .ed-ba__text { display: grid; gap: .15rem; margin-top: .7rem; color: var(--muted); font-size: var(--type-meta); line-height: 1.45; }
 .ed-ba__text strong { color: var(--ink); font-weight: 500; }
@@ -385,14 +385,53 @@
 .ed-sign-annotation__arrow { left: 4%; max-width: 29%; }
 .ed-sign-annotation__badge { left: 35%; }
 
+/* At large text sizes, the annotation follows the photo so it never covers the sign. */
+@container (max-width: 14rem) {
+    .ed-sign-annotation {
+        position: static;
+        display: grid;
+        gap: .3rem;
+        margin-top: var(--layout-caption-gap);
+        color: var(--ink);
+    }
+    .ed-sign-annotation svg { display: none; }
+    .ed-sign-annotation span {
+        position: static;
+        max-width: none;
+        font-size: var(--type-meta);
+        overflow-wrap: anywhere;
+    }
+}
+
 /* ---------- Result row: the claim on the left, the chart on the right ---------- */
 .ed-result-row { grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
 .ed-result-header { container-type: inline-size; }
 .ed-result-row__claim { display: grid; gap: 1rem; align-content: start; min-width: 0; }
 .ed-result-row__claim .ed-statement { font-size: var(--type-body); line-height: 1.55; max-width: 44ch; }
 @media (min-width: 1024px) {
-    .ed-result-row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-    .ed-result-row > * { grid-column: auto; }
+    .ed-result-row { grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); column-gap: var(--layout-gutter); }
+    .ed-result-row__claim { grid-column: span 5; }
+    .ed-result-row__chart { grid-column: span 7; }
+}
+
+/* The supporting study's paired figures stack when their labels need the space. */
+.sig-key { container-type: inline-size; }
+.sig-key__row { flex-wrap: wrap; }
+.sig-key__names { flex: 1 1 8rem; overflow-wrap: anywhere; }
+.sig-key__notes { display: grid; gap: var(--layout-gutter); }
+@container (min-width: 26rem) {
+    .sig-key__notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.sig-dot-study { container-type: inline-size; max-width: 38rem; }
+.sig-dot-study__comparison { display: grid; gap: var(--layout-gutter); }
+.sig-dot-study__gain { justify-self: start; }
+@container (min-width: 16rem) {
+    .sig-dot-study__comparison {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: end;
+    }
+    .sig-dot-study__gain { margin-bottom: 2.5rem; text-align: center; }
 }
 
 /* ---------- Results chart ---------- */
@@ -441,7 +480,7 @@
    four steps share the remaining eight columns, two by two. */
 @media (min-width: 1024px) {
     .ed-journey__steps {
-        grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.25rem 24px; padding: 0; border-left: 0; align-items: start;
+        grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); gap: 2.25rem var(--layout-gutter); padding: 0; border-left: 0; align-items: start;
         grid-template-areas:
             "ticket ticket ticket ticket gate gate gate gate fork fork fork fork"
             "ticket ticket ticket ticket platform platform platform platform train train train train";

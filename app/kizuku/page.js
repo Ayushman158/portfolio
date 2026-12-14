@@ -42,7 +42,7 @@ export default function Kizuku() {
   })
 
   return (
-    <main className="measure min-h-screen pb-28 pt-20 sm:pt-28 lg:pt-36">
+    <main className="portfolio-frame portfolio-case min-h-screen pb-28 pt-20 sm:pt-28 lg:pt-36">
       <motion.div {...rise(0)}>
         <Back />
       </motion.div>

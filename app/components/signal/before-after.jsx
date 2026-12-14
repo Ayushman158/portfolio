@@ -14,11 +14,13 @@ import StatusBadge from './status-badge'
 function Pane({ pane, ratio, sizes }) {
   return (
     <div className="ed-ba__pane">
-      <div className="ed-photo ed-photo--plain ed-ba__frame" style={{ aspectRatio: ratio.replace('/', ' / ') }}>
-        {pane.crop
-          ? <img src={pane.src} alt={pane.alt} width={pane.width} height={pane.height} loading="lazy" className={`ed-ba__crop ${pane.crop}`} />
-          : <Image src={pane.src} alt={pane.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: pane.focus || 'center' }} />}
-        {pane.status && <StatusBadge variant={pane.status} className="ed-photo__badge" />}
+      <div className="ed-ba__visual">
+        <div className="ed-photo ed-photo--plain ed-ba__frame" style={{ aspectRatio: ratio.replace('/', ' / ') }}>
+          {pane.crop
+            ? <img src={pane.src} alt={pane.alt} width={pane.width} height={pane.height} loading="lazy" className={`ed-ba__crop ${pane.crop}`} />
+            : <Image src={pane.src} alt={pane.alt} fill sizes={sizes} style={{ objectFit: 'cover', objectPosition: pane.focus || 'center' }} />}
+          {pane.status && <StatusBadge variant={pane.status} className="ed-photo__badge" />}
+        </div>
         {pane.annotation}
       </div>
       <p className="ed-ba__text"><strong>{pane.title}</strong>{pane.note && <span>{pane.note}</span>}</p>

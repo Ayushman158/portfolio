@@ -120,6 +120,14 @@
         --warm-b: #FDBA74;
 
         --measure: 41rem;
+        --layout-edge: clamp(1rem, 4vw, 3rem);
+        --layout-frame: min(72rem, calc(100% - 2 * var(--layout-edge)));
+        --layout-columns: 4;
+        --layout-gutter: 1rem;
+        --layout-reading: 60ch;
+        --layout-section-gap: clamp(3rem, 6vw, 5rem);
+        --layout-block-gap: clamp(1.75rem, 4vw, 3.5rem);
+        --layout-caption-gap: .625rem;
         /* ~400 bytes of fractal noise, drawn once by the browser and tiled.
            Dark specks with alpha on the paper; the dark theme swaps in light
            ones. Strength is the last number. */
@@ -638,6 +646,45 @@
 @media (prefers-reduced-motion: reduce) {
     .btn-primary, .btn-quiet { transition: none; }
     .btn-primary:active, .btn-quiet:active { transform: none; }
+}
+
+/* The featured portfolio pages align their navigation, headings and media to one frame. */
+.portfolio-frame,
+body:has(.portfolio-frame, .sig-page) .chrome-track {
+    width: var(--layout-frame);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+}
+.portfolio-frame :is(.track-wide, .track-full) {
+    width: 100%;
+    margin-inline: 0;
+}
+.portfolio-case :where(section > p, header > p),
+main.portfolio-case > p { max-width: var(--layout-reading); }
+.portfolio-case .case-rule { margin-block: var(--layout-section-gap); }
+.portfolio-case :is(.case-fig, .case-opening__preview) > figcaption {
+    margin-top: var(--layout-caption-gap);
+    max-width: var(--layout-reading);
+}
+
+@media (min-width: 48rem) {
+    :root { --layout-columns: 6; --layout-gutter: 1.25rem; }
+}
+
+@media (min-width: 60rem) {
+    :root { --layout-columns: 12; --layout-gutter: 1.5rem; }
+
+    /* Eight tracks and seven gutters, out of the full twelve-track frame. */
+    .portfolio-case .layout-figure,
+    .portfolio-case .case-fig[data-side] {
+        width: calc((200% - var(--layout-gutter)) / 3);
+        padding-inline: 0;
+    }
+    .portfolio-case .case-fig[data-side='right'] { margin-inline-start: auto; }
+}
+@media (max-width: 59.99rem) {
+    .portfolio-case .case-fig[data-side] { padding-inline: 0; }
 }
 
 /* Case-study figures: small in a big space. Each figure or row takes 62% of
@@ -1238,7 +1285,7 @@ html[data-room] .lamp-glow-anchor { display: none; }
     background: var(--ground);
     color: var(--ink);
 }
-.sig-wide { width: min(78rem, calc(100% - clamp(2rem, 7vw, 6rem))); margin-inline: auto; }
+.sig-wide { width: var(--layout-frame); margin-inline: auto; }
 .sig-overview .case-opening__preview { width: 100%; margin-inline: 0; }
 .sig-overview .case-opening__lede { max-width: 53ch; }
 .sig-section__header { display: grid; align-items: end; gap: .6rem 2.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
@@ -1269,14 +1316,13 @@ html[data-sig-flow] .status__label { display: none !important; }
 
 /* ---- The listening corner ---- */
 .lc {
-    width: min(58rem, calc(100% - 3rem));
-    margin: clamp(3rem, 8vw, 7rem) auto 0;
+    width: var(--layout-frame);
+    margin: var(--layout-section-gap) auto 0;
     padding: clamp(2rem, 5vw, 3rem) 0 1.5rem;
     border-top: 1px solid var(--rule);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
     align-items: center;
-    gap: 1.5rem clamp(2rem, 7vw, 5rem);
+    gap: 1.5rem var(--layout-gutter);
     color: var(--ink);
 }
 .lc__links {
@@ -1302,7 +1348,6 @@ html[data-sig-flow] .status__label { display: none !important; }
 }
 .lc__links a:active, .lc__meta a:active { opacity: .65; }
 .lc__meta {
-    grid-column: 1 / -1;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -1319,329 +1364,6 @@ html[data-sig-flow] .status__label { display: none !important; }
     font: 400 var(--type-body)/1 var(--font-sans);
     color: var(--muted);
     transform: rotate(-2deg);
-}
-
-/* The plant's paper tag: tiny, tilted, a water drop beside the words. */
-.lc__plant-note {
-    position: absolute;
-    left: 1.5%;
-    top: 13%;
-    display: inline-flex;
-    align-items: center;
-    gap: .2em;
-    padding: .15em .45em .1em;
-    background: #FFFDF6;
-    color: #3B2024;
-    font: 400 clamp(.85rem, 1.6vw, 1.05rem)/1 var(--font-sans);
-    border-radius: 2px;
-    box-shadow: 0 1px 2px rgba(40, 25, 15, .18);
-    transform: rotate(-8deg);
-    pointer-events: none;
-    transition: transform 300ms cubic-bezier(.34, 1.5, .5, 1);
-}
-.lc__plant-drop { width: .55em; height: auto; fill: #548DA5; }
-.lc__plant-note[data-thanked] { transform: rotate(-3deg) scale(1.06); }
-@media (max-width: 760px) {
-    .lc__plant-note { font-size: .68rem; padding: .1em .35em .05em; top: 14%; }
-}
-.lc__scene { position: relative; isolation: isolate; }
-.lc__art { display: block; width: 100%; height: auto; transition: filter 400ms var(--ease-out); }
-
-/* The lamp's light: a warm pool behind the art, centred on the shade. Off,
-   it goes out and the rest of the room drops a step. */
-.lc__glow {
-    position: absolute;
-    left: 74.5%;
-    top: 36%;
-    width: 78%;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    z-index: -1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(240 150 70 / .30), rgb(240 150 70 / .12) 45%, transparent);
-    mix-blend-mode: multiply;
-    pointer-events: none;
-    transition: opacity 400ms var(--ease-out);
-}
-[data-theme="dark"] .lc__glow {
-    background: radial-gradient(closest-side, rgb(255 170 90 / .22), rgb(255 170 90 / .07) 45%, transparent);
-    mix-blend-mode: screen;
-}
-.lc__scene[data-lamp-on="false"] .lc__glow { opacity: 0; }
-.lc__scene[data-lamp-on="false"] .lc__art { filter: brightness(.92) saturate(.88); }
-
-.lc__prints {
-    position: absolute;
-    top: 0;
-    left: 31%;
-    width: 33%;
-    display: grid;
-    grid-template-columns: 1.08fr .92fr;
-    align-items: start;
-    gap: 13%;
-}
-.lc__print {
-    position: relative;
-    display: block;
-    aspect-ratio: 2 / 3;
-    overflow: hidden;
-    background: #efe0c5;
-    border: 2px solid #866346;
-    box-shadow: 1px 2px 0 #49312325;
-}
-.lc__print--koi {
-    transform: rotate(calc(-4deg * var(--tilt-left, 1)));
-    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
-}
-.lc__print--koi:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 2px 6px 10px #49312330;
-}
-@media (hover: hover) and (pointer: fine) {
-    .lc__print--koi:hover {
-        transform: translateY(-3px);
-        box-shadow: 2px 6px 10px #49312330;
-    }
-}
-.lc__print--koi:active { opacity: .8; }
-.lc__print--koi img { object-fit: cover; }
-/* Aipan art (Instagram): 3:4 so its patterned border is not cropped. Hung
-   lower and crooked the other way; it straightens with the Koi print. */
-.lc__print--aipan {
-    aspect-ratio: 3 / 4;
-    transform: translateY(14%) rotate(calc(4deg * var(--tilt-left, 1)));
-    transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
-}
-.lc__print--aipan img { object-fit: cover; }
-.lc__print--aipan:focus-visible { transform: translateY(calc(14% - 3px)); box-shadow: 2px 6px 10px #49312330; }
-@media (hover: hover) and (pointer: fine) {
-    .lc__print--aipan:hover { transform: translateY(calc(14% - 3px)); box-shadow: 2px 6px 10px #49312330; }
-}
-.lc__print--aipan:active { opacity: .8; }
-.lc__control {
-    position: absolute;
-    left: calc(var(--x) * 100%);
-    top: calc(var(--y) * 100%);
-    width: calc(var(--w) * 100%);
-    height: calc(var(--h) * 100%);
-    cursor: pointer;
-    border-radius: 5px;
-}
-.lc__control:focus-visible, .lc__print:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 4px;
-}
-.lc__turntable { --x: .24; --y: .39; --w: .25; --h: .13; }
-.lc__lamp { --x: .65; --y: .25; --w: .19; --h: .27; }
-.lc__plant { --x: .05; --y: .24; --w: .185; --h: .29; }
-.lc__guitar { --x: .84; --y: .38; --w: .135; --h: .53; }
-.lc__moka { --x: .52; --y: .355; --w: .11; --h: .17; }
-/* The console's own parts, measured off listening-corner-plants.webp (1200×800). */
-.lc__door--left { --x: .0875; --y: .5525; --w: .242; --h: .229; }
-.lc__door--right { --x: .598; --y: .5525; --w: .231; --h: .229; }
-.lc__records { --x: .3375; --y: .556; --w: .25; --h: .225; }
-.lc__mat { --x: .043; --y: .8725; --w: .833; --h: .096; }
-
-/* A door is its own patch of the art (.lc__door-face) over the dark inside.
-   Closed, the face is hidden, so nothing can seam; open, it slides 9% along
-   its track (left door left, right door right) and comes back. */
-.lc__door { overflow: hidden; border-radius: 2px; transition: background-color 0s 460ms; }
-.lc__door[data-open] { background: linear-gradient(90deg, #1E0F09, #3A1D11 55%, #1E0F09); transition-delay: 0s; }
-.lc__door-face {
-    position: absolute;
-    inset: 0;
-    background-image: var(--room-artwork);
-    background-repeat: no-repeat;
-    background-size: calc(100% / var(--w)) calc(100% / var(--h));
-    background-position: calc(100% * var(--x) / (1 - var(--w))) calc(100% * var(--y) / (1 - var(--h)));
-    opacity: 0;
-    transition: transform 460ms cubic-bezier(.22, 1, .36, 1), opacity 0s 460ms;
-}
-.lc__door[data-open] .lc__door-face { opacity: 1; transition-delay: 0s; box-shadow: 2px 0 6px rgba(20, 8, 4, .45); }
-/* The hover highlight sits where the closed door is; hide it while it slides. */
-.lc__door[data-open]::after { opacity: 0 !important; }
-.lc__door--left[data-open] .lc__door-face { transform: translateX(-9%); }
-.lc__door--right[data-open] .lc__door-face { transform: translateX(9%); box-shadow: -2px 0 6px rgba(20, 8, 4, .45); }
-
-/* Records: a soft light runs across the spines, like a thumb flicking through. */
-.lc__records { overflow: hidden; }
-.lc__sweep {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 30%;
-    background: linear-gradient(100deg, transparent, rgba(255, 244, 222, .55) 50%, transparent);
-    mix-blend-mode: screen;
-    animation: lc-sweep 720ms cubic-bezier(.4, 0, .2, 1) both;
-}
-@keyframes lc-sweep { from { transform: translateX(-110%); } to { transform: translateX(360%); } }
-
-/* Rug: a small puff of fibre-coloured dust from the tapped spot. */
-.lc__dust { width: 6%; translate: -50% -80%; fill: #B8946A; }
-.lc__dust circle { animation: lc-dust 900ms var(--ease-out) both; }
-.lc__dust circle:nth-child(2) { animation-delay: 60ms; }
-.lc__dust circle:nth-child(3) { animation-delay: 30ms; }
-.lc__dust circle:nth-child(4) { animation-delay: 110ms; }
-.lc__dust circle:nth-child(5) { animation-delay: 90ms; }
-@keyframes lc-dust {
-    0% { opacity: 0; transform: translateY(4px); }
-    25% { opacity: .9; }
-    100% { opacity: 0; transform: translateY(-14px); }
-}
-/* Each object is a copy of its own patch of the artwork, laid exactly over
-   it. Nothing moves: on hover the copy brightens the object in place, so the
-   drawing never splits into two. */
-.lc__control::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--room-artwork);
-    background-repeat: no-repeat;
-    background-size: calc(100% / var(--w)) calc(100% / var(--h));
-    background-position: calc(100% * var(--x) / (1 - var(--w))) calc(100% * var(--y) / (1 - var(--h)));
-    mask-image: radial-gradient(ellipse closest-side, #000 62%, transparent 100%);
-    filter: brightness(1.1) saturate(1.08);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 180ms var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-    .lc__control:hover::after { opacity: 1; }
-}
-.lc__control:focus-visible::after, .lc__control:active::after { opacity: 1; }
-.lc__scene[data-lamp-on="false"] .lc__lamp::after { opacity: 0; }
-
-/* First view: each object brightens once, left to right. */
-@keyframes lc-hello { 0%, 100% { opacity: 0; } 40% { opacity: 1; } }
-.lc__scene[data-intro] .lc__control::after {
-    animation: lc-hello 700ms var(--ease-out) both;
-    animation-delay: calc(var(--i, 0) * 180ms + 150ms);
-}
-
-/* Lamp off: a dimmed copy of the lamp's own pixels is laid over it. The art
-   has a transparent ground, so only the lamp darkens, not the box around it. */
-.lc__lamp::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--room-artwork);
-    background-repeat: no-repeat;
-    background-size: calc(100% / var(--w)) calc(100% / var(--h));
-    background-position: calc(100% * var(--x) / (1 - var(--w))) calc(100% * var(--y) / (1 - var(--h)));
-    filter: saturate(.55) brightness(.72);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 240ms var(--ease-out);
-}
-.lc__scene[data-lamp-on="false"] .lc__lamp::before { opacity: 1; }
-.lc__record {
-    position: absolute;
-    left: 31.9%;
-    top: 41.5%;
-    width: 7.3%;
-    aspect-ratio: 1;
-    transform: scaleY(.26);
-    transform-origin: top;
-    pointer-events: none;
-}
-.lc__record span {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: conic-gradient(from 45deg, transparent 0 42%, #fff8e2 44% 48%, transparent 50%);
-    opacity: 0;
-    transition: opacity 700ms var(--ease-out);
-}
-/* Like a real platter: it speeds up from rest, and when the needle lifts it
-   coasts to a stop instead of freezing.
-   Spin-up: a quarter turn that accelerates (ease-in) and ends at exactly the
-   steady speed (360deg per 1.8s), so the hand-off to the loop has no jolt.
-   Spin-down: listening-corner.jsx reads the angle the shine is at, stores it
-   as --from, and sets data-stopping; it then slows over 70deg to rest. */
-.lc__scene[data-needle-down="true"] .lc__record span {
-    opacity: .6;
-    transition-duration: 400ms;
-    animation: lc-spin-up 900ms cubic-bezier(.11, 0, .5, 0) both, lc-spin 1.8s linear 900ms infinite;
-}
-.lc__record span[data-stopping] { animation: lc-spin-down 700ms cubic-bezier(.5, 1, .89, 1) forwards; }
-@keyframes lc-spin-up { from { rotate: 0deg; } to { rotate: 90deg; } }
-@keyframes lc-spin { from { rotate: 90deg; } to { rotate: 450deg; } }
-@keyframes lc-spin-down { from { rotate: var(--from, 0deg); } to { rotate: calc(var(--from, 0deg) + 70deg); } }
-
-.lc__effect { position: absolute; pointer-events: none; }
-.lc__notes { width: 15%; height: 14%; }
-.lc__notes--record { left: 32%; top: 29%; }
-.lc__notes--guitar { right: 1%; top: 28%; }
-.lc__notes span {
-    position: absolute;
-    bottom: 0;
-    color: var(--ink);
-    font: 700 clamp(.8rem, 2.4vw, 1.4rem)/1 var(--font-sans);
-    animation: lc-note 800ms var(--ease-out) both;
-}
-.lc__notes span:first-child { left: 0; rotate: -14deg; }
-.lc__notes span:nth-child(2) { left: 32%; bottom: 25%; rotate: 11deg; animation-delay: 70ms; }
-.lc__notes span:last-child { left: 65%; bottom: 10%; rotate: 17deg; animation-delay: 140ms; }
-.lc__steam {
-    left: 55%;
-    top: 26%;
-    width: 3.5%;
-    color: var(--muted);
-    animation: lc-rise 950ms var(--ease-out) both;
-}
-.lc__watering { left: 0; top: 7%; width: 22%; overflow: visible; }
-.lc__can {
-    transform-origin: 35px 35px;
-    animation: lc-pour 1350ms var(--ease-out) both;
-}
-.lc__drops { color: #548da5; }
-.lc__drops path { animation: lc-drip 265ms 350ms linear 2 both; }
-.lc__drops path:first-child { --drift: -4px; }
-.lc__drops path:nth-child(2) { --drift: 1px; animation-delay: 405ms; }
-.lc__drops path:last-child { --drift: 6px; animation-delay: 465ms; }
-@keyframes lc-rise {
-    0% { opacity: 0; transform: translateY(20%); }
-    18%, 62% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-45%); }
-}
-@keyframes lc-note {
-    0% { opacity: 0; transform: translate(-20%, 55%); }
-    18%, 62% { opacity: 1; }
-    100% { opacity: 0; transform: translate(25%, -125%); }
-}
-@keyframes lc-pour {
-    0% { opacity: 0; transform: translate(-9px, -5px); }
-    14% { opacity: 1; transform: translate(0, 0); }
-    26%, 74% { opacity: 1; transform: rotate(22deg); }
-    87% { opacity: 1; transform: rotate(0); }
-    100% { opacity: 0; transform: translate(-7px, -5px); }
-}
-@keyframes lc-drip {
-    0% { opacity: 0; transform: translate(0, -1px); }
-    20%, 76% { opacity: 1; }
-    100% { opacity: 0; transform: translate(var(--drift), 29px); }
-}
-@keyframes lc-fade {
-    0%, 100% { opacity: 0; }
-    22%, 70% { opacity: 1; }
-}
-
-@media (max-width: 760px) {
-    .lc { grid-template-columns: 1fr; }
-    .lc__scene { width: min(100%, 30rem); justify-self: center; }
-    .lc__glow { width: 50%; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .lc__record span,
-    .lc__scene[data-needle-down="true"] .lc__record span,
-    .lc__record span[data-stopping] { animation: none; transition-duration: 200ms; }
-    .lc__notes span, .lc__steam, .lc__can, .lc__drops path { animation-name: lc-fade; }
-    .lc__can { transform: rotate(22deg); }
-    .lc__drops path { animation-iteration-count: 1; }
-    .lc__scene[data-intro] .lc__control::after { animation: none; opacity: 0; }
-    .lc__print--koi { transition: none; }
-    .lc__door, .lc__door-face { transition: none; }
-    .lc__sweep, .lc__dust { display: none; }
 }
 
 /* ---- One scroll motion for every page (components/page-reveal.jsx):

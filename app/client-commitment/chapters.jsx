@@ -11,7 +11,7 @@ import s from './chapters.module.css'
 /* the 20 s hero film: title, the client sends, the studio decides, the date moves */
 export function HeroFilm() {
   return (
-    <div className={`track-full mt-8 ${s.film}`}>
+    <div className={`track-full layout-figure mt-8 ${s.film}`}>
       <LoopVideo
         name="hero-film"
         width={1920}

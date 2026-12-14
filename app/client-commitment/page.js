@@ -7,7 +7,7 @@ import styles from './mockups.module.css'
 
 export default function ClientCommitment() {
   return (
-    <main className="measure min-h-screen pb-24 pt-20">
+    <main className="portfolio-frame portfolio-case min-h-screen pb-24 pt-20">
       <Back />
 
       <header className="mt-7 space-y-3">

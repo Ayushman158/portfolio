@@ -10,7 +10,7 @@ import { backToCard } from './case-transition'
  */
 
 export function Rule() {
-  return <div className="my-16" style={{ height: 1, background: 'var(--rule)' }} />
+  return <div className="case-rule my-16" style={{ height: 1, background: 'var(--rule)' }} />
 }
 
 /**

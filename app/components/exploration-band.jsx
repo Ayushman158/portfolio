@@ -24,13 +24,13 @@ import styles from './exploration-band.module.css'
  * cursor and follows it, on the cursor's left near
  * the right edge. Click opens the piece.
  * Touch: drag the band sideways (it follows the finger and keeps gliding after
- * a flick, then eases back into the drift); tap a photo to open it. There is no
- * hover, so the photo in the middle is named under the band. Phones get
- * smaller photos and a gentler curve.
+ * a flick, then eases back into the drift); tap a photo to open it. The photo
+ * in the middle is named under the band on every screen. Phones get smaller
+ * photos and a gentler curve.
  * Keyboard: Tab moves through the pieces; the focused one glides to the middle
  * and its caption shows at its corner.
  * Mouse and trackpad can also drag it, or swipe it sideways with two fingers.
- * Reduced Motion: no drift.
+ * The pause control stops drift and videos. Reduced Motion starts with both off.
  *
  * The links themselves stay in the page (invisible in the WebGL version) so
  * keyboards, screen readers and middle-clicks work as normal.
@@ -69,20 +69,20 @@ const MAX_FLICK_SPEED = 900 // px per second: a fast release still settles near 
 // Sizes for the current band width: phones get smaller photos, a gentler
 // curve (still only at the outer edges, so the middle photo stays flat), and
 // less room above and below.
-function fit(p, W) {
+function fit(p, W, compact) {
   const narrow = W < NARROW
   const width = Math.round(Math.min(p.width, W * 0.74))
   return {
     width,
     gap: narrow ? Math.min(p.gap, 16) : p.gap,
     h: Math.round(width * RATIO),
-    top: narrow ? 32 : 88,
-    bottom: narrow ? 24 : 56,
+    top: narrow ? (compact ? 24 : 32) : (compact ? 48 : 88),
+    bottom: narrow ? (compact ? 16 : 24) : (compact ? 24 : 56),
     lens: narrow ? { ...p.lens, start: Math.max(p.lens.start, 0.78), curve: p.lens.curve * 0.7, smear: p.lens.smear * 0.6 } : p.lens,
   }
 }
 
-export default function ExplorationBand({ only, tune = BAND }) {
+export default function ExplorationBand({ only, tune = BAND, compact = false }) {
   const pieces = only ? only.map((t) => PIECES.find((p) => p.title === t)).filter(Boolean) : PIECES
   const band = useRef(null)
   const canvas = useRef(null)
@@ -102,10 +102,12 @@ export default function ExplorationBand({ only, tune = BAND }) {
   const gl = useRef(false)            // the same, readable inside the animation loop
   const [shown, setShown] = useState(null) // the piece whose caption is up
   const [centre, setCentre] = useState(pieces[0])
-  const [calm, setCalm] = useState(false)
+  const [calm, setCalm] = useState(true)
+  const [paused, setPaused] = useState(false)
   const [onScreen, setOnScreen] = useState(false)
-  const stop = useRef(false)
-  stop.current = calm
+  const still = calm || paused
+  const stop = useRef(still)
+  stop.current = still
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -119,10 +121,10 @@ export default function ExplorationBand({ only, tune = BAND }) {
   useEffect(() => {
     Object.values(videos.current).forEach((v) => {
       if (!v) return
-      if (mode === 'gl' && onScreen && !calm) v.play().catch(() => {})
+      if (mode === 'gl' && onScreen && !still) v.play().catch(() => {})
       else v.pause()
     })
-  }, [mode, onScreen, calm])
+  }, [mode, onScreen, still])
 
   useEffect(() => {
     // Images (and video posters) for the WebGL textures.
@@ -160,7 +162,7 @@ export default function ExplorationBand({ only, tune = BAND }) {
       if (!band.current || !canvas.current) return
       const p = params.current
       const W = band.current.clientWidth
-      const f = fit(p, W)
+      const f = fit(p, W, compact)
       const step = f.width + f.gap
       const copyW = pieces.length * step
       if (x === null) x = (W - f.width) / 2
@@ -206,7 +208,7 @@ export default function ExplorationBand({ only, tune = BAND }) {
       x %= copyW
       const lefts = items.current.map((_, i) => place(i))
 
-      // The photo nearest the middle, named under the band on phones.
+      // The photo nearest the middle, named under the band.
       let best = Infinity, bestI = 0
       lefts.forEach((l, i) => { const dd = Math.abs(l + f.width / 2 - W / 2); if (dd < best) { best = dd; bestI = i } })
       const ct = pieces[bestI % pieces.length].title
@@ -298,7 +300,7 @@ export default function ExplorationBand({ only, tune = BAND }) {
     raf = requestAnimationFrame(frame)
     return () => { cancelAnimationFrame(raf); io.disconnect(); bandEl.removeEventListener('wheel', onWheel); lens?.dispose() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pieces.length])
+  }, [pieces.length, compact])
 
   // Which photo is at a point in the band (band-relative css px), seen through
   // the lens in the WebGL version. -1 for none.
@@ -396,13 +398,14 @@ export default function ExplorationBand({ only, tune = BAND }) {
       <div
         ref={band}
         className={styles.band}
+        data-compact={compact || undefined}
         data-mode={mode}
         style={{
           '--dissolve': `${t.dissolve}%`,
           '--glow': t.glow,
           '--radius': `${t.radius}px`,
           '--card-h': `${h}px`,
-          '--top': '88px',
+          '--top': compact ? undefined : '88px',
         }}
         onPointerEnter={(e) => { if (e.pointerType === 'mouse') pointer.current.inside = true }}
         onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; pointer.current.inside = false; if (mode !== 'gl') setShown(null) }}
@@ -431,7 +434,7 @@ export default function ExplorationBand({ only, tune = BAND }) {
             const echo = c !== 1
             const inner = mode === 'gl'
               ? <span className={styles.ghost} />
-              : <span className={styles.photo}><Media piece={p} play={!calm} /></span>
+              : <span className={styles.photo}><Media piece={p} play={!still} /></span>
             const common = {
               className: styles.card,
               tabIndex: echo ? -1 : undefined,
@@ -443,7 +446,6 @@ export default function ExplorationBand({ only, tune = BAND }) {
             return (
               <li key={n} ref={(el) => { items.current[n] = el }} className={styles.item} aria-hidden={echo || undefined}>
                 {p.kind === 'page' && <Link href={p.href} {...common}>{inner}</Link>}
-                {p.kind === 'static' && <a href={p.href} {...common}>{inner}</a>}
                 {p.kind === 'out' && <a href={p.href} target="_blank" rel="noopener noreferrer" {...common}>{inner}</a>}
               </li>
             )
@@ -455,8 +457,21 @@ export default function ExplorationBand({ only, tune = BAND }) {
     <div ref={cap} className={styles.cursorCap} data-on={shown ? '' : undefined} aria-hidden="true">
       {shown && <Pill piece={shown} text={t.caption.text} />}
     </div>
-    {/* Phones (no hover): the photo in the middle, named under the band. */}
-    <div className={styles.centreCap} aria-hidden="true"><Caption piece={centre} /></div>
+    <div className={styles.controls}>
+      <div className={styles.centreCap} aria-hidden="true"><Caption piece={centre} /></div>
+      {!calm && (
+        <button
+          type="button"
+          className={styles.playback}
+          aria-label={paused ? 'Play Playground motion' : 'Pause Playground motion'}
+          onClick={() => setPaused((value) => !value)}
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            {paused ? <path d="M3 1.5v11l9-5.5z" /> : <path d="M3 2h3v10H3zM8 2h3v10H8z" />}
+          </svg>
+        </button>
+      )}
+    </div>
     </>
   )
 }
@@ -484,12 +499,7 @@ function Caption({ piece }) {
     <>
       <span className={styles.title}>
         {piece.title}
-        {/* Opens another site: a small drawn arrow, not the ↗ character (it can turn into an emoji). */}
-        {piece.kind === 'out' && (
-          <svg className={styles.out} width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M3 9 L9 3 M4 3 H9 V8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        )}
+        {piece.kind === 'out' && <OutArrow />}
       </span>
       <span className={styles.note}>{piece.note}</span>
     </>
