@@ -3,27 +3,41 @@ import { Back, Heading, Rule } from '../components/case-study'
 import { Mockup } from './mockups'
 import SystemMap from './system-map'
 import { HeroFilm, ChapterPlan, ChapterAgree, ChapterSend, ChapterDecide, ChapterSameDate, ResultNumbers } from './chapters'
+import chapterStyles from './chapters.module.css'
 import styles from './mockups.module.css'
+
+const PROJECT_FACTS = [
+  ['Project', 'M.Des · 2026'],
+  ['Team', 'Solo'],
+  ['Role', 'Research, design, prototyping and testing'],
+  ['Status', 'Redesigned prototype awaiting retest'],
+]
 
 export default function ClientCommitment() {
   return (
     <main className="portfolio-frame portfolio-case min-h-screen pb-24 pt-20">
       <Back />
 
-      <header className="mt-7 space-y-3">
-        {/* The product's name is the heading; the film below opens on the tagline, so it is said once. */}
-        <h1 className="display">Trellis</h1>
-        <p className="max-w-[38rem] text-ink">
-          Keeping creative projects moving: a shared plan that shows clients what’s due and studios what might move.
-        </p>
-        <p className="text-faint text-[length:var(--type-meta)]">M.Des project · 2026 · Solo research, design, prototyping, and testing</p>
+      <header>
+        <div className={chapterStyles.openingIntro}>
+          <h1 className="display">Trellis</h1>
+          <p>
+            A shared project plan for creative studios and their clients to track what’s due and see which deadlines could move.
+          </p>
+        </div>
+        <HeroFilm />
+        <dl className={`t-meta ${chapterStyles.projectFacts}`}>
+          {PROJECT_FACTS.map(([label, value]) => (
+            <div key={label}>
+              <dt className="font-medium text-faint">{label}</dt>
+              <dd className="mt-0.5 text-ink">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
 
-      {/* The hero film, built from the coded prototype (chapters.jsx). */}
-      <HeroFilm />
-
       <section className="mt-12 sm:mt-16">
-        <Heading>The problem</Heading>
+        <Heading>Scattered requests put launch dates at risk</Heading>
         <p>
           A website project can stall over a missing logo, a page of copy, or an approval. When requests are
           scattered across email and WhatsApp, clients lose track of what’s due and studios have to chase

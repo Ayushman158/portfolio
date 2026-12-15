@@ -11,14 +11,19 @@ import s from './chapters.module.css'
 /* the 20 s hero film: title, the client sends, the studio decides, the date moves */
 export function HeroFilm() {
   return (
-    <div className={`track-full layout-figure mt-8 ${s.film}`}>
-      <LoopVideo
-        name="hero-film"
-        width={1920}
-        height={1080}
-        label="A short film of the tool: the client sends two of three logo files from their phone, the studio is told once and keeps the new dates, and the client's launch date moves from 12 to 14 January."
-      />
-    </div>
+    <figure className={s.openingFilm}>
+      <div className={s.film}>
+        <LoopVideo
+          name="hero-film"
+          width={1920}
+          height={1080}
+          label="A client sends two of the three logo files from their phone. The studio reviews the delivery and confirms that launch moves from 12 to 14 January."
+        />
+      </div>
+      <figcaption className="t-meta mt-3 max-w-[60ch] text-faint">
+        Two of the three logo files arrive. The studio reviews them before the shared launch date moves.
+      </figcaption>
+    </figure>
   )
 }
 

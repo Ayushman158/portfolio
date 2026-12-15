@@ -27,6 +27,41 @@
   box-shadow: 0 1.6rem 3.4rem -1.6rem rgb(0 0 0 / 45%);
 }
 
+.openingIntro {
+  display: grid;
+  align-items: end;
+  gap: .8rem var(--layout-gutter);
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.openingIntro p {
+  max-width: 42ch;
+  line-height: 1.5;
+}
+
+.openingFilm { margin-top: clamp(1.15rem, 2.7vw, 2rem); }
+
+.projectFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem var(--layout-gutter);
+  margin-top: 1.25rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 48rem) {
+  .projectFacts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) repeat(2, minmax(0, 1.65fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .openingIntro { grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); }
+  .openingIntro h1,
+  .openingIntro p { grid-column: span 6; }
+}
+
 /* the phone: the screen loop under the iPhone frame from the Figma file (screen inset from Figma) */
 .phone {
   position: relative;
