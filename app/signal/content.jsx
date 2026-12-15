@@ -73,15 +73,12 @@ function Section({ id, title, lede, eyebrow, first = false, finalDesign = false,
  * its lede on the right. The heading alone names the section; there is no
  * small label above it.
  */
-function EdSection({ id, title, railLabel, lede, note, headerAside, children }) {
+function EdSection({ id, title, railLabel, lede, claim = false, headerAside, children }) {
   const headingId = `${id}-heading`
   return (
     <section id={id} aria-labelledby={headingId} className="sig-section ed-section scroll-mt-24">
-      <header className={`ed-grid ed-section__header ${note ? 'ed-section__header--note' : ''}`}>
-        {/* `note` is one large line set under the title, in the left half. */}
-        {note
-          ? <div className="ed-section__title"><h2 id={headingId} data-route={railLabel} className="headline">{title}</h2><p className="ed-statement ed-section__note">{note}</p></div>
-          : <h2 id={headingId} data-route={railLabel} className="headline ed-section__title">{title}</h2>}
+      <header className="ed-grid ed-section__header">
+        <h2 id={headingId} data-route={railLabel} className={`headline ed-section__title${claim ? ' ed-claim' : ''}`}>{title}</h2>
         {lede && <p className="ed-section__lede">{lede}</p>}
         {headerAside}
       </header>
@@ -135,8 +132,7 @@ function Hero({ detail }) {
 }
 
 /*
- * The short page opens with the question, the project facts and the film.
- * The study result appears with the tested signs later in the story.
+ * The short page opens with the problem, a compact study result and the film.
  */
 const HERO_TITLE = 'Helping commuters find the right platform on the Delhi Metro'
 const HERO_SUMMARY = 'Delhi Metro signs show a train’s direction by naming its last stop. If you’re getting off along the way, it can be hard to tell which platform to use. I looked at how this plays out at Kashmere Gate.'
@@ -151,6 +147,7 @@ function EditorialHero() {
         <div className="ed-grid ed-hero__row">
           <p className="ed-hero__summary">{HERO_SUMMARY}</p>
           <div className="ed-hero__side">
+            <p className="ed-hero__result">First-attempt platform accuracy: <strong>45% → 80%</strong> (84 commuters, phone study)</p>
             <p className="ed-hero__facts">{HERO_FACTS}</p>
           </div>
         </div>
@@ -222,16 +219,29 @@ export const MANUAL_PREVIEW = [
   { label: 'Page 31 · Missing times and recovery', src: `${N}/standards-page-31.jpg`, alt: 'Two platform screens showing a missing arrival time and a service recovery message', cap: 'When live times are missing, the platform and stops stay visible.' },
 ].map((page) => ({ ...page, w: 1680, h: 1188 }))
 
+const TICKET_COMPARISON = {
+  aspect: '928 / 1446',
+  beforeLabel: 'Existing',
+  afterLabel: 'Redesign',
+  before: {
+    src: `${N}/ticket-today.jpg`,
+    alt: 'Sample of the existing QR ticket from Kashmere Gate to Vinobapuri, with the fare prominent and no platform number.',
+  },
+  after: {
+    src: `${N}/ticket-new.jpg`,
+    alt: 'Redesigned sample QR ticket for the same trip, with Violet Line Platform 5, a change at Lajpat Nagar and Pink Line Platform 3.',
+  },
+}
+
 /*
  * Short page, chapters 2 and 3 as one trip: Kashmere Gate towards Lajpat Nagar.
  * `area` is the step's place in the mosaic.
  */
 const JOURNEY = [
   {
-    name: 'Ticket', area: 'ticket', enlarge: true,
-    src: `${N}/ticket-new.jpg`, width: 928, height: 1446,
-    alt: 'Sample ticket for Vinobapuri showing Violet Line platform 5 and the change at Lajpat Nagar.',
-    caption: 'Neha’s QR ticket to Vinobapuri gives her Platform 5 for the first leg.',
+    name: 'Ticket', area: 'ticket',
+    visual: <div className="ed-journey__frame ed-journey__ticket"><Compare {...TICKET_COMPARISON} /></div>,
+    caption: 'Drag to compare the sample QR tickets. The redesign gives Neha Platform 5 and tells her to change at Lajpat Nagar.',
   },
   {
     name: 'Ticket scan', area: 'gate', enlarge: true, frame: '5/3', focus: '50% 88%',
@@ -383,14 +393,13 @@ function WhoSection({ detail = false }) {
   )
 }
 
-const PROBLEM_LEDE = 'Say you’re at Kashmere Gate and need to get to Lajpat Nagar. How do you tell which direction to take?'
+const PROBLEM_LEDE = 'I went the wrong way on two of my six rides, and the route below shows the choice facing someone headed to Lajpat Nagar.'
 const WHO_LEDE = 'I focused on first-time and occasional commuters.'
 const IDEA_LEDE = 'I compared the existing sign with a blue prototype that puts two stops beside each platform number. I measured how often commuters chose the right platform on their first attempt.'
 
 function EdProblem() {
   return (
-    <EdSection id="problem" title="Commuters have to know the line’s last stop" railLabel="Problem" lede={PROBLEM_LEDE}
-      note="It happened to me first: 2 of my own 6 rides went the wrong way.">
+    <EdSection id="problem" title="Commuters have to know the line’s last stop" railLabel="Problem" lede={PROBLEM_LEDE}>
       <Mismatch />
     </EdSection>
   )
@@ -461,24 +470,10 @@ function EdWho() {
   return (
     <EdSection id="who" title="Who it’s for" railLabel="Commuters" lede={WHO_LEDE}>
       <div className="ed-who__facts">
-        <dl className="ed-who__stats">
-          <div>
-            <dt>Passenger journeys per day</dt>
-            <dd>
-              <strong>About 64 lakh</strong>
-              <span className="type-meta">FY 2025–26 daily average</span>
-              <a className="prose-link type-meta" href="https://backend.delhimetrorail.com/documents/10507/Passenger-Journey-March2026.pdf#page=1">DMRC figures</a>
-            </dd>
-          </div>
-          <div>
-            <dt>Occasional Metro users</dt>
-            <dd>
-              <strong>46–50 lakh</strong>
-              <span className="type-meta">2026 projection from a 2022 study. About one to three days of Metro use a month.</span>
-              <a className="prose-link type-meta" href="https://openjicareport.jica.go.jp/pdf/12383824.pdf#page=8">JICA study, Figure 8 on PDF page 8</a>
-            </dd>
-          </div>
-        </dl>
+        <div className="ed-who__stats">
+          <p>Delhi Metro averaged about <strong>64 lakh passenger journeys a day</strong> in FY 2025–26. <a className="prose-link type-meta" href="https://backend.delhimetrorail.com/documents/10507/Passenger-Journey-March2026.pdf#page=1">DMRC figures</a></p>
+          <p>A 2022 study projected <strong>46–50 lakh occasional Metro users</strong> for 2026, using the Metro about one to three days a month. <a className="prose-link type-meta" href="https://openjicareport.jica.go.jp/pdf/12383824.pdf#page=8">JICA study, Figure 8</a></p>
+        </div>
         <p className="type-meta mt-3">The JICA study gives no separate estimate for first-time users.</p>
       </div>
       <EdPersonas />
@@ -576,8 +571,8 @@ function EdChapterOne() {
   return (
     <>
       <div className="ed-wrap">
-      <EdSection id="direction-signs" title="Refining the sign for the station" railLabel="Sign redesign"
-        lede="With the blue sign, 60% chose the right platform on their first try when their stop wasn’t listed. That gap still needs testing. The dark sign focuses on making the direction and platform easier to spot.">
+      <EdSection id="direction-signs" title="Refining the sign for the station" railLabel="Sign redesign" claim
+        lede="The blue sign reached 60% first-attempt accuracy when commuters’ stops were unlisted, and the dark proposal focuses on making the direction and platform easier to spot.">
         <div className="ed-block">
           <BeforeAfter ratio="16/9" label="Platform 3 on the existing sign and on the proposed sign"
             caption="I removed the box around the arrow to make the two cues distinct. The arrow shows which way to walk, and the badge tells commuters which platform to follow."
@@ -625,7 +620,7 @@ function EdChapterOne() {
  */
 function EdResult() {
   return (
-    <EdSection id="result" title="The first redesign improved platform choices" railLabel="Phone study"
+    <EdSection id="result" title="The first redesign improved platform choices" railLabel="Phone study" claim
       headerAside={
         <div className="ed-section__lede ed-result-header">
           <ResultLine caption="First-attempt platform accuracy in a phone study with 84 commuters" />
@@ -646,7 +641,7 @@ function EdResult() {
       </div>
       <div className="ed-grid ed-block ed-result-row">
         <div className="ed-result-row__claim">
-          <p className="ed-statement">Accuracy improved in both cases. The biggest gain came when commuters could see their own stop named on the sign.</p>
+          <p>The biggest gain came when the sign named the commuter’s own stop.</p>
           <p className="text-[length:var(--type-meta)]"><a href="/signal/detail#result" className="prose-link">Read the study method and full results</a></p>
         </div>
         <div className="ed-result-row__chart"><ResultsChart /></div>
@@ -663,12 +658,9 @@ function EdResult() {
 function EdClosing() {
   return (
     <>
-      <EdSection id="limits" title="What I’d test next" railLabel="Next test" lede="The dark sign and the full station journey are proposals. I’d test them at Kashmere Gate with commuters using both QR tickets and travel cards.">
-        <div className="ed-grid ed-block ed-closing">
-          <p className="ed-statement">Can both groups find Platform 5 on their first attempt?</p>
-        </div>
+      <EdSection id="limits" title="What I’d test next" railLabel="Next test" lede="At Kashmere Gate, I’d test whether commuters using QR tickets or travel cards can find Platform 5 on their first attempt with the proposed signs.">
         <nav className="ed-grid ed-deeper" aria-labelledby="go-deeper">
-          <h3 id="go-deeper" className="headline ed-deeper__title">Go deeper</h3>
+          <h3 id="go-deeper" className="headline ed-claim ed-deeper__title">Go deeper</h3>
           <ul className="ed-deeper__links">
             <li><a className="prose-link" href="/signal/detail#saathi">Saathi route finder</a></li>
             <li><a className="prose-link" href="/signal/detail#manual">Standards manual</a></li>
@@ -801,11 +793,7 @@ export default function SignalContent({ detail = false }) {
           <Fig src={`${MOCKUP}/kashmere-gate-fare-gate-v2.webp`} w={1536} h={1024} className="mt-16" alt="Concept image of a metro fare gate screen showing a tick and platform 5, Violet Line, Mandi House and Lajpat Nagar" cap="A QR scan confirms the first platform. A smart card tap shows only a tick, so nobody sees a balance. AI-generated concept image." />
           <div className="track-wide mt-8 grid items-start gap-4 sm:grid-cols-[minmax(0,19rem)_minmax(0,32rem)]">
             <figure className="case-fig">
-              <Compare
-                aspect="928 / 1446"
-                before={{ src: `${N}/ticket-today.jpg`, alt: 'Today’s ticket for Kashmere Gate to Vinobapuri: a QR code, the fare as the largest text, station names in Hindi only, then a carbon message and an app advert' }}
-                after={{ src: `${N}/ticket-new.jpg`, alt: 'The redesigned ticket for the same trip: QR beside the destination, platform 5 on the Violet Line, a line reading Change at Lajpat Nagar, then platform 3 on the Pink Line' }}
-              />
+              <Compare {...TICKET_COMPARISON} />
               <Cap>The same two-ride trip, on the same paper roll. Drag to compare. Sample tickets, not valid.</Cap>
             </figure>
             <div className="grid gap-4">

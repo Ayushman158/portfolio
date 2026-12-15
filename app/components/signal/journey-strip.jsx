@@ -23,6 +23,7 @@ import { motion, useMotionValue, useScroll, useTransform } from 'motion/react'
  * (shown whole), or frame (the cell's shape) with focus (object-position) for a
  * crop, or frame + inner (the picture's own shape, centred in the cell on black)
  * for very wide artwork. enlarge: true opens the full image in a new tab }.
+ * A step can supply its own visual, such as the QR ticket comparison.
  * Concept photos can use a calmRegion polygon in the frame to keep the sign in colour.
  */
 function Picture({ step }) {
@@ -116,7 +117,7 @@ export default function JourneyStrip({ steps, platform = '5' }) {
           <li key={step.name} className={`ed-journey__step ed-journey__step--${step.area}`}>
             <span className="ed-journey__stop" aria-hidden="true" />
             <figure className="ed-journey__figure" data-reveal="">
-              <Picture step={step} />
+              {step.visual ?? <Picture step={step} />}
               <figcaption className="ed-journey__caption">
                 <h3 className="ed-journey__name"><span className="ed-journey__num">{i + 1}</span>{step.name}</h3>
                 <span>{step.caption}</span>
